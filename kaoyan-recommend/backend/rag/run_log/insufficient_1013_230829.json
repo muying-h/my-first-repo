@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "sufficient": false,
+ "question": "今天天气怎么样？",
+ "answer": "资料不足，无法回答。知识库中没有与该问题足够相关的资料；若咨询考研报考，请补充具体院校、专业等关键信息，或明确您的衡量标准（如按复试线还是报录比比较）。",
+ "sources": [],
+ "retrieval": {
+  "terms": [
+   "今天",
+   "天天",
+   "天气",
+   "气怎",
+   "怎么",
+   "么样"
+  ],
+  "k": 3,
+  "threshold": 0.5,
+  "sufficient": false,
+  "results": [
+   {
+    "chunk_id": "doc4-c02",
+    "title": "计算机考研专业常识说明",
+    "source": "doc4_计算机考研专业常识.md",
+    "score_cos": 0.6212,
+    "score_kw": 0.0,
+    "score_final": 0.3727
+   },
+   {
+    "chunk_id": "doc1-c02",
+    "title": "Z大学2025年硕士研究生招生简章摘录",
+    "source": "doc1_Z大学招生简章摘录.md",
+    "score_cos": 0.5988,
+    "score_kw": 0.0,
+    "score_final": 0.3593
+   },
+   {
+    "chunk_id": "doc4-c01",
+    "title": "计算机考研专业常识说明",
+    "source": "doc4_计算机考研专业常识.md",
+    "score_cos": 0.5963,
+    "score_kw": 0.0,
+    "score_final": 0.3578
+   }
+  ]
+ },
+ "elapsed_seconds": 2.19
+}

@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     'profiles',
     'universities',
     'recommend',
+    'rag.apps.RagConfig',
 ]
 
 MIDDLEWARE = [

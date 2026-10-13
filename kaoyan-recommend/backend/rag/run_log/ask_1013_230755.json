@@ -1,0 +1,91 @@
+{
+ "ok": true,
+ "sufficient": true,
+ "question": "W大学计算机技术2025年复试线是多少？招生人数有多少？",
+ "answer": "[来源3]中的复试线为308分，招生人数60人。",
+ "sources": [
+  {
+   "no": "[来源1]",
+   "chunk_id": "doc5-c01",
+   "title": "2025年三所样例院校复试线公告汇总",
+   "source": "doc5_2025复试线公告汇总.md"
+  },
+  {
+   "no": "[来源2]",
+   "chunk_id": "doc3-c02",
+   "title": "W大学2025年硕士研究生招生简章摘录",
+   "source": "doc3_W大学招生简章摘录.md"
+  },
+  {
+   "no": "[来源3]",
+   "chunk_id": "doc5-c02",
+   "title": "2025年三所样例院校复试线公告汇总",
+   "source": "doc5_2025复试线公告汇总.md"
+  }
+ ],
+ "citation_check": {
+  "cited": [
+   "3"
+  ],
+  "valid": [
+   "3"
+  ],
+  "reliable": true
+ },
+ "retrieval": {
+  "terms": [
+   "计算机技术",
+   "复试线",
+   "复试",
+   "招生人数",
+   "W大学",
+   "W大",
+   "学计",
+   "年复",
+   "线是",
+   "是多",
+   "数有",
+   "有多"
+  ],
+  "k": 3,
+  "threshold": 0.5,
+  "sufficient": true,
+  "results": [
+   {
+    "chunk_id": "doc5-c01",
+    "title": "2025年三所样例院校复试线公告汇总",
+    "source": "doc5_2025复试线公告汇总.md",
+    "score_cos": 0.8347,
+    "score_kw": 0.875,
+    "score_final": 0.8508
+   },
+   {
+    "chunk_id": "doc3-c02",
+    "title": "W大学2025年硕士研究生招生简章摘录",
+    "source": "doc3_W大学招生简章摘录.md",
+    "score_cos": 0.8245,
+    "score_kw": 0.5,
+    "score_final": 0.6947
+   },
+   {
+    "chunk_id": "doc5-c02",
+    "title": "2025年三所样例院校复试线公告汇总",
+    "source": "doc5_2025复试线公告汇总.md",
+    "score_cos": 0.8263,
+    "score_kw": 0.3333,
+    "score_final": 0.6291
+   }
+  ]
+ },
+ "context_chars": 1038,
+ "prompt_chars": 1273,
+ "meta": {
+  "model": "qwen2.5:0.5b",
+  "prompt_chars": 1273,
+  "prompt_eval_count": 924,
+  "eval_count": 20,
+  "eval_duration_ns": 286066500,
+  "wall_seconds": 2.51
+ },
+ "elapsed_seconds": 4.6
+}
