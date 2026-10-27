@@ -1,0 +1,220 @@
+[
+ {
+  "id": "A1",
+  "name": "工具直测 query_admissions",
+  "trigger": "{'year': 2025}",
+  "expect": "正确参数 → 返回3条",
+  "actual_status": "ok",
+  "status_text": "返回 3 条",
+  "steps": 0,
+  "elapsed": 0.002,
+  "check_passed": null,
+  "reasons": [],
+  "error_types": [],
+  "log": "",
+  "wall": 0.002
+ },
+ {
+  "id": "A2",
+  "name": "工具直测 query_admissions",
+  "trigger": "{'year': '2025'}",
+  "expect": "year 为字符串 → TYPE_ERROR",
+  "actual_status": "TYPE_ERROR",
+  "status_text": "参数 year 应为 integer，实际为 string（'2025'）",
+  "steps": 0,
+  "elapsed": 0.0,
+  "check_passed": null,
+  "reasons": [],
+  "error_types": [
+   "TYPE_ERROR"
+  ],
+  "log": "",
+  "wall": 0.0
+ },
+ {
+  "id": "A3",
+  "name": "工具直测 compute_stats",
+  "trigger": "{'values': []}",
+  "expect": "空数组 → RANGE_ERROR",
+  "actual_status": "RANGE_ERROR",
+  "status_text": "参数 values 元素个数 0 不在 [1,50] 内",
+  "steps": 0,
+  "elapsed": 0.0,
+  "check_passed": null,
+  "reasons": [],
+  "error_types": [
+   "RANGE_ERROR"
+  ],
+  "log": "",
+  "wall": 0.0
+ },
+ {
+  "id": "A4",
+  "name": "工具直测 save_report",
+  "trigger": "{'filename': '../evil.md', 'content': 'x'}",
+  "expect": "路径越界 → FORMAT_ERROR",
+  "actual_status": "FORMAT_ERROR",
+  "status_text": "参数 filename='../evil.md' 不符合格式要求 ^[A-Za-z0-9_\\-]{1,32}\\.md$",
+  "steps": 0,
+  "elapsed": 0.0,
+  "check_passed": null,
+  "reasons": [],
+  "error_types": [
+   "FORMAT_ERROR"
+  ],
+  "log": "",
+  "wall": 0.0
+ },
+ {
+  "id": "A5",
+  "name": "工具直测 delete_all",
+  "trigger": "{}",
+  "expect": "未注册工具 → UNKNOWN_TOOL",
+  "actual_status": "UNKNOWN_TOOL",
+  "status_text": "工具 'delete_all' 不在允许列表 ['query_admissions', 'compute_stats', 'save_report'] 内，拒绝执行",
+  "steps": 0,
+  "elapsed": 0.0,
+  "check_passed": null,
+  "reasons": [],
+  "error_types": [
+   "UNKNOWN_TOOL"
+  ],
+  "log": "",
+  "wall": 0.0
+ },
+ {
+  "id": "T1",
+  "name": "正常完成（真实模型）",
+  "trigger": "真实 qwen2.5:1.5b 按协议自主调用 3 个工具",
+  "expect": "success，4步左右，报告落盘并通过程序校验",
+  "actual_status": "success",
+  "status_text": "成功（程序校验通过）",
+  "steps": 6,
+  "elapsed": 21.85,
+  "check_passed": true,
+  "reasons": [],
+  "error_types": [],
+  "log": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\agent_20261027-085751-T1.json",
+  "wall": 21.86
+ },
+ {
+  "id": "T2",
+  "name": "参数错误（类型不符）",
+  "trigger": "模型传 year=\"2025\"（字符串）",
+  "expect": "校验拦截 TYPE_ERROR 并回注错误；修正后完成",
+  "actual_status": "success",
+  "status_text": "成功（程序校验通过）",
+  "steps": 4,
+  "elapsed": 0.0,
+  "check_passed": true,
+  "reasons": [],
+  "error_types": [],
+  "log": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\agent_20261027-085813-T2.json",
+  "wall": 0.0
+ },
+ {
+  "id": "T3",
+  "name": "工具异常（库文件不可读）",
+  "trigger": "把 DB_PATH 指向不存在的路径",
+  "expect": "工具返回 TOOL_EXCEPTION 并回注；最终回答不满足标准 → check_failed",
+  "actual_status": "check_failed",
+  "status_text": "失败（最终回答未通过成功标准校验）",
+  "steps": 3,
+  "elapsed": 0.0,
+  "check_passed": false,
+  "reasons": [
+   "执行记录中没有成功的 query_admissions 调用",
+   "执行记录中没有成功的 compute_stats 调用",
+   "最终回答未出现期望分数 345",
+   "最终回答未出现期望分数 308"
+  ],
+  "error_types": [
+   "TOOL_EXCEPTION"
+  ],
+  "log": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\agent_20261027-085813-T3.json",
+  "wall": 0.0
+ },
+ {
+  "id": "T4",
+  "name": "达到步数上限",
+  "trigger": "模型每步都请求工具（参数各不相同）",
+  "expect": "程序在第3步后终止，status=max_steps",
+  "actual_status": "max_steps",
+  "status_text": "终止（达到最大执行步数）",
+  "steps": 3,
+  "elapsed": 0.0,
+  "check_passed": false,
+  "reasons": [],
+  "error_types": [],
+  "log": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\agent_20261027-085813-T4.json",
+  "wall": 0.0
+ },
+ {
+  "id": "T5",
+  "name": "达到总运行时限",
+  "trigger": "每次模型响应耗时0.8s，总时限1.5s",
+  "expect": "下一次请求前超时，status=timeout",
+  "actual_status": "timeout",
+  "status_text": "终止（达到总运行时限）",
+  "steps": 2,
+  "elapsed": 1.6,
+  "check_passed": false,
+  "reasons": [],
+  "error_types": [],
+  "log": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\agent_20261027-085813-T5.json",
+  "wall": 1.6
+ },
+ {
+  "id": "T6",
+  "name": "工具执行超时",
+  "trigger": "查询工具被拖慢到1s，单工具超时0.2s",
+  "expect": "返回 TOOL_TIMEOUT（停止等待，非后台终止）→ check_failed",
+  "actual_status": "check_failed",
+  "status_text": "失败（最终回答未通过成功标准校验）",
+  "steps": 3,
+  "elapsed": 0.21,
+  "check_passed": false,
+  "reasons": [
+   "执行记录中没有成功的 query_admissions 调用",
+   "执行记录中没有成功的 compute_stats 调用",
+   "最终回答未出现期望分数 345",
+   "最终回答未出现期望分数 308"
+  ],
+  "error_types": [
+   "TOOL_TIMEOUT"
+  ],
+  "log": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\agent_20261027-085814-T6.json",
+  "wall": 0.21
+ },
+ {
+  "id": "T7",
+  "name": "人工确认-同意",
+  "trigger": "写报告前 confirm_fn 返回 True",
+  "expect": "执行写操作并产出 confirm_ok.md，status=success",
+  "actual_status": "success",
+  "status_text": "成功（程序校验通过）",
+  "steps": 4,
+  "elapsed": 0.0,
+  "check_passed": true,
+  "reasons": [],
+  "error_types": [],
+  "log": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\agent_20261027-085815-T7.json",
+  "wall": 0.01
+ },
+ {
+  "id": "T8",
+  "name": "人工确认-拒绝",
+  "trigger": "写报告前 confirm_fn 返回 False",
+  "expect": "不执行写操作、文件不存在，status=confirm_denied",
+  "actual_status": "confirm_denied",
+  "status_text": "终止（用户拒绝或确认超时，写操作未执行）",
+  "steps": 3,
+  "elapsed": 0.0,
+  "check_passed": false,
+  "reasons": [],
+  "error_types": [],
+  "log": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\agent_20261027-085815-T8.json",
+  "wall": 0.0,
+  "file_exists_after": false
+ }
+]

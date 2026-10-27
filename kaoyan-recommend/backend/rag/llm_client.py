@@ -21,7 +21,7 @@ from rag.config import (OLLAMA_BASE, GEN_MODEL, EMBED_MODEL, TEMPERATURE,
 
 def generate(prompt, model=GEN_MODEL, temperature=TEMPERATURE,
              num_predict=NUM_PREDICT, timeout=REQUEST_TIMEOUT,
-             json_mode=False, base_url=None):
+             json_mode=False, base_url=None, num_ctx=None):
     """调用本地 Ollama 生成文本。返回结构化 dict，永不抛异常。
 
     返回字段：ok / text / error / json_valid / data /
@@ -37,6 +37,8 @@ def generate(prompt, model=GEN_MODEL, temperature=TEMPERATURE,
     }
     if json_mode:
         payload["format"] = "json"          # Ollama 约束输出为合法 JSON
+    if num_ctx:
+        payload["options"]["num_ctx"] = num_ctx   # 实验6：Agent 多轮上下文需要更大窗口
     t0 = time.perf_counter()
     try:
         resp = requests.post(f"{url_base}/api/generate", json=payload,
