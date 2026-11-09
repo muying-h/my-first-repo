@@ -56,7 +56,8 @@ def main():
     success = build_success_check(EXPECT_SCORES, EXPECT_MEAN, require_report=True)
     agent = AgentHarness(TASK, success, max_steps=7, total_timeout=300,
                          model_timeout=120, max_model_retries=2,
-                         max_check_repairs=1, confirm_fn=confirm)
+                         max_check_repairs=1, confirm_fn=confirm,
+                         confirm_timeout=120)
     result = agent.run()
     return 0 if result["status"] == "success" else 1
 

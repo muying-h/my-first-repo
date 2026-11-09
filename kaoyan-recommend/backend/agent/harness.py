@@ -19,6 +19,7 @@
 import json
 import os
 import re
+import threading
 import time
 
 from rag import llm_client
@@ -153,7 +154,7 @@ def build_success_check(expect_scores, expect_mean, require_report=True, mean_to
 class AgentHarness:
     def __init__(self, task, success_fn, max_steps=6, total_timeout=300,
                  model_timeout=120, max_model_retries=2, max_check_repairs=1,
-                 confirm_fn=None, model_fn=None, model=AGENT_MODEL,
+                 confirm_fn=None, confirm_timeout=60, model_fn=None, model=AGENT_MODEL,
                  temperature=0.0, log_dir=RUN_LOG_DIR, verbose=True,
                  step_budget_note=True):
         self.task = task
@@ -164,6 +165,7 @@ class AgentHarness:
         self.max_model_retries = max_model_retries
         self.max_check_repairs = max_check_repairs
         self.confirm_fn = confirm_fn
+        self.confirm_timeout = confirm_timeout
         self.model_fn = model_fn or self._default_model
         self.model = model
         self.temperature = temperature
@@ -499,11 +501,22 @@ class AgentHarness:
             return False, "无确认通道（默认拒绝）"
         if self.verbose:
             print(f"  [需确认] {name} 将写入目录 {tools.WORKSPACE}，参数：{detail[:200]}")
-        try:
-            ans = self.confirm_fn(name, args)
-        except Exception as e:                              # 确认过程异常按拒绝处理
-            return False, f"确认异常：{type(e).__name__}"
-        return bool(ans), "调用方确认"
+        box = {}
+
+        def worker():
+            try:
+                box["ans"] = self.confirm_fn(name, args)
+            except Exception as e:                          # 确认过程异常按拒绝处理
+                box["err"] = type(e).__name__
+
+        t = threading.Thread(target=worker, daemon=True)
+        t.start()
+        t.join(self.confirm_timeout)
+        if t.is_alive():
+            return False, f"等待确认超时（{self.confirm_timeout}s，未执行写操作）"
+        if "err" in box:
+            return False, f"确认异常：{box['err']}"
+        return bool(box.get("ans")), "调用方确认"
 
     def _check_final(self):
         res = self.success_fn(self.final_answer, self.records, {"task": self.task})
@@ -524,6 +537,7 @@ class AgentHarness:
                    "model_timeout": self.model_timeout,
                    "max_model_retries": self.max_model_retries,
                    "max_check_repairs": self.max_check_repairs,
+                   "confirm_timeout": self.confirm_timeout,
                    "temperature": self.temperature},
                "started_at": time.strftime("%Y-%m-%d %H:%M:%S",
                                            time.localtime(time.time() - elapsed)),
