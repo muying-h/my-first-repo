@@ -20,4 +20,4 @@ if __name__ == "__main__":
         print("\n" + "#" * 66)
         print("# 演示 %d/%d" % (i, len(DEMO)))
         print("#" * 66)
-        advisor.advise_v09(p, verbose=True)
+        advisor.advise_v10(p, verbose=True)

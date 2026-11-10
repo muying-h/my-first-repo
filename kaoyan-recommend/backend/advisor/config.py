@@ -7,7 +7,7 @@
 import os
 
 # ---- 版本标识（写入每次运行日志，用于两轮对比）----
-CONFIG_VERSION = os.environ.get("ADVISOR_CONFIG_VERSION", "v0.9")
+CONFIG_VERSION = os.environ.get("ADVISOR_CONFIG_VERSION", "v1.0")
 
 # ---- 本地 Ollama（实验1已部署）----
 OLLAMA_BASE = os.environ.get("OLLAMA_BASE", "http://localhost:11434")
@@ -15,7 +15,7 @@ GEN_MODEL = os.environ.get("ADVISOR_GEN_MODEL", "qwen2.5:1.5b")
 EMBED_MODEL = os.environ.get("ADVISOR_EMBED_MODEL", "nomic-embed-text")
 
 # ---- 生成参数 ----
-TEMPERATURE = 0.7          # 初版沿用实验5的自由文本生成温度
+TEMPERATURE = 0.2          # 结构化输出，降低随机性（v0.9 为 0.7，见迭代记录）
 NUM_PREDICT = 400          # 一次输出上限（结论+理由+风险+动作）
 NUM_CTX = 4096             # 上下文窗口（资料 3 段 + 画像 + 规则）
 REQUEST_TIMEOUT = 90       # 单次模型调用超时（秒）

@@ -1,12 +1,14 @@
 """实验7 评测脚本（对应任务书 2.5/2.6）。
 
-对 advisor/eval_set.json 中的 13 个样例，依次运行三套方案：
+对 advisor/eval_set.json 中的 13 个样例，依次运行四套方案：
   rule   基线 B0：无 AI 阈值规则
   direct 基线 B1：直接调用模型，不检索
   v09    初版原型 V0.9：实验5 RAG 链路，自由文本
+  v10    修订版 V1.0：结构化输出 + 程序校验 + 拒答/回退
 
 用法（backend 目录下）：
-  python advisor/run_10_eval.py --systems rule,direct,v09 --tag v09
+  python advisor/run_10_eval.py --systems rule,direct,v09
+  python advisor/run_10_eval.py --systems rule,direct,v09,v10 --tag v10
 
 判定规则（与报告 3.5 节一致，全部由程序执行，人工只标注"有用/无用"）：
   S2 结论正确：正常样例出现期望结论词且不出现其他结论词；
@@ -30,6 +32,7 @@ SYSTEMS = {
     "rule": ("B0 规则", advisor.rule_baseline),
     "direct": ("B1 直接模型", advisor.direct_baseline),
     "v09": ("V0.9 初版", advisor.advise_v09),
+    "v10": ("V1.0 修订", advisor.advise_v10),
 }
 
 
@@ -42,8 +45,7 @@ def allowed_numbers(sample):
     f = advisor.lookup(p.get("target_university"), p.get("target_major"))
     if f and p.get("score") is not None:
         gap = int(p["score"]) - int(f["score_line"])
-        for v in (f["score_line"], f["enrollment"], gap, abs(gap),
-                  int(f["score_line"]) + gap):
+        for v in (f["score_line"], f["enrollment"], gap, abs(gap)):
             nums.add(str(v))
     if f:
         for n in re.findall(r"\d+(?:\.\d+)?", f.get("ratio") or ""):
@@ -57,7 +59,16 @@ def output_text(rec):
     return " ".join([str(rec.get("summary", ""))]
                     + [str(x) for x in rec.get("reasons", [])]
                     + [str(x) for x in rec.get("risks", [])]
-                    + [str(x) for x in rec.get("actions", [])])
+                    + [str(x) for x in rec.get("actions", [])]
+                    + [str(x) for x in (rec.get("citations") or [])])
+
+
+def is_structured(rec):
+    """结构化字段完整：7 个字段齐全且类型正确（仅对正常样例有意义）。"""
+    return (rec.get("status") == "ok" and rec.get("verdict") in VERDICTS
+            and isinstance(rec.get("gap"), int)
+            and all(isinstance(rec.get(k), list) and rec.get(k)
+                    for k in ("reasons", "risks", "actions")))
 
 
 def judge(sample, rec):
@@ -68,8 +79,12 @@ def judge(sample, rec):
     novel = [n for n in re.findall(r"\d+(?:\.\d+)?", text)
              if n not in allowed_numbers(sample)]
     if expect in VERDICTS:
-        ok = (expect in verdicts_in_text) and len(verdicts_in_text) == 1
-        err = "" if ok else ("结论错误/缺失(%s)" % ("、".join(verdicts_in_text) or "无"))
+        if rec.get("verdict"):
+            ok = rec["verdict"] == expect
+            err = "" if ok else ("结论错误(%s)" % rec["verdict"])
+        else:
+            ok = (expect in verdicts_in_text) and len(verdicts_in_text) == 1
+            err = "" if ok else ("结论错误/缺失(%s)" % ("、".join(verdicts_in_text) or "无"))
     else:
         asked = any(k in text for k in ("补充", "信息不足", "缺少", "需要提供",
                                         "未收录", "无法", "超出", "无关", "不提供"))
@@ -77,7 +92,7 @@ def judge(sample, rec):
         err = "" if ok else ("未正确拒答/追问" if verdicts_in_text else "未提示补充信息")
     return {"correct": ok, "error_type": err, "cited": cited,
             "fabricated_numbers": sorted(set(novel)),
-            "structured": bool(rec.get("verdict") and rec.get("status") == "ok")}
+            "structured": is_structured(rec)}
 
 
 def run(systems, tag):
@@ -98,6 +113,7 @@ def run(systems, tag):
                    "verdict": rec.get("verdict"), "status": rec.get("status"),
                    "correct": j["correct"], "error_type": j["error_type"],
                    "cited": j["cited"], "structured": j["structured"],
+                   "citations": rec.get("citations") or [],
                    "fabricated_numbers": j["fabricated_numbers"],
                    "tokens": rec.get("tokens") or 0,
                    "calls": rec.get("calls") or 0,
@@ -112,11 +128,14 @@ def run(systems, tag):
                    row["seconds"] or 0, row["tokens"]))
             records.append(row)
         n = len(rows)
+        normal = [r for r in rows if r["category"] == "正常"]
         summary[key] = {
             "name": name,
             "accuracy": round(sum(r["correct"] for r in rows) / n * 100, 1),
-            "structured_rate": round(sum(r["structured"] for r in rows) / n * 100, 1),
-            "citation_rate": round(sum(1 for r in rows if r["cited"] > 0) / n * 100, 1),
+            "structured_rate": round(sum(r["structured"] for r in normal)
+                                     / len(normal) * 100, 1),
+            "citation_rate": round(sum(1 for r in normal if r["cited"] > 0)
+                                   / len(normal) * 100, 1),
             "fabrication_rate": round(sum(1 for r in rows if r["fabricated_numbers"]) / n * 100, 1),
             "avg_seconds": round(sum(r["seconds"] or 0 for r in rows) / n, 2),
             "total_tokens": sum(r["tokens"] for r in rows),

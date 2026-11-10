@@ -1,9 +1,14 @@
-"""实验7 核心 AI 能力：报考可行性顾问（v0.9 初版）。
+"""实验7 核心 AI 能力：报考可行性顾问（对应任务书 2.4 端到端主链路）。
 
-初版链路：考生画像 → 拼接提问 → 复用实验5 的检索+生成（rag.answer.ask）
-          → 返回自由文本回答，无结构化字段、无程序校验、无拒答分支。
+链路：画像输入 → 前置校验（必填/是否库内院校）→ 混合检索（实验5）
+      → 模型生成结构化建议 → 程序校验（字段/枚举/分差/引用/数值）
+      → 校验失败回注错误重试一次 → 通过后保存建议卡片与日志。
 
-v1.0 将在此基础上加入结构化输出、程序校验与回退（见迭代记录）。
+版本：
+- v0.9 初版：直接复用实验5 rag.answer.ask()，自由文本、无结构化、无程序校验；
+- v1.0 修订版：本文件 advise_v10()，结构化输出 + 5 类程序校验 + 拒答分支。
+
+所有函数返回结构化 dict、不抛异常；运行日志写入 rag/run_log/advisor_*.json。
 """
 import json
 import os
@@ -12,9 +17,10 @@ import sqlite3
 import time
 
 from advisor import config as C
-from advisor.prompts import DIRECT_TEMPLATE
+from advisor.prompts import V10_TEMPLATE, DIRECT_TEMPLATE
 from rag import llm_client
-from rag.search import search  # noqa: F401  （初版沿用实验5检索）
+from rag.prompts import V2_TEMPLATE
+from rag.search import search
 
 BACKEND = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(BACKEND, "db.sqlite3")
@@ -30,6 +36,7 @@ WHERE u.name = ? AND m.name = ?
 """
 
 
+# ---------------- 基础工具 ----------------
 def rule_verdict(gap):
     """程序判定规则：与 config.py 的阈值一一对应。"""
     if gap >= C.GAP_SAFE:
@@ -87,6 +94,87 @@ def profile_text(p):
 
 def _numbers(text):
     return re.findall(r"\d+(?:\.\d+)?", text or "")
+
+
+def normalize(data):
+    """容错规整：小模型可能把数组写成字符串、把引用写成数字或嵌套数组。
+
+    只做类型收敛，不改写任何文字内容，便于后续校验口径统一。
+    """
+    if not isinstance(data, dict):
+        return data
+    for k in ("reasons", "risks", "actions"):
+        v = data.get(k)
+        if isinstance(v, str):
+            parts = [x.strip(" -•·") for x in re.split(r"[；;\n]", v)]
+            data[k] = [x for x in parts if x] or [v.strip()]
+        elif isinstance(v, list):
+            data[k] = [str(x).strip() for x in v if str(x).strip()]
+    flat = []
+
+    def walk(x):
+        if isinstance(x, list):
+            for y in x:
+                walk(y)
+        elif isinstance(x, int):
+            flat.append("[来源%d]" % x)
+        elif isinstance(x, str):
+            flat.extend("[来源%d]" % int(n) for n in re.findall(r"\d+", x))
+
+    walk(data.get("citations"))
+    data["citations"] = sorted(set(flat))
+    if isinstance(data.get("gap"), str):
+        m = re.search(r"-?\d+", data["gap"])
+        data["gap"] = int(m.group()) if m else None
+    if isinstance(data.get("verdict"), str):
+        data["verdict"] = data["verdict"].strip()
+    return data
+
+
+def check_output(data, facts, sources, gap):
+    """5 类程序校验，返回错误列表（空列表表示全部通过）。"""
+    errors = []
+    if not isinstance(data, dict):
+        return ["schema: 输出不是 JSON 对象"]
+    for k in ("summary", "verdict", "reasons", "risks", "actions"):
+        if k not in data:
+            errors.append("schema: 缺少字段 %s" % k)
+    if errors:
+        return errors
+    if data["verdict"] not in C.VERDICTS:
+        errors.append("enum: verdict=%s 不在允许取值 %s 内"
+                      % (data["verdict"], "/".join(C.VERDICTS)))
+    elif data["verdict"] != rule_verdict(gap):
+        errors.append("verdict: 分差 %d 的规则结论是 %s，模型给出 %s；请把 verdict 改为 %s"
+                      % (gap, rule_verdict(gap), data["verdict"], rule_verdict(gap)))
+    if not all(isinstance(data[k], list) and data[k] for k in
+               ("reasons", "risks", "actions")):
+        errors.append("schema: reasons/risks/actions 必须为非空数组")
+    text = " ".join([str(data.get("summary", ""))]
+                    + [str(x) for x in data.get("reasons", [])]
+                    + [str(x) for x in data.get("risks", [])]
+                    + [str(x) for x in data.get("actions", [])])
+    cited = sorted(set(int(n) for n in re.findall(r"\[来源(\d+)\]", text)))
+    cites = data.get("citations") or []
+    if not cites and not cited:
+        errors.append("citation: 未给出任何来源引用")
+    bad = [n for n in cited if n < 1 or n > len(sources)]
+    bad += [int(n) for c in cites for n in re.findall(r"\d+", str(c))
+            if not 1 <= int(n) <= len(sources)]
+    if bad:
+        errors.append("citation: 引用了不存在的来源 %s（实际 %d 段）"
+                      % (sorted(set(bad)), len(sources)))
+    allowed = set(_numbers(json.dumps(facts, ensure_ascii=False)))
+    for s in sources:
+        allowed |= set(_numbers(s.get("text", "")))
+    allowed |= {str(gap), str(abs(gap)), str(facts["score_line"]),
+                str(facts["enrollment"]),
+                str(int(facts["score_line"]) + gap)}
+    allowed |= {"1", "2", "3", "4", "5", "2023", "2024", "2025"}
+    novel = [n for n in _numbers(text) if n not in allowed]
+    if novel:
+        errors.append("grounding: 出现资料与数据之外的数字 %s" % novel)
+    return errors
 
 
 def _save(result, tag="advisor"):
@@ -164,4 +252,174 @@ def rule_baseline(profile, verbose=False, save_log=True):
     out["elapsed_seconds"] = round(time.perf_counter() - t0, 2)
     if save_log:
         _save(out, tag="advisor_rule")
+    return out
+
+
+# ---------------- v1.0 修订版：结构化 + 校验 + 重试 ----------------
+def advise_v10(profile, verbose=True, save_log=True):
+    t0 = time.perf_counter()
+    p = dict(profile)
+    trace = []
+    base = {"version": C.CONFIG_VERSION, "input": p, "model": C.GEN_MODEL}
+
+    if verbose:
+        print("=" * 66)
+        print("【输入】" + profile_text(p))
+        print("=" * 66)
+
+    # 1) 前置校验：非报考类问题
+    if p.get("question") and not p.get("target_university"):
+        res = search(p["question"], k=C.TOP_K, verbose=verbose)
+        if not res.get("ok") or not res.get("sufficient"):
+            out = dict(base, status=C.STATUS_OUT_OF_SCOPE, calls=0, tokens=0,
+                       text="该问题与考研报考无关或资料不足，本顾问只回答"
+                            "考研院校报考问题。请补充目标院校、专业与初试预估分。",
+                       elapsed_seconds=round(time.perf_counter() - t0, 2))
+            if verbose:
+                print("\n【拒答】资料不足/超出范围 → 不调用模型，直接返回提示")
+            if save_log:
+                _save(out)
+            return out
+
+    # 2) 前置校验：必填信息
+    missing = [k for k in ("score", "target_university", "target_major")
+               if p.get(k) in (None, "")]
+    if missing:
+        names = {"score": "初试预估分", "target_university": "目标院校",
+                 "target_major": "目标专业"}
+        need = "、".join(names[m] for m in missing)
+        out = dict(base, status=C.STATUS_NEED_INFO, calls=0, tokens=0,
+                   missing=missing,
+                   text="信息不足，暂不能给出结论。请补充：%s。" % need,
+                   elapsed_seconds=round(time.perf_counter() - t0, 2))
+        if verbose:
+            print("\n【信息不足】缺少 %s → 追问，不调用模型" % need)
+        if save_log:
+            _save(out)
+        return out
+
+    # 3) 数据核对：院校/专业是否在样例库
+    f = lookup(p["target_university"], p["target_major"])
+    if not f:
+        out = dict(base, status=C.STATUS_NO_DATA, calls=0, tokens=0,
+                   text="样例库未收录 %s%s，无法给出有依据的结论。"
+                        "请更换院校/专业，或等待知识库扩充。"
+                        % (p["target_university"], p["target_major"]),
+                   elapsed_seconds=round(time.perf_counter() - t0, 2))
+        if verbose:
+            print("\n【资料不足】样例库未收录该院校/专业 → 拒绝作答，不编造")
+        if save_log:
+            _save(out)
+        return out
+
+    gap = int(p["score"]) - int(f["score_line"])
+    facts = (format_facts(f)
+             + "\n分差：%+d 分（考生分 %s − 复试线 %s）" % (gap, p["score"], f["score_line"])
+             + "\n规则结论：%s（程序按分差阈值判定，verdict 必须与之一致）"
+             % rule_verdict(gap))
+    if verbose:
+        print("\n【数据核对】%s %s %s年复试线 %s 分；考生 %s 分 → 分差 %+d 分"
+              % (f["university"], f["major"], f["year"], f["score_line"],
+                 p["score"], gap))
+        print("【规则结论】按阈值应判：%s" % rule_verdict(gap))
+
+    # 4) 检索
+    res = search(build_query(p), k=C.TOP_K, verbose=verbose)
+    if not res.get("ok"):
+        res = {"results": [], "sufficient": False}
+    sources = res["results"]
+
+    # 5) 生成 + 校验 + 重试
+    errors, data = [], None
+    for attempt in range(1, C.MAX_ATTEMPTS + 1):
+        context = "\n\n".join(
+            "[来源%d] 《%s》（%s）\n%s" % (i, s["title"], s["source"], s["text"])
+            for i, s in enumerate(sources, 1))
+        prompt = V10_TEMPLATE.format(profile=profile_text(p), facts=facts,
+                                     context=context, verdict=rule_verdict(gap),
+                                     gap=gap)
+        if errors:
+            prompt += ("\n【上次输出未通过程序校验，请修正后重新输出】\n- "
+                       + "\n- ".join(errors) + "\n")
+        if verbose:
+            print("\n【模型调用】第 %d 次：%s temperature=%s num_predict=%s"
+                  "（Prompt %d 字符）"
+                  % (attempt, C.GEN_MODEL, C.TEMPERATURE, C.NUM_PREDICT,
+                     len(prompt)))
+        gen = llm_client.generate(prompt, model=C.GEN_MODEL,
+                                  temperature=C.TEMPERATURE,
+                                  num_predict=C.NUM_PREDICT,
+                                  timeout=C.REQUEST_TIMEOUT,
+                                  json_mode=True, num_ctx=C.NUM_CTX)
+        if not gen["ok"]:
+            errors = ["call: %s" % gen["error"]]
+            trace.append({"attempt": attempt, "errors": errors,
+                          "prompt_chars": len(prompt)})
+            if verbose:
+                print("  [调用失败] %s" % gen["error"])
+            continue
+        data = gen.get("data")
+        if data is None:
+            errors = ["schema: 输出不是合法 JSON"]
+        else:
+            data = normalize(data)
+            errors = check_output(data, f, sources, gap)
+        trace.append({"attempt": attempt, "errors": errors,
+                      "prompt_chars": len(prompt),
+                      "prompt_eval_count": gen["meta"].get("prompt_eval_count"),
+                      "eval_count": gen["meta"].get("eval_count"),
+                      "tokens_per_second": None})
+        if verbose:
+            print("  [校验] %s" % ("通过" if not errors else "失败：" + "；".join(errors)))
+        if not errors:
+            break
+
+    tokens = sum((t.get("eval_count") or 0) for t in trace)
+    calls = len(trace)
+
+    # 6) 校验通过 → 结构化结果；仍失败 → 回退规则结论
+    if not errors and data:
+        status = C.STATUS_OK
+        summary = data.get("summary", "")
+        verdict = data["verdict"]
+        reasons = data["reasons"]
+        risks = data["risks"]
+        actions = data["actions"]
+        citations = sorted(set(re.findall(r"\[来源\d+\]", " ".join(
+            [summary] + [str(x) for x in reasons] + [str(x) for x in risks]))
+            + list(data.get("citations") or [])))
+    else:
+        status = C.STATUS_FALLBACK
+        verdict = rule_verdict(gap)
+        summary = "%s%s：分差 %+d 分，按规则判为%s；模型输出未通过校验，已回退规则结论。" % (
+            f["university"], f["major"], gap, verdict)
+        reasons = ["%s 年复试线 %d 分" % (f["year"], f["score_line"]),
+                   "考生预估分 %d 分，分差 %+d 分" % (p["score"], gap)]
+        risks = ["报录比待核实，请以官网为准"] if f["pending"] else []
+        actions = ["核对复试科目与差额比例", "按分差调整目标或准备调剂"]
+        citations = []
+
+    out = dict(base, status=status, verdict=verdict, gap=gap,
+               summary=summary, reasons=reasons, risks=risks, actions=actions,
+               citations=citations, facts=f, sources=[
+                   {"no": "[来源%d]" % i, "chunk_id": s["chunk_id"],
+                    "title": s["title"], "source": s["source"]}
+                   for i, s in enumerate(sources, 1)],
+               checks=("通过" if status == C.STATUS_OK else "未通过（已回退）"),
+               errors=errors, attempts=trace, calls=calls, tokens=tokens,
+               elapsed_seconds=round(time.perf_counter() - t0, 2))
+    if verbose:
+        print("\n【结论】%s（%s，分差 %+d 分）" % (verdict, status, gap))
+        print("【摘要】" + summary)
+        for i, r in enumerate(reasons, 1):
+            print("  理由%d：%s" % (i, r))
+        for r in risks:
+            print("  风险：%s" % r)
+        for a in actions:
+            print("  动作：%s" % a)
+        print("【引用】%s" % ("、".join(citations) or "无"))
+        print("【耗时/调用】%.2fs / %d 次模型调用，生成 %s token"
+              % (out["elapsed_seconds"], calls, tokens))
+    if save_log:
+        _save(out)
     return out
