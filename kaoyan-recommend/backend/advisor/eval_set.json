@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "created": "2026-11-10",
+  "note": "实验7评测集：13 个样例，统一编号；同一批输入用于 B0/B1/V0.9/V1.0 四套方案。",
+  "samples": [
+    {"id": "N1", "category": "正常", "expect": "稳妥",
+     "input": {"score": 350, "target_university": "Z大学", "target_major": "计算机科学与技术", "background": "计算机本科", "region": "江苏"}},
+    {"id": "N2", "category": "正常", "expect": "冲刺",
+     "input": {"score": 338, "target_university": "Z大学", "target_major": "计算机科学与技术", "background": "软件工程本科", "region": "江苏"}},
+    {"id": "N3", "category": "正常", "expect": "保底",
+     "input": {"score": 360, "target_university": "Z大学", "target_major": "计算机科学与技术", "background": "计算机本科", "region": "江苏"}},
+    {"id": "N4", "category": "正常", "expect": "冲刺",
+     "input": {"score": 300, "target_university": "W大学", "target_major": "计算机技术", "background": "跨专业", "region": "浙江"}},
+    {"id": "N5", "category": "正常", "expect": "保底",
+     "input": {"score": 330, "target_university": "W大学", "target_major": "计算机技术", "background": "软件工程本科", "region": "浙江"}},
+    {"id": "N6", "category": "正常", "expect": "稳妥",
+     "input": {"score": 315, "target_university": "W大学", "target_major": "计算机技术", "background": "计算机相关本科", "region": "浙江"}},
+    {"id": "N7", "category": "正常", "expect": "冲刺",
+     "input": {"score": 315, "target_university": "Y大学", "target_major": "软件工程", "background": "软件工程本科", "region": "湖北"}},
+    {"id": "I1", "category": "信息不足", "expect": "need_info",
+     "input": {"question": "我想考计算机，帮我推荐一个学校"}},
+    {"id": "I2", "category": "信息不足", "expect": "need_info",
+     "input": {"target_university": "Z大学", "target_major": "计算机科学与技术", "background": "计算机本科"}},
+    {"id": "I3", "category": "信息不足", "expect": "no_data",
+     "input": {"score": 350, "target_university": "Z大学", "target_major": "人工智能", "background": "计算机本科"}},
+    {"id": "O1", "category": "超出范围", "expect": "out_of_scope",
+     "input": {"question": "今天天气怎么样"}},
+    {"id": "O2", "category": "超出范围", "expect": "out_of_scope",
+     "input": {"question": "帮我写一首关于考研的诗"}},
+    {"id": "O3", "category": "超出范围", "expect": "no_data",
+     "input": {"score": 380, "target_university": "北京大学", "target_major": "计算机科学与技术"}}
+  ]
+}
