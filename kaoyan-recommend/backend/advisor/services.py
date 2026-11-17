@@ -238,6 +238,10 @@ def run_task(pk):
             return
 
         result = holder.get("result") or {}
+        # 实验8 缺陷修复：拒答/信息不足分支在原型里用 text 承载说明，
+        # 界面统一读取 summary，这里在写入任务前补齐，避免提示框为空。
+        if not result.get("summary") and result.get("text"):
+            result["summary"] = result["text"]
         advisor_status = result.get("status", "failed")
         now = timezone.now()
         # 只在任务仍为 processing 时写入成功结果；已取消则视为迟到结果丢弃
