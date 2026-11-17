@@ -256,7 +256,7 @@ def rule_baseline(profile, verbose=False, save_log=True):
 
 
 # ---------------- v1.0 修订版：结构化 + 校验 + 重试 ----------------
-def advise_v10(profile, verbose=True, save_log=True):
+def advise_v10(profile, verbose=True, save_log=True, should_stop=None):
     t0 = time.perf_counter()
     p = dict(profile)
     trace = []
@@ -332,6 +332,12 @@ def advise_v10(profile, verbose=True, save_log=True):
     # 5) 生成 + 校验 + 重试
     errors, data = [], None
     for attempt in range(1, C.MAX_ATTEMPTS + 1):
+        # 实验8：任务被取消后不再发起下一次模型调用（当前调用无法中断）
+        if should_stop and should_stop():
+            errors = ["cancelled: 任务已取消，停止后续模型调用"]
+            trace.append({"attempt": attempt, "errors": errors,
+                          "prompt_chars": 0})
+            break
         context = "\n\n".join(
             "[来源%d] 《%s》（%s）\n%s" % (i, s["title"], s["source"], s["text"])
             for i, s in enumerate(sources, 1))
@@ -385,6 +391,10 @@ def advise_v10(profile, verbose=True, save_log=True):
         reasons = data["reasons"]
         risks = data["risks"]
         actions = data["actions"]
+        # 实验8 缺陷修复：报录比缺失时，不能依赖模型主动提示。
+        # 由程序根据已核对的 facts 追加数据质量风险，避免用户误以为数据完整。
+        if f.get("pending") and not any("待核实" in str(r) for r in risks):
+            risks = list(risks) + ["报录比数据缺失，待核实，请以官网为准"]
         citations = sorted(set(re.findall(r"\[来源\d+\]", " ".join(
             [summary] + [str(x) for x in reasons] + [str(x) for x in risks]))
             + list(data.get("citations") or [])))

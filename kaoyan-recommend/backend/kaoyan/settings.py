@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     'universities',
     'recommend',
     'rag.apps.RagConfig',
+    'advisor.apps.AdvisorConfig',
 ]
 
 MIDDLEWARE = [
@@ -65,7 +66,16 @@ USE_TZ = True
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CORS_ALLOWED_ORIGINS = ["http://localhost:5173"]
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+# ---- 实验8：AI 任务集成配置（超时、保留期、故障注入）----
+ADVISOR_TASK_TIMEOUT = int(os.environ.get("ADVISOR_TASK_TIMEOUT", "150"))
+ADVISOR_RETENTION_DAYS = int(os.environ.get("ADVISOR_RETENTION_DAYS", "7"))
+# 仅用于课堂演示“AI 不可用”的降级流程；生产环境应置为 0
+ADVISOR_ALLOW_FAULT_INJECTION = os.environ.get("ADVISOR_ALLOW_FAULT_INJECTION", "1") == "1"
 
 LOG_DIR = os.path.join(BASE_DIR, 'logs')
 os.makedirs(LOG_DIR, exist_ok=True)
@@ -73,15 +83,27 @@ os.makedirs(LOG_DIR, exist_ok=True)
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
+    'formatters': {
+        'plain': {'format': '%(asctime)s %(levelname)s %(name)s %(message)s'},
+    },
     'handlers': {
         'file': {
             'level': 'INFO',
             'class': 'logging.FileHandler',
             'filename': os.path.join(LOG_DIR, 'app.log'),
+            'formatter': 'plain',
+        },
+        'advisor': {
+            'level': 'INFO',
+            'class': 'logging.FileHandler',
+            'filename': os.path.join(LOG_DIR, 'advisor.log'),
+            'formatter': 'plain',
+            'encoding': 'utf-8',
         },
     },
     'loggers': {
         'recommend': {'handlers': ['file'], 'level': 'INFO'},
         'universities': {'handlers': ['file'], 'level': 'INFO'},
+        'advisor': {'handlers': ['advisor'], 'level': 'INFO', 'propagate': False},
     },
 }

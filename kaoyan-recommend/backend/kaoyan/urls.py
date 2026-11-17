@@ -7,4 +7,5 @@ urlpatterns = [
     path('api/', include('universities.urls')),
     path('api/', include('recommend.urls')),
     path('api/', include('rag.urls')),
+    path('api/', include('advisor.urls')),
 ]
