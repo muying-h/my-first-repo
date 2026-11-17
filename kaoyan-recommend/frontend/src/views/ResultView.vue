@@ -12,6 +12,7 @@
         <p>理由：{{ c.reason }}</p>
         <p v-if="c.risk">风险：{{ c.risk }}</p>
         <p v-if="c.pending" style="color:#b8860b;">△ 待核实：数据缺失，请以官网为准</p>
+        <button @click="assess(c)" style="margin-top:6px;">评估报考把握</button>
       </div>
     </div>
     <button @click="$router.push('/')">返回首页</button>
@@ -20,15 +21,28 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import axios from 'axios'
 
 const route = useRoute()
+const router = useRouter()
 const loading = ref(true)
 const error = ref('')
 const degraded = ref(false)
 const notice = ref('')
 const candidates = ref([])
+
+const assess = (c) => {
+  router.push({
+    path: '/advisor',
+    query: {
+      university: c.university,
+      major: c.major,
+      scoreLine: c.score_line,
+      profileId: route.params.profileId,
+    },
+  })
+}
 
 onMounted(async () => {
   try {

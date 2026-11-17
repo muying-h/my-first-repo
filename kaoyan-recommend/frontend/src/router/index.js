@@ -3,12 +3,16 @@ import HomeView from '../views/HomeView.vue'
 import ProfileForm from '../views/ProfileForm.vue'
 import ResultView from '../views/ResultView.vue'
 import UniversityList from '../views/UniversityList.vue'
+import AdvisorView from '../views/AdvisorView.vue'
+import AdvisorTaskView from '../views/AdvisorTaskView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
   { path: '/profile', component: ProfileForm },
   { path: '/result/:profileId', component: ResultView },
   { path: '/universities', component: UniversityList },
+  { path: '/advisor', component: AdvisorView },
+  { path: '/advisor/task/:taskNo', component: AdvisorTaskView },
 ]
 
 export default createRouter({
