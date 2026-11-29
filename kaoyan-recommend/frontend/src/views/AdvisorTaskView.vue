@@ -211,9 +211,8 @@
 <script setup>
 import { computed, onUnmounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import axios from 'axios'
+import http, { errMsg } from '../api'
 
-const API = 'http://127.0.0.1:8000'
 const route = useRoute()
 const router = useRouter()
 const taskNo = route.params.taskNo
@@ -277,7 +276,7 @@ const schedule = () => {
 const load = async (silent = false) => {
   if (!alive) return
   try {
-    const { data } = await axios.get(`${API}/api/advisor/tasks/${taskNo}`)
+    const { data } = await http.get(`/advisor/tasks/${taskNo}`)
     task.value = data
     pollFails = 0
     pollError.value = ''
@@ -300,21 +299,21 @@ const load = async (silent = false) => {
 const cancel = async () => {
   if (!window.confirm('取消后本次评估不会保存结果，确定取消吗？')) return
   try {
-    const { data } = await axios.post(`${API}/api/advisor/tasks/${taskNo}/cancel`)
+    const { data } = await http.post(`/advisor/tasks/${taskNo}/cancel`)
     task.value = data
     // 稍后再读一次，确认迟到的模型结果是否已丢弃
     setTimeout(() => load(true), 3000)
   } catch (e) {
-    alert((e.response && e.response.data && e.response.data.message) || '取消失败，请稍后重试')
+    alert(errMsg(e, '取消失败，请稍后重试'))
   }
 }
 
 const retry = async () => {
   try {
-    const { data } = await axios.post(`${API}/api/advisor/tasks/${taskNo}/retry`)
+    const { data } = await http.post(`/advisor/tasks/${taskNo}/retry`)
     router.push('/advisor/task/' + data.task_no)
   } catch (e) {
-    alert((e.response && e.response.data && e.response.data.message) || '重试失败，请稍后重试')
+    alert(errMsg(e, '重试失败，请稍后重试'))
   }
 }
 
@@ -331,7 +330,7 @@ const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean).slice(0,
 const saveEdit = async () => {
   saving.value = true
   try {
-    const { data } = await axios.post(`${API}/api/advisor/tasks/${taskNo}/save`, {
+    const { data } = await http.post(`/advisor/tasks/${taskNo}/save`, {
       summary: editForm.summary,
       reasons: lines(editForm.reasons),
       risks: lines(editForm.risks),
@@ -340,7 +339,7 @@ const saveEdit = async () => {
     task.value = data
     editOpen.value = false
   } catch (e) {
-    alert((e.response && e.response.data && e.response.data.message) || '保存失败，请稍后重试')
+    alert(errMsg(e, '保存失败，请稍后重试'))
   } finally {
     saving.value = false
   }
@@ -349,11 +348,11 @@ const saveEdit = async () => {
 const doHandoff = async () => {
   handing.value = true
   try {
-    const { data } = await axios.post(`${API}/api/advisor/tasks/${taskNo}/handoff`, { note: handoffNote.value })
+    const { data } = await http.post(`/advisor/tasks/${taskNo}/handoff`, { note: handoffNote.value })
     task.value = data
     handoffOpen.value = false
   } catch (e) {
-    alert((e.response && e.response.data && e.response.data.message) || '转人工失败，请稍后重试')
+    alert(errMsg(e, '转人工失败，请稍后重试'))
   } finally {
     handing.value = false
   }
@@ -362,10 +361,10 @@ const doHandoff = async () => {
 const abandon = async () => {
   if (!window.confirm('放弃后本次结果不会用于任何判断，记录仅保留审计。确定放弃吗？')) return
   try {
-    const { data } = await axios.post(`${API}/api/advisor/tasks/${taskNo}/abandon`)
+    const { data } = await http.post(`/advisor/tasks/${taskNo}/abandon`)
     task.value = data
   } catch (e) {
-    alert((e.response && e.response.data && e.response.data.message) || '操作失败，请稍后重试')
+    alert(errMsg(e, '操作失败，请稍后重试'))
   }
 }
 

@@ -3,9 +3,33 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-demo-key-change-in-production'
-DEBUG = False
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+def _load_dotenv(path):
+    """可选读取 backend/.env；已存在的环境变量优先，避免覆盖命令行配置。"""
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_dotenv(os.path.join(BASE_DIR, ".env"))
+
+
+def _env_list(name, default):
+    return [item.strip() for item in os.environ.get(name, default).split(",")
+            if item.strip()]
+
+
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY",
+                            'django-insecure-demo-key-change-in-production')
+DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
+# 本地运行时用 localhost/127.0.0.1；局域网演示可在 .env 追加本机 IP
+ALLOWED_HOSTS = _env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -66,16 +90,15 @@ USE_TZ = True
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
+CORS_ALLOWED_ORIGINS = _env_list(
+    "DJANGO_CORS_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173")
 
 # ---- 实验8：AI 任务集成配置（超时、保留期、故障注入）----
 ADVISOR_TASK_TIMEOUT = int(os.environ.get("ADVISOR_TASK_TIMEOUT", "150"))
 ADVISOR_RETENTION_DAYS = int(os.environ.get("ADVISOR_RETENTION_DAYS", "7"))
-# 仅用于课堂演示“AI 不可用”的降级流程；生产环境应置为 0
-ADVISOR_ALLOW_FAULT_INJECTION = os.environ.get("ADVISOR_ALLOW_FAULT_INJECTION", "1") == "1"
+# 仅用于课堂演示“AI 不可用”的降级流程；默认关闭，演示时在 .env 置为 1
+ADVISOR_ALLOW_FAULT_INJECTION = os.environ.get("ADVISOR_ALLOW_FAULT_INJECTION", "0") == "1"
 
 LOG_DIR = os.path.join(BASE_DIR, 'logs')
 os.makedirs(LOG_DIR, exist_ok=True)

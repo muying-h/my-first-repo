@@ -27,6 +27,10 @@ class AdvisorTask(models.Model):
     task_no = models.CharField(max_length=32, unique=True, verbose_name="任务编号")
     client_token = models.CharField(max_length=64, unique=True, null=True,
                                     blank=True, verbose_name="客户端幂等令牌")
+    # 匿名访客标识：由浏览器首次访问时生成并保存在 localStorage，
+    # 只用于“我的评估记录”归属，不含任何身份信息。
+    visitor_id = models.CharField(max_length=64, blank=True, default="",
+                                  db_index=True, verbose_name="匿名访客标识")
     parent_task_no = models.CharField(max_length=32, blank=True,
                                       verbose_name="来源任务编号")
     status = models.CharField(max_length=16, choices=STATUS_CHOICES,

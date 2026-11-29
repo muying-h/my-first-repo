@@ -44,4 +44,18 @@ class Command(BaseCommand):
             defaults={"score_line": 308, "ratio": "6.2:1", "enrollment": 60, "pending": False, "source": "研招网"}
         )
 
+        # 近三年复试线（来源：docs_kb 中各校招生简章摘录；报录比未公布，标为待核实）
+        history = {
+            m1: [(2023, 338), (2024, 341)],
+            m2: [(2023, 315), (2024, 318)],
+            m3: [(2023, 295), (2024, 302)],
+        }
+        for major, rows in history.items():
+            for year, line in rows:
+                Admission.objects.get_or_create(
+                    major=major, year=year,
+                    defaults={"score_line": line, "ratio": "", "enrollment": None,
+                              "pending": True, "source": "样例招生简章（复试线）"}
+                )
+
         self.stdout.write(self.style.SUCCESS("样例数据导入成功"))

@@ -110,3 +110,28 @@ def task_payload(task, deduplicated=False):
                                      AdvisorTask.STATUS_SUCCESS),
         "poll_after_ms": 1500,
     }
+
+
+def task_summary(task):
+    """历史列表用的精简结构，不返回完整结果与来源，减少列表响应体积。"""
+    result = task.result_json or {}
+    edited = task.edited_json or {}
+    summary = edited.get("summary") or result.get("summary") or ""
+    return {
+        "task_no": task.task_no,
+        "status": task.status,
+        "status_text": task.get_status_display(),
+        "created_at": _iso(task.created_at),
+        "finished_at": _iso(task.finished_at),
+        "university": task.university,
+        "major": task.major,
+        "score": task.score,
+        "verdict": result.get("verdict"),
+        "summary": summary[:160],
+        "degraded": task.degraded,
+        "handoff": task.handoff,
+        "abandoned": task.abandoned,
+        "edited": bool(task.edited_json),
+        "can_retry": task.status in (AdvisorTask.STATUS_FAILED,
+                                     AdvisorTask.STATUS_SUCCESS),
+    }

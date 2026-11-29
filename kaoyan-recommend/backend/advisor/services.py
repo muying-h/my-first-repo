@@ -36,7 +36,7 @@ def new_task_no():
     return "ADV-%s-%04X" % (stamp, random.randint(0, 0xFFFF))
 
 
-def create_task(data, parent_task_no=""):
+def create_task(data, parent_task_no="", visitor_id=""):
     """创建任务；client_token 相同则直接返回已有任务（幂等，防重复提交）。"""
     token = (data.get("client_token") or "").strip() or None
     if token:
@@ -55,6 +55,7 @@ def create_task(data, parent_task_no=""):
     task = AdvisorTask(
         task_no=new_task_no(),
         client_token=token,
+        visitor_id=visitor_id or "",
         parent_task_no=parent_task_no,
         university=data["university"],
         major=data["major"],

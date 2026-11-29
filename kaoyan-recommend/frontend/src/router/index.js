@@ -5,6 +5,7 @@ import ResultView from '../views/ResultView.vue'
 import UniversityList from '../views/UniversityList.vue'
 import AdvisorView from '../views/AdvisorView.vue'
 import AdvisorTaskView from '../views/AdvisorTaskView.vue'
+import HistoryView from '../views/HistoryView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
@@ -13,9 +14,13 @@ const routes = [
   { path: '/universities', component: UniversityList },
   { path: '/advisor', component: AdvisorView },
   { path: '/advisor/task/:taskNo', component: AdvisorTaskView },
+  { path: '/history', component: HistoryView },
 ]
 
 export default createRouter({
   history: createWebHistory(),
   routes,
+  scrollBehavior() {
+    return { top: 0 }
+  },
 })

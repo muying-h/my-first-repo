@@ -56,8 +56,10 @@ class RuleRecommendEngine:
             results.append({
                 'university': university.name,
                 'major': major.name,
+                'year': admission.year,
                 'score_line': admission.score_line,
                 'ratio': admission.ratio or '待核实',
+                'enrollment': admission.enrollment,
                 'reason': reason,
                 'risk': risk,
                 'pending': admission.pending,

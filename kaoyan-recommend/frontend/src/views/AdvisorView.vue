@@ -19,7 +19,7 @@
         <strong v-else>{{ form.major }}</strong>
       </div>
       <div v-if="scoreLine" class="target-item">
-        <span class="k">2025 复试线</span><strong>{{ scoreLine }} 分</strong>
+        <span class="k">最新复试线</span><strong>{{ scoreLine }} 分</strong>
       </div>
     </div>
 
@@ -65,9 +65,8 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import axios from 'axios'
+import http, { errMsg } from '../api'
 
-const API = 'http://127.0.0.1:8000'
 const route = useRoute()
 const router = useRouter()
 
@@ -102,7 +101,7 @@ const applyProfile = async () => {
   const id = route.query.profileId
   if (!id) return
   try {
-    const { data } = await axios.get(`${API}/api/profile/${id}`)
+    const { data } = await http.get(`/profile/${id}`)
     const parts = []
     if (data.undergraduate_school) parts.push(data.undergraduate_school)
     if (data.undergraduate_major) parts.push(data.undergraduate_major)
@@ -136,7 +135,7 @@ const submit = async () => {
       client_token: token.value,
     }
     if (route.query.simulate) payload.simulate = String(route.query.simulate)
-    const { data } = await axios.post(`${API}/api/advisor/tasks`, payload)
+    const { data } = await http.post('/advisor/tasks', payload)
     token.value = newToken()
     router.replace({ path: '/advisor/task/' + data.task_no })
   } catch (e) {
@@ -152,7 +151,7 @@ const submit = async () => {
     } else if (body && body.message) {
       error.value = body.message
     } else {
-      error.value = '提交失败：无法连接后端服务，请确认服务已启动后重试'
+      error.value = errMsg(e, '提交失败：无法连接后端服务，请确认服务已启动后重试')
     }
   } finally {
     submitting.value = false
