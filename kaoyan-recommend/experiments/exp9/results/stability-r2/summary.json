@@ -1,0 +1,37 @@
+{
+ "tag": "stability-r2",
+ "label": "v1.2 最终版稳定性（含修复记录）",
+ "started_at": "2026-12-01 08:46:37",
+ "total_cases": 4,
+ "repeat": 3,
+ "executed": 12,
+ "passed": 12,
+ "failed": 0,
+ "not_run": 0,
+ "pass_rate": 1.0,
+ "by_category": {
+  "正常": {
+   "total": 6,
+   "passed": 6
+  },
+  "边界": {
+   "total": 3,
+   "passed": 3
+  },
+  "异常": {
+   "total": 3,
+   "passed": 3
+  }
+ },
+ "avg_structured_seconds": 12.23,
+ "max_structured_seconds": 18.12,
+ "total_model_calls": 11,
+ "total_tokens": 1161,
+ "wall_seconds": 122.7,
+ "failures": [],
+ "manual_pending": [
+  "N01",
+  "N07",
+  "N12"
+ ]
+}

@@ -1,0 +1,81 @@
+[
+ {
+  "case": "近似词+空数组",
+  "after": {
+   "summary": "已核对",
+   "verdict": "稳妥",
+   "gap": 14,
+   "reasons": [
+    "分差已核对[来源1]"
+   ],
+   "risks": [
+    "报录比数据缺失，待核实，请以官网为准"
+   ],
+   "actions": [
+    "核对复试科目与差额比例",
+    "按分差调整目标或准备调剂"
+   ],
+   "citations": [
+    "[来源1]"
+   ],
+   "repairs": [
+    "citations: [] -> ['[来源1]']",
+    "verdict: 稳底 -> 稳妥",
+    "risks: 规则补齐",
+    "actions: 规则补齐"
+   ]
+  },
+  "errors": []
+ },
+ {
+  "case": "越界引用",
+  "after": {
+   "summary": "见资料[来源2]",
+   "verdict": "稳妥",
+   "gap": 0,
+   "reasons": [
+    "a"
+   ],
+   "risks": [
+    "b",
+    "报录比数据缺失，待核实，请以官网为准"
+   ],
+   "actions": [
+    "c"
+   ],
+   "citations": [
+    "[来源2]"
+   ],
+   "repairs": [
+    "citations: ['[来源9]'] -> ['[来源2]']",
+    "risks: 补充待核实"
+   ]
+  },
+  "errors": []
+ },
+ {
+  "case": "待核实前置",
+  "after": {
+   "summary": "s",
+   "verdict": "保底",
+   "gap": 20,
+   "reasons": [
+    "a"
+   ],
+   "risks": [
+    "竞争",
+    "报录比数据缺失，待核实，请以官网为准"
+   ],
+   "actions": [
+    "c"
+   ],
+   "citations": [
+    "[来源1]"
+   ],
+   "repairs": [
+    "risks: 补充待核实"
+   ]
+  },
+  "errors": []
+ }
+]

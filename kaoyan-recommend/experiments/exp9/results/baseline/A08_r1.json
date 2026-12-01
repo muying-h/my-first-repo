@@ -1,0 +1,93 @@
+{
+ "case_id": "A08",
+ "title": "模拟模型不可用（故障注入）",
+ "category": "异常",
+ "kind": "error",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 330,
+  "simulate": "error"
+ },
+ "precondition": "同上",
+ "judgement": "任务 failed，错误码 AI_UNAVAILABLE，degraded=true，带规则结论。",
+ "tag": "baseline",
+ "repeat": 1,
+ "started_at": "2026-12-01 08:14:31",
+ "wall_seconds": 1.1,
+ "http_create": 202,
+ "task_no": "ADV-20261201-081430-A9D4",
+ "status": "failed",
+ "result": {
+  "status": "ok",
+  "verdict": "保底",
+  "gap": 22,
+  "summary": "W大学：计算机技术2025复试线 308 分，分差 22 分；报录比 6.2:1；结论：保底",
+  "reasons": [],
+  "risks": [
+   "该结论由规则引擎生成，未经过模型解释与检索佐证"
+  ],
+  "actions": [
+   "核对官网复试线与报录比",
+   "如仍无把握，转人工咨询"
+  ],
+  "citations": [],
+  "sources": [],
+  "checks": "规则引擎（降级）",
+  "degraded": true,
+  "error": null
+ },
+ "degraded": true,
+ "error": {
+  "code": "AI_UNAVAILABLE",
+  "message": "模型服务不可用（模拟）：Ollama 连接失败（HTTP 503），已切换规则结论。"
+ },
+ "elapsed_seconds": null,
+ "calls": 0,
+ "tokens": 0,
+ "checks": [
+  {
+   "name": "任务失败",
+   "ok": true,
+   "detail": "status=failed"
+  },
+  {
+   "name": "错误码正确",
+   "ok": true,
+   "detail": "code=AI_UNAVAILABLE"
+  },
+  {
+   "name": "标记降级",
+   "ok": true,
+   "detail": "degraded=True"
+  },
+  {
+   "name": "带规则结论",
+   "ok": true,
+   "detail": "verdict=保底"
+  },
+  {
+   "name": "提示可重试",
+   "ok": true,
+   "detail": "模型服务不可用（模拟）：Ollama 连接失败（HTTP 503），已切换规则结论。"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.0,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "failed"
+  }
+ ],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

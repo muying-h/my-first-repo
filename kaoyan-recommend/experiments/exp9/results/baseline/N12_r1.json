@@ -1,0 +1,247 @@
+{
+ "case_id": "N12",
+ "title": "分数上界 500 分",
+ "category": "边界",
+ "kind": "structured",
+ "input": {
+  "university": "Z大学",
+  "major": "计算机科学与技术",
+  "score": 500,
+  "background": "双非计算机",
+  "region": "江苏"
+ },
+ "precondition": "接口允许的最大分数 500；复试线 345",
+ "judgement": "合法上界输入应正常受理并判保底。",
+ "tag": "baseline",
+ "repeat": 1,
+ "started_at": "2026-12-01 08:14:15",
+ "wall_seconds": 17.58,
+ "http_create": 202,
+ "task_no": "ADV-20261201-081357-ECCF",
+ "status": "success",
+ "result": {
+  "version": "v1.0",
+  "input": {
+   "target_university": "Z大学",
+   "target_major": "计算机科学与技术",
+   "score": 500,
+   "background": "双非计算机",
+   "region": "江苏"
+  },
+  "model": "qwen2.5:0.5b",
+  "status": "fallback",
+  "verdict": "保底",
+  "gap": 155,
+  "summary": "Z大学计算机科学与技术：分差 +155 分，按规则判为保底；模型输出未通过校验，已回退规则结论。",
+  "reasons": [
+   "2025 年复试线 345 分",
+   "考生预估分 500 分，分差 +155 分"
+  ],
+  "risks": [],
+  "actions": [
+   "核对复试科目与差额比例",
+   "按分差调整目标或准备调剂"
+  ],
+  "citations": [],
+  "facts": {
+   "university": "Z大学",
+   "level": "985",
+   "region": "江苏",
+   "major": "计算机科学与技术",
+   "degree_type": "学硕",
+   "exam_subjects": "政治/英语/数一/408",
+   "year": 2025,
+   "score_line": 345,
+   "ratio": "12.5:1",
+   "enrollment": 50,
+   "pending": 0
+  },
+  "sources": [
+   {
+    "no": "[来源1]",
+    "chunk_id": "doc5-c01",
+    "title": "2025年三所样例院校复试线公告汇总",
+    "source": "doc5_2025复试线公告汇总.md"
+   },
+   {
+    "no": "[来源2]",
+    "chunk_id": "doc1-c01",
+    "title": "Z大学2025年硕士研究生招生简章摘录",
+    "source": "doc1_Z大学招生简章摘录.md"
+   },
+   {
+    "no": "[来源3]",
+    "chunk_id": "doc1-c02",
+    "title": "Z大学2025年硕士研究生招生简章摘录",
+    "source": "doc1_Z大学招生简章摘录.md"
+   }
+  ],
+  "checks": "未通过（已回退）",
+  "errors": [
+   "enum: verdict=稳底 不在允许取值 保底/稳妥/冲刺/不建议 内"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "errors": [
+     "verdict: 分差 155 的规则结论是 保底，模型给出 稳妥；请把 verdict 改为 保底",
+     "schema: reasons/risks/actions 必须为非空数组",
+     "citation: 未给出任何来源引用"
+    ],
+    "prompt_chars": 2087,
+    "prompt_eval_count": 1403,
+    "eval_count": 54,
+    "tokens_per_second": null
+   },
+   {
+    "attempt": 2,
+    "errors": [
+     "enum: verdict=稳底 不在允许取值 保底/稳妥/冲刺/不建议 内"
+    ],
+    "prompt_chars": 2226,
+    "prompt_eval_count": 1479,
+    "eval_count": 125,
+    "tokens_per_second": null
+   }
+  ],
+  "calls": 2,
+  "tokens": 179,
+  "elapsed_seconds": 17.31,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1201_081415.json"
+ },
+ "degraded": true,
+ "error": null,
+ "elapsed_seconds": 17.31,
+ "calls": 2,
+ "tokens": 179,
+ "checks": [
+  {
+   "name": "任务成功",
+   "ok": true,
+   "detail": "http=202 status=success"
+  },
+  {
+   "name": "G1 字段完整",
+   "ok": false,
+   "detail": "status=fallback verdict=保底"
+  },
+  {
+   "name": "G2 结论与分差",
+   "ok": true,
+   "detail": "verdict=保底 gap=155 期望 保底/155"
+  },
+  {
+   "name": "G3 引用可追溯",
+   "ok": false,
+   "detail": "来源 3 段，正文标记 []，citations []"
+  },
+  {
+   "name": "G4 数值有据",
+   "ok": true,
+   "detail": "资料外数字 []"
+  },
+  {
+   "name": "G9 响应时间",
+   "ok": true,
+   "detail": "17.31 秒（上限 60）"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.0,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 2.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 3.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 4.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 5.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 6.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 7.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 8.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 9.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 10.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 11.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 12.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 13.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 14.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 15.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 16.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 17.5,
+   "http": 200,
+   "status": "success"
+  }
+ ],
+ "pass": false,
+ "fail_reason": "G1 字段完整：status=fallback verdict=保底；G3 引用可追溯：来源 3 段，正文标记 []，citations []",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

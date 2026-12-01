@@ -1,0 +1,60 @@
+{
+ "case_id": "A03",
+ "title": "缺少初试分数",
+ "category": "异常",
+ "kind": "validation",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术"
+ },
+ "precondition": "score 为必填",
+ "judgement": "HTTP 400，错误字段含 score，任务不创建。",
+ "tag": "r2",
+ "repeat": 1,
+ "started_at": "2026-12-01 08:42:47",
+ "wall_seconds": 0.02,
+ "http_create": 400,
+ "task_no": null,
+ "status": null,
+ "result": {
+  "code": "VALIDATION_ERROR",
+  "message": "输入不合法，请按提示修改后重试",
+  "fields": {
+   "score": [
+    "该字段是必填项。"
+   ]
+  }
+ },
+ "degraded": null,
+ "error": {
+  "code": "VALIDATION_ERROR",
+  "message": "输入不合法，请按提示修改后重试",
+  "fields": {
+   "score": [
+    "该字段是必填项。"
+   ]
+  }
+ },
+ "elapsed_seconds": 0,
+ "calls": 0,
+ "tokens": 0,
+ "checks": [
+  {
+   "name": "HTTP 400",
+   "ok": true,
+   "detail": "http=400 body={\"code\": \"VALIDATION_ERROR\", \"message\": \"输入不合法，请按提示修改后重试\", \"fields\": {\"score\": [\"该字段是必填项。\"]}}"
+  },
+  {
+   "name": "指出错误字段",
+   "ok": true,
+   "detail": "fields=['score']"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

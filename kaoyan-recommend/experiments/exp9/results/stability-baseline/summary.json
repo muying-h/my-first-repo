@@ -1,0 +1,43 @@
+{
+ "tag": "stability-baseline",
+ "label": "v1.0 基线稳定性",
+ "started_at": "2026-12-01 08:27:30",
+ "total_cases": 4,
+ "repeat": 3,
+ "executed": 12,
+ "passed": 11,
+ "failed": 1,
+ "not_run": 0,
+ "pass_rate": 0.9167,
+ "by_category": {
+  "正常": {
+   "total": 6,
+   "passed": 5
+  },
+  "边界": {
+   "total": 3,
+   "passed": 3
+  },
+  "异常": {
+   "total": 3,
+   "passed": 3
+  }
+ },
+ "avg_structured_seconds": 13.3,
+ "max_structured_seconds": 19.34,
+ "total_model_calls": 13,
+ "total_tokens": 1266,
+ "wall_seconds": 131.9,
+ "failures": [
+  {
+   "id": "N07",
+   "repeat": 3,
+   "reason": "G1 字段完整：status=fallback verdict=保底；G3 引用可追溯：来源 3 段，正文标记 []，citations []"
+  }
+ ],
+ "manual_pending": [
+  "N01",
+  "N07",
+  "N12"
+ ]
+}

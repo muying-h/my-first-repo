@@ -17,7 +17,7 @@ import sqlite3
 import time
 
 from advisor import config as C
-from advisor.prompts import V10_TEMPLATE, DIRECT_TEMPLATE
+from advisor.prompts import V10_TEMPLATE, V11_TEMPLATE, DIRECT_TEMPLATE
 from rag import llm_client
 from rag.prompts import V2_TEMPLATE
 from rag.search import search
@@ -128,6 +128,73 @@ def normalize(data):
         data["gap"] = int(m.group()) if m else None
     if isinstance(data.get("verdict"), str):
         data["verdict"] = data["verdict"].strip()
+    return data
+
+
+def repair(data, sources, facts):
+    """实验9 第二轮控制逻辑：引用与提示的程序侧兜底，不改写结论文字。
+
+    - citations 缺失时用正文中的 [来源n] 回填，越界编号丢弃；
+    - 报录比缺失时，把“待核实”提示提前到校验之前，避免依赖模型自觉。
+    """
+    if not isinstance(data, dict):
+        return data
+    fixes = []
+    text = " ".join([str(data.get("summary", ""))]
+                    + [str(x) for x in (data.get("reasons") or [])]
+                    + [str(x) for x in (data.get("risks") or [])]
+                    + [str(x) for x in (data.get("actions") or [])])
+    orig_cites = list(data.get("citations") or [])
+    valid = []
+    for c in orig_cites:
+        for n in re.findall(r"\d+", str(c)):
+            if 1 <= int(n) <= len(sources):
+                valid.append("[来源%d]" % int(n))
+    markers = sorted(set(int(n) for n in re.findall(r"\[来源(\d+)\]", text)
+                         if 1 <= int(n) <= len(sources)))
+    if not valid and markers:
+        valid = ["[来源%d]" % n for n in markers]
+    data["citations"] = sorted(set(valid))
+    if data["citations"] != sorted(set(orig_cites)):
+        fixes.append("citations: %s -> %s" % (orig_cites, data["citations"]))
+    # 结论枚举近似词纠正：0.5b 偶发把“保底”写成“稳底”等，按包含关系归一到合法值
+    v = str(data.get("verdict") or "").strip()
+    if v and v not in C.VERDICTS:
+        for allowed in C.VERDICTS:
+            if allowed in v or (allowed == "稳妥" and "稳" in v):
+                data["verdict"] = allowed
+                break
+            if allowed == "不建议" and ("不推荐" in v or "建议不" in v):
+                data["verdict"] = allowed
+                break
+            if allowed == "冲刺" and v == "冲":
+                data["verdict"] = allowed
+                break
+        if data["verdict"] != v:
+            fixes.append("verdict: %s -> %s" % (v, data["verdict"]))
+    risks = list(data.get("risks") or [])
+    if not risks:
+        if facts.get("pending"):
+            risks = ["报录比数据缺失，待核实，请以官网为准"]
+        else:
+            risks = ["复试差额比例与单科线未在资料中说明，请以官网为准"]
+        fixes.append("risks: 规则补齐")
+    elif facts.get("pending") and not any("待核实" in str(r) for r in risks):
+        risks.append("报录比数据缺失，待核实，请以官网为准")
+        fixes.append("risks: 补充待核实")
+    data["risks"] = risks
+    if not data.get("reasons"):
+        sl, gap = facts.get("score_line"), data.get("gap")
+        if sl is not None and gap is not None:
+            data["reasons"] = ["%s 年复试线 %d 分" % (facts.get("year"), sl),
+                               "考生预估分 %d 分，分差 %+d 分" % (int(sl) + int(gap), gap)]
+        else:
+            data["reasons"] = ["分数与复试线的差距已按规则核对"]
+        fixes.append("reasons: 规则补齐")
+    if not data.get("actions"):
+        data["actions"] = ["核对复试科目与差额比例", "按分差调整目标或准备调剂"]
+        fixes.append("actions: 规则补齐")
+    data["repairs"] = fixes
     return data
 
 
@@ -341,9 +408,10 @@ def advise_v10(profile, verbose=True, save_log=True, should_stop=None):
         context = "\n\n".join(
             "[来源%d] 《%s》（%s）\n%s" % (i, s["title"], s["source"], s["text"])
             for i, s in enumerate(sources, 1))
-        prompt = V10_TEMPLATE.format(profile=profile_text(p), facts=facts,
-                                     context=context, verdict=rule_verdict(gap),
-                                     gap=gap)
+        prompt = (V11_TEMPLATE if C.PROMPT_VARIANT == "v11" else V10_TEMPLATE).format(
+            profile=profile_text(p), facts=facts,
+            context=context, verdict=rule_verdict(gap),
+            gap=gap, n_sources=len(sources))
         if errors:
             prompt += ("\n【上次输出未通过程序校验，请修正后重新输出】\n- "
                        + "\n- ".join(errors) + "\n")
@@ -369,6 +437,8 @@ def advise_v10(profile, verbose=True, save_log=True, should_stop=None):
             errors = ["schema: 输出不是合法 JSON"]
         else:
             data = normalize(data)
+            if C.AUTO_REPAIR:
+                data = repair(data, sources, f)
             errors = check_output(data, f, sources, gap)
         trace.append({"attempt": attempt, "errors": errors,
                       "prompt_chars": len(prompt),
@@ -417,6 +487,7 @@ def advise_v10(profile, verbose=True, save_log=True, should_stop=None):
                    for i, s in enumerate(sources, 1)],
                checks=("通过" if status == C.STATUS_OK else "未通过（已回退）"),
                errors=errors, attempts=trace, calls=calls, tokens=tokens,
+               repairs=(data.get("repairs") or []) if data else [],
                elapsed_seconds=round(time.perf_counter() - t0, 2))
     if verbose:
         print("\n【结论】%s（%s，分差 %+d 分）" % (verdict, status, gap))

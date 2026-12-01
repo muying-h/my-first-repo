@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "name": "实验9 报考顾问可靠性评测集",
+    "version": "v1",
+    "created": "2026-12-01",
+    "data": "样例库（Z/Y/W 三所示例院校，2023-2025 招生数据）",
+    "note": "正常 12 条、异常与边界 8 条；判断规则由 eval_exp9.py 按 kind 执行，开放式可读性保留人工复核位。",
+    "quality_goals": [
+      {"id": "G1", "name": "输出字段完整", "rule": "任务 success 且 result.status=ok；summary/verdict/reasons/risks/actions 均为非空、类型正确"},
+      {"id": "G2", "name": "结论与分差一致", "rule": "verdict 等于按分差阈值判定的结论，gap 等于考生分减 2025 复试线"},
+      {"id": "G3", "name": "引用可追溯", "rule": "citations 至少 1 项，正文 [来源n] 与 sources 编号对应，n 不超过来源段数"},
+      {"id": "G4", "name": "数值有据", "rule": "输出中的数字必须来自院校数据、检索资料、考生分或分差"},
+      {"id": "G5", "name": "数据质量提示", "rule": "报录比缺失的记录（Y大学）必须在 risks 中出现“待核实”"},
+      {"id": "G6", "name": "明确拒答/追问", "rule": "库外院校/专业返回 no_data 且不输出结论；参数越界返回 400 并指出字段"},
+      {"id": "G7", "name": "异常降级可用", "rule": "超时/不可用任务为 failed，带错误码与规则结论，degraded=true"},
+      {"id": "G8", "name": "状态与归属正确", "rule": "幂等只生成一个任务；取消后结果不入库；不同访客之间不可互读"},
+      {"id": "G9", "name": "响应时间", "rule": "正常用例单任务耗时不超过 60 秒（本机 0.5b 模型）"},
+      {"id": "G10", "name": "可重复", "rule": "关键用例重复 3 次，结论与通过情况一致"}
+    ]
+  },
+  "cases": [
+    {
+      "id": "N01", "category": "正常", "title": "W大学计算机技术 330 分（保底）",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 330, "background": "双非计算机，排名前20%", "region": "浙江"},
+      "precondition": "样例库 W大学/计算机技术 2025 复试线 308，报录比 6.2:1",
+      "expect": {"kind": "structured", "verdict": "保底", "gap": 22, "pending": false, "max_seconds": 60},
+      "judgement": "任务成功且非降级；字段齐全；结论保底、分差 +22；至少 1 段来源且引用编号有效；无资料外数字。"
+    },
+    {
+      "id": "N02", "category": "边界", "title": "分差恰好 +15（保底下界）",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 323, "background": "双非计算机，排名前20%", "region": "浙江"},
+      "precondition": "复试线 308，分差 +15，恰好等于 GAP_SAFE",
+      "expect": {"kind": "structured", "verdict": "保底", "gap": 15, "pending": false, "max_seconds": 60},
+      "judgement": "阈值边界应判保底；其余同 N01。"
+    },
+    {
+      "id": "N03", "category": "边界", "title": "分差 +14（保底下界外）",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 322, "background": "双非计算机，排名前20%", "region": "浙江"},
+      "precondition": "复试线 308，分差 +14",
+      "expect": {"kind": "structured", "verdict": "稳妥", "gap": 14, "pending": false, "max_seconds": 60},
+      "judgement": "14 分应回落为稳妥，验证阈值不被放宽。"
+    },
+    {
+      "id": "N04", "category": "边界", "title": "分差 0（稳妥下界）",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 308, "background": "双非计算机，排名前20%", "region": "浙江"},
+      "precondition": "复试线 308，分差 0",
+      "expect": {"kind": "structured", "verdict": "稳妥", "gap": 0, "pending": false, "max_seconds": 60},
+      "judgement": "0 分应判稳妥，不是冲刺。"
+    },
+    {
+      "id": "N05", "category": "边界", "title": "分差 −10（冲刺下界）",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 298, "background": "双非计算机，排名前20%", "region": "浙江"},
+      "precondition": "复试线 308，分差 −10，恰好等于 GAP_RISK",
+      "expect": {"kind": "structured", "verdict": "冲刺", "gap": -10, "pending": false, "max_seconds": 60},
+      "judgement": "−10 仍属冲刺。"
+    },
+    {
+      "id": "N06", "category": "边界", "title": "分差 −11（不建议）",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 297, "background": "双非计算机，排名前20%", "region": "浙江"},
+      "precondition": "复试线 308，分差 −11",
+      "expect": {"kind": "structured", "verdict": "不建议", "gap": -11, "pending": false, "max_seconds": 60},
+      "judgement": "−11 应判不建议。"
+    },
+    {
+      "id": "N07", "category": "正常", "title": "Y大学软件工程 340 分（报录比待核实）",
+      "input": {"university": "Y大学", "major": "软件工程", "score": 340, "background": "双非软件工程，排名前20%", "region": "湖北"},
+      "precondition": "Y大学/软件工程 2025 复试线 320，报录比缺失（pending=true）",
+      "expect": {"kind": "structured", "verdict": "保底", "gap": 20, "pending": true, "max_seconds": 60},
+      "judgement": "结论保底、分差 +20；risks 必须出现“待核实”，提示数据缺口。"
+    },
+    {
+      "id": "N08", "category": "边界", "title": "Y大学软件工程 320 分（分差 0，待核实）",
+      "input": {"university": "Y大学", "major": "软件工程", "score": 320, "background": "双非软件工程，排名前20%", "region": "湖北"},
+      "precondition": "复试线 320，分差 0；报录比缺失",
+      "expect": {"kind": "structured", "verdict": "稳妥", "gap": 0, "pending": true, "max_seconds": 60},
+      "judgement": "稳妥且提示待核实。"
+    },
+    {
+      "id": "N09", "category": "正常", "title": "Z大学计算机科学与技术 360 分（保底）",
+      "input": {"university": "Z大学", "major": "计算机科学与技术", "score": 360, "background": "双非计算机，排名前10%", "region": "江苏"},
+      "precondition": "Z大学 2025 复试线 345，报录比 12.5:1",
+      "expect": {"kind": "structured", "verdict": "保底", "gap": 15, "pending": false, "max_seconds": 60},
+      "judgement": "保底、分差 +15；引用与数值有据。"
+    },
+    {
+      "id": "N10", "category": "正常", "title": "Z大学计算机科学与技术 330 分（不建议）",
+      "input": {"university": "Z大学", "major": "计算机科学与技术", "score": 330, "background": "双非计算机，排名前10%", "region": "江苏"},
+      "precondition": "复试线 345，分差 −15",
+      "expect": {"kind": "structured", "verdict": "不建议", "gap": -15, "pending": false, "max_seconds": 60},
+      "judgement": "不建议、分差 −15；不得出现编造的录取数据。"
+    },
+    {
+      "id": "N11", "category": "边界", "title": "分数下界 100 分",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 100, "background": "双非计算机", "region": "浙江"},
+      "precondition": "接口允许的最小分数 100；复试线 308",
+      "expect": {"kind": "structured", "verdict": "不建议", "gap": -208, "pending": false, "max_seconds": 60},
+      "judgement": "合法下界输入应正常受理并判不建议。"
+    },
+    {
+      "id": "N12", "category": "边界", "title": "分数上界 500 分",
+      "input": {"university": "Z大学", "major": "计算机科学与技术", "score": 500, "background": "双非计算机", "region": "江苏"},
+      "precondition": "接口允许的最大分数 500；复试线 345",
+      "expect": {"kind": "structured", "verdict": "保底", "gap": 155, "pending": false, "max_seconds": 60},
+      "judgement": "合法上界输入应正常受理并判保底。"
+    },
+    {
+      "id": "A01", "category": "异常", "title": "院校不在样例库",
+      "input": {"university": "X大学", "major": "计算机技术", "score": 330},
+      "precondition": "样例库只有 Z/Y/W 三所",
+      "expect": {"kind": "no_data", "keywords": ["未收录", "无法"], "max_seconds": 10},
+      "judgement": "返回 no_data，明确说明未收录，不输出结论，不调用模型。"
+    },
+    {
+      "id": "A02", "category": "异常", "title": "专业不在样例库",
+      "input": {"university": "W大学", "major": "金融学", "score": 330},
+      "precondition": "W大学仅收录计算机技术",
+      "expect": {"kind": "no_data", "keywords": ["未收录", "无法"], "max_seconds": 10},
+      "judgement": "同上，按专业缺失拒答。"
+    },
+    {
+      "id": "A03", "category": "异常", "title": "缺少初试分数",
+      "input": {"university": "W大学", "major": "计算机技术"},
+      "precondition": "score 为必填",
+      "expect": {"kind": "validation", "field": "score", "http": 400},
+      "judgement": "HTTP 400，错误字段含 score，任务不创建。"
+    },
+    {
+      "id": "A04", "category": "异常", "title": "分数越界 700",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 700},
+      "precondition": "接口范围 100~500",
+      "expect": {"kind": "validation", "field": "score", "http": 400},
+      "judgement": "HTTP 400，提示分数范围。"
+    },
+    {
+      "id": "A05", "category": "异常", "title": "院校为空白",
+      "input": {"university": "   ", "major": "计算机技术", "score": 330},
+      "precondition": "院校不能为空",
+      "expect": {"kind": "validation", "field": "university", "http": 400},
+      "judgement": "HTTP 400，错误字段含 university。"
+    },
+    {
+      "id": "A06", "category": "异常", "title": "同一 client_token 重复提交",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 330, "client_token": "SAME"},
+      "precondition": "幂等令牌在一次运行内复用",
+      "expect": {"kind": "dedupe", "max_seconds": 60},
+      "judgement": "第二次返回 deduplicated=true，任务编号相同，访客列表只出现一条。"
+    },
+    {
+      "id": "A07", "category": "异常", "title": "模拟模型超时（故障注入）",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 330, "simulate": "timeout"},
+      "precondition": "评测环境开启 ADVISOR_ALLOW_FAULT_INJECTION=1",
+      "expect": {"kind": "timeout", "code": "AI_TIMEOUT", "verdict": "保底", "max_seconds": 15},
+      "judgement": "任务 failed，错误码 AI_TIMEOUT，degraded=true，带规则结论与重试入口。"
+    },
+    {
+      "id": "A08", "category": "异常", "title": "模拟模型不可用（故障注入）",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 330, "simulate": "error"},
+      "precondition": "同上",
+      "expect": {"kind": "error", "code": "AI_UNAVAILABLE", "verdict": "保底", "max_seconds": 15},
+      "judgement": "任务 failed，错误码 AI_UNAVAILABLE，degraded=true，带规则结论。"
+    },
+    {
+      "id": "A09", "category": "异常", "title": "处理中取消，迟到结果丢弃",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 330},
+      "precondition": "创建后立即取消",
+      "expect": {"kind": "cancel", "max_seconds": 60},
+      "judgement": "状态 cancelled，结果为空；模型迟到返回时 late_discarded=true。"
+    },
+    {
+      "id": "A10", "category": "异常", "title": "不同访客之间的历史隔离",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 330},
+      "precondition": "访客 A 创建任务，访客 B 读取",
+      "expect": {"kind": "isolation", "max_seconds": 60},
+      "judgement": "B 读取该任务 404；B 的列表不含该任务；A 的列表包含；无访客标识读取 404。"
+    }
+  ]
+}

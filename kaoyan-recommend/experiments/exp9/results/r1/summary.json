@@ -1,0 +1,63 @@
+{
+ "tag": "r1",
+ "label": "v1.1 第一轮：Prompt 精简与枚举约束",
+ "started_at": "2026-12-01 08:19:26",
+ "total_cases": 22,
+ "repeat": 1,
+ "executed": 22,
+ "passed": 17,
+ "failed": 5,
+ "not_run": 0,
+ "pass_rate": 0.7727,
+ "by_category": {
+  "正常": {
+   "total": 4,
+   "passed": 3
+  },
+  "边界": {
+   "total": 8,
+   "passed": 4
+  },
+  "异常": {
+   "total": 10,
+   "passed": 10
+  }
+ },
+ "avg_structured_seconds": 14.14,
+ "max_structured_seconds": 17.87,
+ "total_model_calls": 24,
+ "total_tokens": 1824,
+ "wall_seconds": 221.5,
+ "failures": [
+  {
+   "id": "N03",
+   "repeat": 1,
+   "reason": "G1 字段完整：status=fallback verdict=稳妥；G3 引用可追溯：来源 3 段，正文标记 []，citations []"
+  },
+  {
+   "id": "N04",
+   "repeat": 1,
+   "reason": "G1 字段完整：status=fallback verdict=稳妥；G3 引用可追溯：来源 3 段，正文标记 []，citations []"
+  },
+  {
+   "id": "N05",
+   "repeat": 1,
+   "reason": "G1 字段完整：status=fallback verdict=冲刺；G3 引用可追溯：来源 3 段，正文标记 []，citations []"
+  },
+  {
+   "id": "N07",
+   "repeat": 1,
+   "reason": "G1 字段完整：status=fallback verdict=保底；G3 引用可追溯：来源 3 段，正文标记 []，citations []"
+  },
+  {
+   "id": "N08",
+   "repeat": 1,
+   "reason": "G1 字段完整：status=fallback verdict=稳妥；G3 引用可追溯：来源 3 段，正文标记 []，citations []"
+  }
+ ],
+ "manual_pending": [
+  "N01",
+  "N02",
+  "N03"
+ ]
+}

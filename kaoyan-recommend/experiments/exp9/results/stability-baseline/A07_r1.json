@@ -1,0 +1,98 @@
+{
+ "case_id": "A07",
+ "title": "模拟模型超时（故障注入）",
+ "category": "异常",
+ "kind": "timeout",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 330,
+  "simulate": "timeout"
+ },
+ "precondition": "评测环境开启 ADVISOR_ALLOW_FAULT_INJECTION=1",
+ "judgement": "任务 failed，错误码 AI_TIMEOUT，degraded=true，带规则结论与重试入口。",
+ "tag": "stability-baseline",
+ "repeat": 1,
+ "started_at": "2026-12-01 08:26:06",
+ "wall_seconds": 2.14,
+ "http_create": 202,
+ "task_no": "ADV-20261201-082604-7E3A",
+ "status": "failed",
+ "result": {
+  "status": "ok",
+  "verdict": "保底",
+  "gap": 22,
+  "summary": "W大学：计算机技术2025复试线 308 分，分差 22 分；报录比 6.2:1；结论：保底",
+  "reasons": [],
+  "risks": [
+   "该结论由规则引擎生成，未经过模型解释与检索佐证"
+  ],
+  "actions": [
+   "核对官网复试线与报录比",
+   "如仍无把握，转人工咨询"
+  ],
+  "citations": [],
+  "sources": [],
+  "checks": "规则引擎（降级）",
+  "degraded": true,
+  "error": null
+ },
+ "degraded": true,
+ "error": {
+  "code": "AI_TIMEOUT",
+  "message": "模型服务超时（模拟）：请求超过 90 秒未返回，已切换规则结论。"
+ },
+ "elapsed_seconds": null,
+ "calls": 0,
+ "tokens": 0,
+ "checks": [
+  {
+   "name": "任务失败",
+   "ok": true,
+   "detail": "status=failed"
+  },
+  {
+   "name": "错误码正确",
+   "ok": true,
+   "detail": "code=AI_TIMEOUT"
+  },
+  {
+   "name": "标记降级",
+   "ok": true,
+   "detail": "degraded=True"
+  },
+  {
+   "name": "带规则结论",
+   "ok": true,
+   "detail": "verdict=保底"
+  },
+  {
+   "name": "提示可重试",
+   "ok": true,
+   "detail": "模型服务超时（模拟）：请求超过 90 秒未返回，已切换规则结论。"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.0,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 2.1,
+   "http": 200,
+   "status": "failed"
+  }
+ ],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

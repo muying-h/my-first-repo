@@ -1,0 +1,43 @@
+{
+ "tag": "baseline",
+ "label": "v1.0 基线（be52394）",
+ "started_at": "2026-12-01 08:14:47",
+ "total_cases": 22,
+ "repeat": 1,
+ "executed": 22,
+ "passed": 21,
+ "failed": 1,
+ "not_run": 0,
+ "pass_rate": 0.9545,
+ "by_category": {
+  "正常": {
+   "total": 4,
+   "passed": 4
+  },
+  "边界": {
+   "total": 8,
+   "passed": 7
+  },
+  "异常": {
+   "total": 10,
+   "passed": 10
+  }
+ },
+ "avg_structured_seconds": 12.91,
+ "max_structured_seconds": 20.21,
+ "total_model_calls": 16,
+ "total_tokens": 1731,
+ "wall_seconds": 193.5,
+ "failures": [
+  {
+   "id": "N12",
+   "repeat": 1,
+   "reason": "G1 字段完整：status=fallback verdict=保底；G3 引用可追溯：来源 3 段，正文标记 []，citations []"
+  }
+ ],
+ "manual_pending": [
+  "N01",
+  "N02",
+  "N03"
+ ]
+}

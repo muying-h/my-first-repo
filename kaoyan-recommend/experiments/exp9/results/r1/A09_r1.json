@@ -1,0 +1,50 @@
+{
+ "case_id": "A09",
+ "title": "处理中取消，迟到结果丢弃",
+ "category": "异常",
+ "kind": "cancel",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 330
+ },
+ "precondition": "创建后立即取消",
+ "judgement": "状态 cancelled，结果为空；模型迟到返回时 late_discarded=true。",
+ "tag": "r1",
+ "repeat": 1,
+ "started_at": "2026-12-01 08:19:08",
+ "wall_seconds": 3.3,
+ "http_create": 202,
+ "task_no": "ADV-20261201-081904-AF9A",
+ "status": "cancelled",
+ "result": null,
+ "degraded": false,
+ "error": null,
+ "elapsed_seconds": 0.0,
+ "calls": 0,
+ "tokens": 0,
+ "checks": [
+  {
+   "name": "取消成功",
+   "ok": true,
+   "detail": "http=200 status=cancelled"
+  },
+  {
+   "name": "结果不入库",
+   "ok": true,
+   "detail": "result=空"
+  },
+  {
+   "name": "迟到结果丢弃",
+   "ok": true,
+   "detail": "late_discarded=True"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

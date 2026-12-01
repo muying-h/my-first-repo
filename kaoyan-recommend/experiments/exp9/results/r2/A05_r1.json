@@ -1,0 +1,61 @@
+{
+ "case_id": "A05",
+ "title": "院校为空白",
+ "category": "异常",
+ "kind": "validation",
+ "input": {
+  "university": "   ",
+  "major": "计算机技术",
+  "score": 330
+ },
+ "precondition": "院校不能为空",
+ "judgement": "HTTP 400，错误字段含 university。",
+ "tag": "r2",
+ "repeat": 1,
+ "started_at": "2026-12-01 08:42:47",
+ "wall_seconds": 0.03,
+ "http_create": 400,
+ "task_no": null,
+ "status": null,
+ "result": {
+  "code": "VALIDATION_ERROR",
+  "message": "输入不合法，请按提示修改后重试",
+  "fields": {
+   "university": [
+    "该字段不能为空。"
+   ]
+  }
+ },
+ "degraded": null,
+ "error": {
+  "code": "VALIDATION_ERROR",
+  "message": "输入不合法，请按提示修改后重试",
+  "fields": {
+   "university": [
+    "该字段不能为空。"
+   ]
+  }
+ },
+ "elapsed_seconds": 0,
+ "calls": 0,
+ "tokens": 0,
+ "checks": [
+  {
+   "name": "HTTP 400",
+   "ok": true,
+   "detail": "http=400 body={\"code\": \"VALIDATION_ERROR\", \"message\": \"输入不合法，请按提示修改后重试\", \"fields\": {\"university\": [\"该字段不能为空。\"]}}"
+  },
+  {
+   "name": "指出错误字段",
+   "ok": true,
+   "detail": "fields=['university']"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

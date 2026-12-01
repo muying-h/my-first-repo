@@ -16,13 +16,19 @@ EMBED_MODEL = os.environ.get("ADVISOR_EMBED_MODEL", "nomic-embed-text")
 
 # ---- 生成参数 ----
 TEMPERATURE = 0.2          # 结构化输出，降低随机性（v0.9 为 0.7，见迭代记录）
-NUM_PREDICT = 400          # 一次输出上限（结论+理由+风险+动作）
+NUM_PREDICT = int(os.environ.get("ADVISOR_NUM_PREDICT", "400"))
 NUM_CTX = 4096             # 上下文窗口（资料 3 段 + 画像 + 规则）
 REQUEST_TIMEOUT = 90       # 单次模型调用超时（秒）
 MAX_ATTEMPTS = 2           # 校验失败后的最大尝试次数（含首次）
 
+# ---- 实验9 评测用开关（默认值与实验8一致，不改变原有行为）----
+# Prompt 变体：v10 为实验7/8 版本；v11 为实验9 第一轮精简版
+PROMPT_VARIANT = os.environ.get("ADVISOR_PROMPT_VARIANT", "v10")
+# 第二轮：程序侧引用回填与“待核实”提示前置（默认关闭）
+AUTO_REPAIR = os.environ.get("ADVISOR_AUTO_REPAIR", "0") == "1"
+
 # ---- 检索参数（与实验5一致，便于引用同一套索引）----
-TOP_K = 3
+TOP_K = int(os.environ.get("ADVISOR_TOP_K", "3"))
 FINAL_THRESHOLD = 0.5      # Top1 综合分（0.6×余弦+0.4×关键词）低于此值视为资料不足
 CONTEXT_MAX_CHARS = 1200
 

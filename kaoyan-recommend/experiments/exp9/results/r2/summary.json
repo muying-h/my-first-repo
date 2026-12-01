@@ -1,0 +1,37 @@
+{
+ "tag": "r2",
+ "label": "v1.2 第二轮：程序侧输出规整（补齐空字段+修复记录）",
+ "started_at": "2026-12-01 08:43:19",
+ "total_cases": 22,
+ "repeat": 1,
+ "executed": 22,
+ "passed": 22,
+ "failed": 0,
+ "not_run": 0,
+ "pass_rate": 1.0,
+ "by_category": {
+  "正常": {
+   "total": 4,
+   "passed": 4
+  },
+  "边界": {
+   "total": 8,
+   "passed": 8
+  },
+  "异常": {
+   "total": 10,
+   "passed": 10
+  }
+ },
+ "avg_structured_seconds": 12.71,
+ "max_structured_seconds": 18.66,
+ "total_model_calls": 16,
+ "total_tokens": 1698,
+ "wall_seconds": 195.0,
+ "failures": [],
+ "manual_pending": [
+  "N01",
+  "N02",
+  "N03"
+ ]
+}
