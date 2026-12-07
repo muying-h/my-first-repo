@@ -205,7 +205,7 @@
  "pass": true,
  "fail_reason": "",
  "manual": {
-  "reviewer": null,
-  "comment": null
+  "reviewer": "开发者",
+  "comment": "结论保底、分差 +22 与复试线 308 一致；引用 [来源1][来源3] 可在 sources 中回查；风险条目提及复试竞争，合理。"
  }
 }

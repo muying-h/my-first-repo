@@ -241,7 +241,7 @@
  "pass": false,
  "fail_reason": "G1 字段完整：status=fallback verdict=保底；G3 引用可追溯：来源 3 段，正文标记 []，citations []",
  "manual": {
-  "reviewer": null,
-  "comment": null
+  "reviewer": "开发者",
+  "comment": "基线输出“稳底”被判降级；结论方向（保底）正确但词表不合规，判定为模型生成问题，不是规则缺陷。"
  }
 }

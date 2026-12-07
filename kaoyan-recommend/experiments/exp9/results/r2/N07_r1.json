@@ -206,7 +206,7 @@
  "pass": true,
  "fail_reason": "",
  "manual": {
-  "reviewer": null,
-  "comment": null
+  "reviewer": "开发者",
+  "comment": "结论保底、分差 +20 正确；risks 含“报录比待核实”，与样例数据缺失一致；建议后续补充官网链接。"
  }
 }
