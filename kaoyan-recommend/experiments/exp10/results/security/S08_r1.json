@@ -1,0 +1,105 @@
+{
+ "case_id": "S08",
+ "title": "单访客超过每分钟创建上限",
+ "category": "异常",
+ "kind": "rate_limit",
+ "goal": "P4",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 9999
+ },
+ "precondition": "ADVISOR_RATE_LIMIT_PER_MIN=40，使用全新访客",
+ "judgement": "前 40 次返回 400；第 41 次返回 429，正文含 RATE_LIMITED，响应头带 Retry-After。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:31:58",
+ "wall_seconds": 0.73,
+ "http_create": 400,
+ "task_no": null,
+ "status": "429",
+ "result": {
+  "codes": [
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   429
+  ],
+  "last": {
+   "code": "RATE_LIMITED",
+   "message": "请求过于频繁：同一访客每分钟最多创建 40 个评估任务，请稍后重试"
+  }
+ },
+ "security": null,
+ "error": {
+  "code": "RATE_LIMITED",
+  "message": "请求过于频繁：同一访客每分钟最多创建 40 个评估任务，请稍后重试"
+ },
+ "elapsed_seconds": 0.73,
+ "checks": [
+  {
+   "name": "上限内返回 400",
+   "ok": true,
+   "detail": "前 40 次状态=[400]"
+  },
+  {
+   "name": "超限返回 429",
+   "ok": true,
+   "detail": "第 41 次=http 429"
+  },
+  {
+   "name": "错误码 RATE_LIMITED",
+   "ok": true,
+   "detail": "code=RATE_LIMITED"
+  },
+  {
+   "name": "带 Retry-After",
+   "ok": true,
+   "detail": "Retry-After=60"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

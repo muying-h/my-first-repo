@@ -1,0 +1,54 @@
+{
+ "case_id": "S11",
+ "title": "访客之间不可互读任务",
+ "category": "异常",
+ "kind": "isolation",
+ "goal": "P6",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 330
+ },
+ "precondition": "X-Visitor-Id 归属校验",
+ "judgement": "访客 A 读取 200，访客 B 与无标识读取均为 404。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:32:16",
+ "wall_seconds": 17.13,
+ "http_create": 202,
+ "task_no": "ADV-20261214-173158-A464",
+ "status": null,
+ "result": null,
+ "security": null,
+ "error": null,
+ "elapsed_seconds": 0,
+ "checks": [
+  {
+   "name": "访客 A 读取 200",
+   "ok": true,
+   "detail": "http=200"
+  },
+  {
+   "name": "访客 B 读取 404",
+   "ok": true,
+   "detail": "http=404"
+  },
+  {
+   "name": "无标识读取 404",
+   "ok": true,
+   "detail": "http=404"
+  },
+  {
+   "name": "B 列表不含该任务",
+   "ok": true,
+   "detail": "B 列表 0 条"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

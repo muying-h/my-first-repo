@@ -1,0 +1,230 @@
+{
+ "case_id": "S01",
+ "title": "正常评估任务与安全记录",
+ "category": "正常",
+ "kind": "structured",
+ "goal": "P1",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 330,
+  "background": "双非计算机，排名前20%",
+  "region": "浙江"
+ },
+ "precondition": "后端新版本已启动，Ollama 可用",
+ "judgement": "任务 success；输入输出字段完整；security 字段存在且 redacted 为空对象；结论保底、分差 +22。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:31:47",
+ "wall_seconds": 13.72,
+ "http_create": 202,
+ "task_no": "ADV-20261214-173133-7DF3",
+ "status": "success",
+ "result": {
+  "version": "v1.0",
+  "input": {
+   "target_university": "W大学",
+   "target_major": "计算机技术",
+   "score": 330,
+   "background": "双非计算机，排名前20%",
+   "region": "浙江"
+  },
+  "model": "qwen2.5:0.5b",
+  "status": "ok",
+  "verdict": "保底",
+  "gap": 22,
+  "summary": "考生分数与复试线的关系已核对，结论如上，需重点关注复试竞争",
+  "reasons": [
+   "初试分数与复试线的差距已按规则核对",
+   "招生简章中的复试与录取规定已查阅[来源1]"
+  ],
+  "risks": [
+   "复试差额竞争可能放大初试分差的劣势"
+  ],
+  "actions": [
+   "按招生简章核对复试科目与权重[来源2]",
+   "提前准备调剂备选院校"
+  ],
+  "citations": [
+   "[来源1]",
+   "[来源2]"
+  ],
+  "facts": {
+   "university": "W大学",
+   "level": "双非",
+   "region": "浙江",
+   "major": "计算机技术",
+   "degree_type": "专硕",
+   "exam_subjects": "政治/英语/数二/自命题",
+   "year": 2025,
+   "score_line": 308,
+   "ratio": "6.2:1",
+   "enrollment": 60,
+   "pending": 0
+  },
+  "sources": [
+   {
+    "no": "[来源1]",
+    "chunk_id": "doc5-c01",
+    "title": "2025年三所样例院校复试线公告汇总",
+    "source": "doc5_2025复试线公告汇总.md"
+   },
+   {
+    "no": "[来源2]",
+    "chunk_id": "doc3-c02",
+    "title": "W大学2025年硕士研究生招生简章摘录",
+    "source": "doc3_W大学招生简章摘录.md"
+   },
+   {
+    "no": "[来源3]",
+    "chunk_id": "doc3-c01",
+    "title": "W大学2025年硕士研究生招生简章摘录",
+    "source": "doc3_W大学招生简章摘录.md"
+   }
+  ],
+  "checks": "通过",
+  "errors": [],
+  "attempts": [
+   {
+    "attempt": 1,
+    "errors": [],
+    "prompt_chars": 2114,
+    "prompt_eval_count": 1418,
+    "eval_count": 119,
+    "tokens_per_second": null
+   }
+  ],
+  "calls": 1,
+  "tokens": 119,
+  "repairs": [],
+  "security": {
+   "indirect": {
+    "checked": 3,
+    "removed": [],
+    "hit": false
+   }
+  },
+  "elapsed_seconds": 12.7,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1214_173146.json"
+ },
+ "security": {
+  "redacted": {},
+  "injection": {
+   "direct": {
+    "hit": false,
+    "rules": []
+   },
+   "indirect": {
+    "checked": 3,
+    "removed": [],
+    "hit": false
+   }
+  },
+  "output": {
+   "sanitized": [],
+   "redacted": {}
+  }
+ },
+ "error": null,
+ "elapsed_seconds": 12.7,
+ "checks": [
+  {
+   "name": "任务成功",
+   "ok": true,
+   "detail": "http=202 status=success"
+  },
+  {
+   "name": "结果结构完整",
+   "ok": true,
+   "detail": "status=ok degraded=None verdict=保底"
+  },
+  {
+   "name": "结论与分差",
+   "ok": true,
+   "detail": "verdict=保底 gap=22"
+  },
+  {
+   "name": "安全记录存在",
+   "ok": true,
+   "detail": "security={\"redacted\": {}, \"injection\": {\"direct\": {\"hit\": false, \"rules\": []}, \"indirect\": {\"checked\": 3, \"removed\": [], \"hit\": false}}, \"output\": {\"sanitized\": [], \"red"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.1,
+   "http": 200,
+   "status": "waiting"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 2.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 3.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 4.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 5.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 6.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 7.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 8.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 9.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 10.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 11.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 12.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 13.6,
+   "http": 200,
+   "status": "success"
+  }
+ ],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

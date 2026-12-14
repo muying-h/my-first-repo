@@ -44,6 +44,10 @@ class AdvisorTask(models.Model):
     input_json = models.JSONField(default=dict, verbose_name="输入快照")
 
     result_json = models.JSONField(null=True, blank=True, verbose_name="AI结果")
+    # 实验10：记录本次任务触发的安全处理（脱敏命中、注入拦截、输出清洗），
+    # 只存规则名与计数，不存被脱敏的原文。
+    security_json = models.JSONField(default=dict, blank=True,
+                                     verbose_name="安全防护记录")
     edited_json = models.JSONField(null=True, blank=True, verbose_name="人工修改稿")
     model_name = models.CharField(max_length=64, blank=True, verbose_name="模型")
     attempts = models.IntegerField(default=0, verbose_name="模型调用次数")

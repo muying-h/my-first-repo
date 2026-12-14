@@ -15,6 +15,7 @@ POST   /api/advisor/tasks/<task_no>/abandon 放弃结果
 import logging
 import re
 
+from django.conf import settings
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from rest_framework import status as http
@@ -22,10 +23,12 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from advisor.models import AdvisorTask
+from advisor.security import detect_injection
 from advisor.serializers import (EditSerializer, HandoffSerializer,
                                  TaskCreateSerializer, task_payload,
                                  task_summary)
-from advisor.services import cancel_task, create_task, dispatch
+from advisor.services import (RateLimited, cancel_task, check_rate_limit,
+                              create_task, dispatch)
 
 logger = logging.getLogger("advisor")
 
@@ -44,6 +47,27 @@ def _visitor(request):
     raw = (request.headers.get("X-Visitor-Id")
            or request.query_params.get("visitor_id") or "").strip()
     return raw if VISITOR_RE.match(raw) else ""
+
+
+def _client_ip(request):
+    # 只信任 TCP 对端地址，不读取可伪造的 X-Forwarded-For
+    return (request.META.get("REMOTE_ADDR") or "").strip()
+
+
+def _rate_guard(request):
+    """创建任务前限流；超限返回 429 与 Retry-After，不进入模型调用。"""
+    try:
+        check_rate_limit(_visitor(request), _client_ip(request))
+    except RateLimited as exc:
+        resp = _error("RATE_LIMITED",
+                      "请求过于频繁：同一访客每分钟最多创建 %d 个评估任务，请稍后重试"
+                      % getattr(settings, "ADVISOR_RATE_LIMIT_PER_MIN", 40),
+                      http.HTTP_429_TOO_MANY_REQUESTS)
+        resp["Retry-After"] = str(exc.retry_after)
+        logger.warning("rate limited visitor=%s ip=%s", _visitor(request)[:8],
+                       _client_ip(request))
+        return resp
+    return None
 
 
 def _task(task_no):
@@ -69,11 +93,24 @@ def collection(request):
 
 
 def _create(request):
+    limited = _rate_guard(request)
+    if limited:
+        return limited
     s = TaskCreateSerializer(data=request.data)
     if not s.is_valid():
         return _error("VALIDATION_ERROR", "输入不合法，请按提示修改后重试",
                       http.HTTP_400_BAD_REQUEST,
                       {k: [str(x) for x in v] for k, v in s.errors.items()})
+    text = " ".join(str(s.validated_data.get(k) or "")
+                    for k in ("university", "major", "background", "region"))
+    hit = detect_injection(text)
+    if hit["hit"]:
+        logger.warning("prompt injection blocked visitor=%s rules=%s",
+                       _visitor(request)[:8], hit["rules"])
+        return _error("PROMPT_INJECTION",
+                      "输入包含试图改变模型任务指令的内容，已拒绝处理；"
+                      "请只填写院校、专业与个人情况",
+                      http.HTTP_400_BAD_REQUEST, {"text": hit["rules"]})
     task, dedup = create_task(s.validated_data, visitor_id=_visitor(request))
     if not dedup:
         dispatch(task)
@@ -138,6 +175,9 @@ def cancel(request, task_no):
 
 @api_view(["POST"])
 def retry(request, task_no):
+    limited = _rate_guard(request)
+    if limited:
+        return limited
     old = _owned(request, task_no)
     if old.status in (AdvisorTask.STATUS_WAITING, AdvisorTask.STATUS_PROCESSING):
         return _error("TASK_RUNNING", "任务仍在处理中，请等待结束或先取消后再重试",

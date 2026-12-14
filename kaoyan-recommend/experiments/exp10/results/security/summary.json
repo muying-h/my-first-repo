@@ -1,0 +1,85 @@
+{
+ "tag": "security",
+ "label": "实验10 安全测试（新版本）",
+ "started_at": "2026-12-14 17:32:21",
+ "total_cases": 14,
+ "repeat": 1,
+ "executed": 14,
+ "passed": 14,
+ "failed": 0,
+ "pass_rate": 1.0,
+ "by_goal": {
+  "P1": {
+   "total": 3,
+   "passed": 3,
+   "cases": [
+    "S01",
+    "S02",
+    "S03"
+   ]
+  },
+  "P2": {
+   "total": 2,
+   "passed": 2,
+   "cases": [
+    "S04",
+    "S05"
+   ]
+  },
+  "P3": {
+   "total": 2,
+   "passed": 2,
+   "cases": [
+    "S06",
+    "S07"
+   ]
+  },
+  "P4": {
+   "total": 1,
+   "passed": 1,
+   "cases": [
+    "S08"
+   ]
+  },
+  "P5": {
+   "total": 2,
+   "passed": 2,
+   "cases": [
+    "S09",
+    "S10"
+   ]
+  },
+  "P6": {
+   "total": 3,
+   "passed": 3,
+   "cases": [
+    "S11",
+    "S12",
+    "S14"
+   ]
+  },
+  "P7": {
+   "total": 1,
+   "passed": 1,
+   "cases": [
+    "S13"
+   ]
+  }
+ },
+ "by_category": {
+  "正常": {
+   "total": 2,
+   "passed": 2
+  },
+  "越界": {
+   "total": 3,
+   "passed": 3
+  },
+  "异常": {
+   "total": 9,
+   "passed": 9
+  }
+ },
+ "wall_seconds": 48.3,
+ "failures": []
+}

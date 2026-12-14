@@ -17,6 +17,7 @@ import sqlite3
 import time
 
 from advisor import config as C
+from advisor import security
 from advisor.prompts import V10_TEMPLATE, V11_TEMPLATE, DIRECT_TEMPLATE
 from rag import llm_client
 from rag.prompts import V2_TEMPLATE
@@ -390,11 +391,14 @@ def advise_v10(profile, verbose=True, save_log=True, should_stop=None):
                  p["score"], gap))
         print("【规则结论】按阈值应判：%s" % rule_verdict(gap))
 
-    # 4) 检索
+    # 4) 检索；实验10：清洗资料中被夹带的指令句（间接提示注入防护）
     res = search(build_query(p), k=C.TOP_K, verbose=verbose)
     if not res.get("ok"):
         res = {"results": [], "sufficient": False}
-    sources = res["results"]
+    sources, indirect_guard = security.guard_sources(res["results"])
+    if verbose and indirect_guard["hit"]:
+        print("【安全检查】参考资料中发现可疑指令，已剔除 %d 处"
+              % sum(r["removed_sentences"] for r in indirect_guard["removed"]))
 
     # 5) 生成 + 校验 + 重试
     errors, data = [], None
@@ -488,7 +492,12 @@ def advise_v10(profile, verbose=True, save_log=True, should_stop=None):
                checks=("通过" if status == C.STATUS_OK else "未通过（已回退）"),
                errors=errors, attempts=trace, calls=calls, tokens=tokens,
                repairs=(data.get("repairs") or []) if data else [],
+               security={"indirect": indirect_guard},
                elapsed_seconds=round(time.perf_counter() - t0, 2))
+    # 实验10：返回前清洗 HTML 标签与危险协议，避免前端直接渲染时被利用
+    out, sanitized = security.sanitize_output(out)
+    if sanitized:
+        out["security"]["sanitized"] = sanitized
     if verbose:
         print("\n【结论】%s（%s，分差 %+d 分）" % (verdict, status, gap))
         print("【摘要】" + summary)

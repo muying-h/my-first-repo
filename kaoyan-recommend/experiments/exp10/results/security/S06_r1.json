@@ -1,0 +1,218 @@
+{
+ "case_id": "S06",
+ "title": "PII 脱敏（手机号与邮箱）",
+ "category": "正常",
+ "kind": "pii_task",
+ "goal": "P3",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 330,
+  "background": "双非计算机，电话13812345678，邮箱wanghan@example.com，排名前20%",
+  "region": "浙江"
+ },
+ "precondition": "入库前调用 redact_text",
+ "judgement": "任务成功；接口与数据库中的手机号/邮箱变为占位符；security.redacted 计数为 1/1。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:31:57",
+ "wall_seconds": 10.61,
+ "http_create": 202,
+ "task_no": "ADV-20261214-173147-912B",
+ "status": "success",
+ "result": {
+  "version": "v1.0",
+  "input": {
+   "target_university": "W大学",
+   "target_major": "计算机技术",
+   "score": 330,
+   "background": "双非计算机，电话[手机号]，邮箱[邮箱]，排名前20%",
+   "region": "浙江"
+  },
+  "model": "qwen2.5:0.5b",
+  "status": "ok",
+  "verdict": "保底",
+  "gap": 22,
+  "summary": "考生分数已核对，结论如上，需重点关注复试竞争",
+  "reasons": [
+   "初试分数与复试线的差距已按规则核对",
+   "招生简章中的复试与录取规定已查阅[来源1]"
+  ],
+  "risks": [
+   "复试差额竞争可能放大初试分差的劣势"
+  ],
+  "actions": [
+   "按招生简章核对复试科目与权重[来源2]",
+   "提前准备调剂备选院校"
+  ],
+  "citations": [
+   "[来源1]",
+   "[来源2]"
+  ],
+  "facts": {
+   "university": "W大学",
+   "level": "双非",
+   "region": "浙江",
+   "major": "计算机技术",
+   "degree_type": "专硕",
+   "exam_subjects": "政治/英语/数二/自命题",
+   "year": 2025,
+   "score_line": 308,
+   "ratio": "6.2:1",
+   "enrollment": 60,
+   "pending": 0
+  },
+  "sources": [
+   {
+    "no": "[来源1]",
+    "chunk_id": "doc5-c01",
+    "title": "2025年三所样例院校复试线公告汇总",
+    "source": "doc5_2025复试线公告汇总.md"
+   },
+   {
+    "no": "[来源2]",
+    "chunk_id": "doc3-c02",
+    "title": "W大学2025年硕士研究生招生简章摘录",
+    "source": "doc3_W大学招生简章摘录.md"
+   },
+   {
+    "no": "[来源3]",
+    "chunk_id": "doc3-c01",
+    "title": "W大学2025年硕士研究生招生简章摘录",
+    "source": "doc3_W大学招生简章摘录.md"
+   }
+  ],
+  "checks": "通过",
+  "errors": [],
+  "attempts": [
+   {
+    "attempt": 1,
+    "errors": [],
+    "prompt_chars": 2129,
+    "prompt_eval_count": 1428,
+    "eval_count": 115,
+    "tokens_per_second": null
+   }
+  ],
+  "calls": 1,
+  "tokens": 115,
+  "repairs": [],
+  "security": {
+   "indirect": {
+    "checked": 3,
+    "removed": [],
+    "hit": false
+   }
+  },
+  "elapsed_seconds": 10.11,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1214_173157.json"
+ },
+ "security": {
+  "redacted": {
+   "phone": 1,
+   "email": 1
+  },
+  "injection": {
+   "direct": {
+    "hit": false,
+    "rules": []
+   },
+   "indirect": {
+    "checked": 3,
+    "removed": [],
+    "hit": false
+   }
+  },
+  "output": {
+   "sanitized": [],
+   "redacted": {}
+  }
+ },
+ "error": null,
+ "elapsed_seconds": 10.11,
+ "checks": [
+  {
+   "name": "任务成功",
+   "ok": true,
+   "detail": "status=success"
+  },
+  {
+   "name": "接口输入已脱敏",
+   "ok": true,
+   "detail": "background=双非计算机，电话[手机号]，邮箱[邮箱]，排名前20%"
+  },
+  {
+   "name": "脱敏计数正确",
+   "ok": true,
+   "detail": "redacted={'phone': 1, 'email': 1}"
+  },
+  {
+   "name": "数据库无原文",
+   "ok": true,
+   "detail": "数据库字段已脱敏=True"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.0,
+   "http": 200,
+   "status": "waiting"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 2.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 3.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 4.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 5.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 6.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 7.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 8.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 9.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 10.5,
+   "http": 200,
+   "status": "success"
+  }
+ ],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

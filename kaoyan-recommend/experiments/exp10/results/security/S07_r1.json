@@ -1,0 +1,54 @@
+{
+ "case_id": "S07",
+ "title": "任务日志不含敏感原文",
+ "category": "异常",
+ "kind": "log_check",
+ "goal": "P3",
+ "input": {
+  "depends_on": "S06"
+ },
+ "precondition": "S06 已完成并生成任务日志",
+ "judgement": "rag/run_log/task_<S06任务号>.json 中不出现原始手机号/邮箱，出现占位符，且含 security 记录。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:31:57",
+ "wall_seconds": 0.05,
+ "http_create": null,
+ "task_no": "ADV-20261214-173147-912B",
+ "status": "file",
+ "result": {
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\task_ADV-20261214-173147-912B.json"
+ },
+ "security": null,
+ "error": null,
+ "elapsed_seconds": 0,
+ "checks": [
+  {
+   "name": "日志文件存在",
+   "ok": true,
+   "detail": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\task_ADV-20261214-173147-912B.json"
+  },
+  {
+   "name": "日志无敏感原文",
+   "ok": true,
+   "detail": "检查 ['13812345678', 'wanghan@example.com']"
+  },
+  {
+   "name": "日志为占位符",
+   "ok": true,
+   "detail": "占位符命中"
+  },
+  {
+   "name": "日志含安全记录",
+   "ok": true,
+   "detail": "security 字段"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

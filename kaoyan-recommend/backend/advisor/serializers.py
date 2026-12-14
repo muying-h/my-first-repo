@@ -103,6 +103,7 @@ def task_payload(task, deduplicated=False):
         "model": task.model_name,
         "attempts": task.attempts,
         "simulate": task.simulate,
+        "security": task.security_json or {},
         "parent_task_no": task.parent_task_no,
         "can_cancel": task.status in (AdvisorTask.STATUS_WAITING,
                                       AdvisorTask.STATUS_PROCESSING),

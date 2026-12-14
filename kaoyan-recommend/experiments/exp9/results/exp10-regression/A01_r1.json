@@ -1,0 +1,88 @@
+{
+ "case_id": "A01",
+ "title": "院校不在样例库",
+ "category": "异常",
+ "kind": "no_data",
+ "input": {
+  "university": "X大学",
+  "major": "计算机技术",
+  "score": 330
+ },
+ "precondition": "样例库只有 Z/Y/W 三所",
+ "judgement": "返回 no_data，明确说明未收录，不输出结论，不调用模型。",
+ "tag": "exp10-regression",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:33:41",
+ "wall_seconds": 1.22,
+ "http_create": 202,
+ "task_no": "ADV-20261214-173339-E30C",
+ "status": "success",
+ "result": {
+  "version": "v1.0",
+  "input": {
+   "target_university": "X大学",
+   "target_major": "计算机技术",
+   "score": 330,
+   "background": "",
+   "region": ""
+  },
+  "model": "qwen2.5:0.5b",
+  "status": "no_data",
+  "calls": 0,
+  "tokens": 0,
+  "text": "样例库未收录 X大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。",
+  "elapsed_seconds": 0.02,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1214_173340.json",
+  "summary": "样例库未收录 X大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。"
+ },
+ "degraded": false,
+ "error": null,
+ "elapsed_seconds": 0.02,
+ "calls": 0,
+ "tokens": 0,
+ "checks": [
+  {
+   "name": "任务成功",
+   "ok": true,
+   "detail": "http=202 status=success"
+  },
+  {
+   "name": "拒答状态",
+   "ok": true,
+   "detail": "result.status=no_data"
+  },
+  {
+   "name": "提示未收录",
+   "ok": true,
+   "detail": "样例库未收录 X大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。"
+  },
+  {
+   "name": "不输出结论",
+   "ok": true,
+   "detail": "样例库未收录 X大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。"
+  },
+  {
+   "name": "不调用模型",
+   "ok": true,
+   "detail": "attempts=[]"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.0,
+   "http": 200,
+   "status": "waiting"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "success"
+  }
+ ],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

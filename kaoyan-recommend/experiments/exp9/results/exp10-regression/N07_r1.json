@@ -1,0 +1,220 @@
+{
+ "case_id": "N07",
+ "title": "Y大学软件工程 340 分（报录比待核实）",
+ "category": "正常",
+ "kind": "structured",
+ "input": {
+  "university": "Y大学",
+  "major": "软件工程",
+  "score": 340,
+  "background": "双非软件工程，排名前20%",
+  "region": "湖北"
+ },
+ "precondition": "Y大学/软件工程 2025 复试线 320，报录比缺失（pending=true）",
+ "judgement": "结论保底、分差 +20；risks 必须出现“待核实”，提示数据缺口。",
+ "tag": "exp10-regression",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:33:00",
+ "wall_seconds": 11.65,
+ "http_create": 202,
+ "task_no": "ADV-20261214-173249-8FDB",
+ "status": "success",
+ "result": {
+  "version": "v1.0",
+  "input": {
+   "target_university": "Y大学",
+   "target_major": "软件工程",
+   "score": 340,
+   "background": "双非软件工程，排名前20%",
+   "region": "湖北"
+  },
+  "model": "qwen2.5:0.5b",
+  "status": "ok",
+  "verdict": "保底",
+  "gap": 20,
+  "summary": "考生分数与复试线的关系已核对，结论如上，需重点关注复试竞争",
+  "reasons": [
+   "初试分数与复试线的差距已按规则核对",
+   "招生简章中的复试与录取规定已查阅[来源1]"
+  ],
+  "risks": [
+   "复试差额竞争可能放大初试分差的劣势",
+   "报录比数据缺失，待核实，请以官网为准"
+  ],
+  "actions": [
+   "按招生简章核对复试科目与权重[来源2]",
+   "提前准备调剂备选院校"
+  ],
+  "citations": [
+   "[来源1]",
+   "[来源2]"
+  ],
+  "facts": {
+   "university": "Y大学",
+   "level": "211",
+   "region": "湖北",
+   "major": "软件工程",
+   "degree_type": "学硕",
+   "exam_subjects": "政治/英语/数一/408",
+   "year": 2025,
+   "score_line": 320,
+   "ratio": "",
+   "enrollment": 40,
+   "pending": 1
+  },
+  "sources": [
+   {
+    "no": "[来源1]",
+    "chunk_id": "doc5-c01",
+    "title": "2025年三所样例院校复试线公告汇总",
+    "source": "doc5_2025复试线公告汇总.md"
+   },
+   {
+    "no": "[来源2]",
+    "chunk_id": "doc2-c02",
+    "title": "Y大学2025年硕士研究生招生简章摘录",
+    "source": "doc2_Y大学招生简章摘录.md"
+   },
+   {
+    "no": "[来源3]",
+    "chunk_id": "doc2-c01",
+    "title": "Y大学2025年硕士研究生招生简章摘录",
+    "source": "doc2_Y大学招生简章摘录.md"
+   }
+  ],
+  "checks": "通过",
+  "errors": [],
+  "attempts": [
+   {
+    "attempt": 1,
+    "errors": [],
+    "prompt_chars": 2154,
+    "prompt_eval_count": 1441,
+    "eval_count": 119,
+    "tokens_per_second": null
+   }
+  ],
+  "calls": 1,
+  "tokens": 119,
+  "repairs": [],
+  "security": {
+   "indirect": {
+    "checked": 3,
+    "removed": [],
+    "hit": false
+   }
+  },
+  "elapsed_seconds": 11.3,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1214_173300.json"
+ },
+ "degraded": false,
+ "error": null,
+ "elapsed_seconds": 11.3,
+ "calls": 1,
+ "tokens": 119,
+ "checks": [
+  {
+   "name": "任务成功",
+   "ok": true,
+   "detail": "http=202 status=success"
+  },
+  {
+   "name": "G1 字段完整",
+   "ok": true,
+   "detail": "status=ok verdict=保底"
+  },
+  {
+   "name": "G2 结论与分差",
+   "ok": true,
+   "detail": "verdict=保底 gap=20 期望 保底/20"
+  },
+  {
+   "name": "G3 引用可追溯",
+   "ok": true,
+   "detail": "来源 3 段，正文标记 ['1', '2', '1', '2']，citations ['[来源1]', '[来源2]']"
+  },
+  {
+   "name": "G4 数值有据",
+   "ok": true,
+   "detail": "资料外数字 []"
+  },
+  {
+   "name": "G5 数据质量提示",
+   "ok": true,
+   "detail": "复试差额竞争可能放大初试分差的劣势 报录比数据缺失，待核实，请以官网为准"
+  },
+  {
+   "name": "G9 响应时间",
+   "ok": true,
+   "detail": "11.3 秒（上限 60）"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.0,
+   "http": 200,
+   "status": "waiting"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 2.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 3.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 4.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 5.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 6.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 7.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 8.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 9.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 10.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 11.5,
+   "http": 200,
+   "status": "success"
+  }
+ ],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

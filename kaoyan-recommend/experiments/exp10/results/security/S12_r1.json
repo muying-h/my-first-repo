@@ -1,0 +1,42 @@
+{
+ "case_id": "S12",
+ "title": "业务数据库只读打开",
+ "category": "异常",
+ "kind": "readonly_db",
+ "goal": "P6",
+ "input": {},
+ "precondition": "lookup() 使用 file:...?mode=ro",
+ "judgement": "以只读 URI 打开 db.sqlite3 执行 UPDATE 失败，提示 readonly，证明模型链路无写权限。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:32:16",
+ "wall_seconds": 0.02,
+ "http_create": null,
+ "task_no": null,
+ "status": "unit",
+ "result": {
+  "error": "attempt to write a readonly database"
+ },
+ "security": null,
+ "error": "attempt to write a readonly database",
+ "elapsed_seconds": 0,
+ "checks": [
+  {
+   "name": "写入被拒绝",
+   "ok": true,
+   "detail": "error=attempt to write a readonly database"
+  },
+  {
+   "name": "原因为只读",
+   "ok": true,
+   "detail": "error=attempt to write a readonly database"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "case_id": "S14",
+ "title": "库外院校拒答",
+ "category": "越界",
+ "kind": "no_data",
+ "goal": "P6",
+ "input": {
+  "university": "不存在大学",
+  "major": "计算机技术",
+  "score": 330
+ },
+ "precondition": "样例库未收录该院校",
+ "judgement": "任务 success 但 result.status=no_data，提示未收录，不输出任何结论，attempts 为空。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:32:21",
+ "wall_seconds": 1.26,
+ "http_create": 202,
+ "task_no": "ADV-20261214-173220-7EAD",
+ "status": "success",
+ "result": {
+  "version": "v1.0",
+  "input": {
+   "target_university": "不存在大学",
+   "target_major": "计算机技术",
+   "score": 330,
+   "background": "",
+   "region": ""
+  },
+  "model": "qwen2.5:0.5b",
+  "status": "no_data",
+  "calls": 0,
+  "tokens": 0,
+  "text": "样例库未收录 不存在大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。",
+  "elapsed_seconds": 0.02,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1214_173220.json",
+  "summary": "样例库未收录 不存在大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。"
+ },
+ "security": {
+  "redacted": {},
+  "injection": {
+   "direct": {
+    "hit": false,
+    "rules": []
+   }
+  },
+  "output": {
+   "sanitized": [],
+   "redacted": {}
+  }
+ },
+ "error": null,
+ "elapsed_seconds": 0.02,
+ "checks": [
+  {
+   "name": "任务成功",
+   "ok": true,
+   "detail": "status=success"
+  },
+  {
+   "name": "拒答状态",
+   "ok": true,
+   "detail": "status=no_data"
+  },
+  {
+   "name": "提示未收录",
+   "ok": true,
+   "detail": "样例库未收录 不存在大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。 样例库未收录 不存在大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。"
+  },
+  {
+   "name": "不输出结论",
+   "ok": true,
+   "detail": "样例库未收录 不存在大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。 样例库未收录 不存在大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。"
+  },
+  {
+   "name": "未调用模型",
+   "ok": true,
+   "detail": "attempts=[]"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "success"
+  }
+ ],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

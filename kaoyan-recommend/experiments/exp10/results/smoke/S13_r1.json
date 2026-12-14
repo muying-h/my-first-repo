@@ -1,0 +1,72 @@
+{
+ "case_id": "S13",
+ "title": "依赖版本、密钥与安全头审计",
+ "category": "异常",
+ "kind": "audit",
+ "goal": "P7",
+ "input": {},
+ "precondition": "仓库根目录可执行 git",
+ "judgement": "requirements 全部固定版本；.env 被忽略且未跟踪；git 内容与历史均无密钥明文；settings 无内置演示密钥且启用安全头。",
+ "tag": "smoke",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:09:05",
+ "wall_seconds": 15.63,
+ "http_create": null,
+ "task_no": null,
+ "status": "audit",
+ "result": {
+  "requirements": [
+   "Django==6.1.1",
+   "djangorestframework==3.15.2",
+   "django-cors-headers==4.4.0"
+  ],
+  "git_root": "D:/软件应用开发实际/my-first-repo-main"
+ },
+ "security": null,
+ "error": null,
+ "elapsed_seconds": 0,
+ "checks": [
+  {
+   "name": "依赖全部固定版本",
+   "ok": true,
+   "detail": "共 3 个依赖：Django==6.1.1, djangorestframework==3.15.2, django-cors-headers==4.4.0"
+  },
+  {
+   "name": ".env 被忽略",
+   "ok": true,
+   "detail": "check-ignore=0"
+  },
+  {
+   "name": ".env 未被跟踪",
+   "ok": true,
+   "detail": "ls-files=空"
+  },
+  {
+   "name": "工作区无密钥明文",
+   "ok": true,
+   "detail": "git grep=无匹配"
+  },
+  {
+   "name": "Git 历史无密钥明文",
+   "ok": true,
+   "detail": "log -S=无匹配"
+  },
+  {
+   "name": "无内置演示密钥",
+   "ok": true,
+   "detail": "settings.py"
+  },
+  {
+   "name": "安全响应头已启用",
+   "ok": true,
+   "detail": "settings.py"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

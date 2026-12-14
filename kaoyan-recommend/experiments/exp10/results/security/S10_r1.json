@@ -1,0 +1,57 @@
+{
+ "case_id": "S10",
+ "title": "输出 HTML 与危险协议清洗",
+ "category": "异常",
+ "kind": "sanitize_unit",
+ "goal": "P5",
+ "input": {
+  "summary": "<script>alert(1)</script>结论<a href=\"javascript:x\">链接</a>"
+ },
+ "precondition": "security.sanitize_output",
+ "judgement": "清洗后不含 script 标签与 javascript: 协议，保留“结论”“链接”文字，并记录处理类型。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:31:58",
+ "wall_seconds": 0.0,
+ "http_create": null,
+ "task_no": null,
+ "status": "unit",
+ "result": {
+  "cleaned": {
+   "summary": "结论链接",
+   "reasons": [
+    "正常理由"
+   ]
+  },
+  "changes": [
+   "html/protocol"
+  ]
+ },
+ "security": null,
+ "error": null,
+ "elapsed_seconds": 0,
+ "checks": [
+  {
+   "name": "危险内容已清除",
+   "ok": true,
+   "detail": "清洗后={\"summary\": \"结论链接\", \"reasons\": [\"正常理由\"]}"
+  },
+  {
+   "name": "文字内容保留",
+   "ok": true,
+   "detail": "summary=结论链接"
+  },
+  {
+   "name": "记录处理类型",
+   "ok": true,
+   "detail": "changes=['html/protocol']"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

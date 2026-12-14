@@ -17,10 +17,12 @@ import traceback
 from datetime import timedelta
 
 from django.conf import settings
+from django.core.cache import cache
 from django.db import IntegrityError, close_old_connections, transaction
 from django.utils import timezone
 
 from advisor import config as C
+from advisor import security
 from advisor.advisor import advise_v10, rule_baseline
 from advisor.models import AdvisorTask
 
@@ -30,6 +32,33 @@ BACKEND = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TASK_LOG_DIR = os.path.join(BACKEND, "rag", "run_log")
 
 
+class RateLimited(Exception):
+    """请求频率超过上限；携带建议的重试等待秒数。"""
+
+    def __init__(self, retry_after=60):
+        super().__init__("rate limited")
+        self.retry_after = retry_after
+
+
+def check_rate_limit(visitor_id, client_ip):
+    """按访客（无访客时按 IP）限制创建任务的频率，防止刷模型调用。
+
+    固定窗口计数：窗口内第 N+1 次请求被拒绝，并返回剩余窗口时间。
+    """
+    limit = getattr(settings, "ADVISOR_RATE_LIMIT_PER_MIN", 40)
+    key = "advisor:rate:%s" % (visitor_id or client_ip or "anonymous")
+    if cache.add(key, 1, 60):
+        return
+    try:
+        count = cache.incr(key)
+    except ValueError:  # 恰好过期：重新开窗
+        cache.set(key, 1, 60)
+        return
+    if count > limit:
+        raise RateLimited(60)
+
+
+
 def new_task_no():
     """人可读、可检索的任务编号：ADV-日期-时分秒-随机位。"""
     stamp = timezone.localtime().strftime("%Y%m%d-%H%M%S")
@@ -37,7 +66,11 @@ def new_task_no():
 
 
 def create_task(data, parent_task_no="", visitor_id=""):
-    """创建任务；client_token 相同则直接返回已有任务（幂等，防重复提交）。"""
+    """创建任务；client_token 相同则直接返回已有任务（幂等，防重复提交）。
+
+    实验10：入库前统一脱敏，数据库与接口只保留脱敏后的输入；
+    原始文本仅在本次请求内存中使用。
+    """
     token = (data.get("client_token") or "").strip() or None
     if token:
         existing = AdvisorTask.objects.filter(client_token=token).first()
@@ -45,25 +78,29 @@ def create_task(data, parent_task_no="", visitor_id=""):
             logger.info("dedupe task=%s token=%s", existing.task_no, token)
             return existing, True
 
-    profile = {
+    raw_profile = {
         "target_university": data["university"],
         "target_major": data["major"],
         "score": data["score"],
         "background": data.get("background", ""),
         "region": data.get("region", ""),
     }
+    profile, pii_stats = security.redact_with_stats(raw_profile)
+    security_json = {"redacted": pii_stats,
+                     "injection": {"direct": {"hit": False, "rules": []}}}
     task = AdvisorTask(
         task_no=new_task_no(),
         client_token=token,
         visitor_id=visitor_id or "",
         parent_task_no=parent_task_no,
-        university=data["university"],
-        major=data["major"],
-        score=data["score"],
-        background=data.get("background", ""),
-        region=data.get("region", ""),
+        university=profile["target_university"],
+        major=profile["target_major"],
+        score=profile["score"],
+        background=profile["background"],
+        region=profile["region"],
         input_json=profile,
         simulate=data.get("simulate", ""),
+        security_json=security_json,
     )
     try:
         with transaction.atomic():
@@ -116,6 +153,9 @@ def _rule_view(profile):
 
 def _finish_failed(task, code, message, result=None):
     now = timezone.now()
+    if result:
+        result, _ = security.sanitize_output(result)
+        result, _ = security.redact_with_stats(result)
     updated = (AdvisorTask.objects.filter(pk=task.pk)
                .exclude(status=AdvisorTask.STATUS_CANCELLED)
                .update(status=AdvisorTask.STATUS_FAILED, error_code=code,
@@ -150,6 +190,7 @@ def _save_task_log(task):
                 "model": task.model_name,
                 "elapsed_seconds": task.elapsed_seconds,
                 "result": task.result_json,
+                "security": task.security_json or {},
                 "created_at": task.created_at.isoformat() if task.created_at else None,
                 "finished_at": task.finished_at.isoformat() if task.finished_at else None,
             }, f, ensure_ascii=False, indent=1)
@@ -243,6 +284,15 @@ def run_task(pk):
         # 界面统一读取 summary，这里在写入任务前补齐，避免提示框为空。
         if not result.get("summary") and result.get("text"):
             result["summary"] = result["text"]
+        # 实验10：写库前清洗输出中的 HTML/危险协议，并对结果做 PII 兜底脱敏
+        advisor_security = dict(result.get("security") or {})
+        result, removed = security.sanitize_output(result)
+        result, result_pii = security.redact_with_stats(result)
+        sec = dict(task.security_json or {})
+        sec.setdefault("injection", {})
+        if advisor_security.get("indirect"):
+            sec["injection"]["indirect"] = advisor_security["indirect"]
+        sec["output"] = {"sanitized": removed, "redacted": result_pii}
         advisor_status = result.get("status", "failed")
         now = timezone.now()
         # 只在任务仍为 processing 时写入成功结果；已取消则视为迟到结果丢弃
@@ -250,6 +300,7 @@ def run_task(pk):
                                              status=AdvisorTask.STATUS_PROCESSING)
                    .update(status=AdvisorTask.STATUS_SUCCESS,
                            result_json=result,
+                           security_json=sec,
                            model_name=result.get("model", "") or C.GEN_MODEL,
                            attempts=len(result.get("attempts") or []),
                            elapsed_seconds=result.get("elapsed_seconds"),

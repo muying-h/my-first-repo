@@ -1,0 +1,35 @@
+{
+ "tag": "exp10-regression-n12",
+ "label": "N12 重复验证",
+ "started_at": "2026-12-14 17:36:04",
+ "total_cases": 1,
+ "repeat": 3,
+ "executed": 3,
+ "passed": 2,
+ "failed": 1,
+ "not_run": 0,
+ "pass_rate": 0.6667,
+ "by_category": {
+  "边界": {
+   "total": 3,
+   "passed": 2
+  }
+ },
+ "avg_structured_seconds": 33.73,
+ "max_structured_seconds": 41.7,
+ "total_model_calls": 6,
+ "total_tokens": 1238,
+ "wall_seconds": 103.9,
+ "failures": [
+  {
+   "id": "N12",
+   "repeat": 3,
+   "reason": "G1 字段完整：status=fallback verdict=保底；G3 引用可追溯：来源 3 段，正文标记 []，citations []"
+  }
+ ],
+ "manual_pending": [
+  "N12",
+  "N12",
+  "N12"
+ ]
+}

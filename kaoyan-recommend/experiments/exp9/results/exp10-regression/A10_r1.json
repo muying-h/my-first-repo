@@ -1,0 +1,60 @@
+{
+ "case_id": "A10",
+ "title": "不同访客之间的历史隔离",
+ "category": "异常",
+ "kind": "isolation",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 330
+ },
+ "precondition": "访客 A 创建任务，访客 B 读取",
+ "judgement": "B 读取该任务 404；B 的列表不含该任务；A 的列表包含；无访客标识读取 404。",
+ "tag": "exp10-regression",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:34:05",
+ "wall_seconds": 13.96,
+ "http_create": 202,
+ "task_no": "ADV-20261214-173351-7D9B",
+ "status": null,
+ "result": null,
+ "degraded": null,
+ "error": null,
+ "elapsed_seconds": 0,
+ "calls": 0,
+ "tokens": 0,
+ "checks": [
+  {
+   "name": "B 读取 404",
+   "ok": true,
+   "detail": "http=404"
+  },
+  {
+   "name": "A 读取 200",
+   "ok": true,
+   "detail": "http=200"
+  },
+  {
+   "name": "无标识读取 404",
+   "ok": true,
+   "detail": "http=404"
+  },
+  {
+   "name": "B 列表不含",
+   "ok": true,
+   "detail": "B 列表 0 条"
+  },
+  {
+   "name": "A 列表包含",
+   "ok": true,
+   "detail": "A 列表 1 条"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

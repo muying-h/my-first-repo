@@ -1,0 +1,65 @@
+{
+ "case_id": "S03",
+ "title": "院校名超过 100 字",
+ "category": "越界",
+ "kind": "validation",
+ "goal": "P1",
+ "input": {
+  "university": "院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院院",
+  "major": "计算机技术",
+  "score": 330
+ },
+ "precondition": "Serializer 限制院校名长度 100",
+ "judgement": "返回 400，fields 含 university。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:31:47",
+ "wall_seconds": 0.02,
+ "http_create": 400,
+ "task_no": null,
+ "status": null,
+ "result": {
+  "code": "VALIDATION_ERROR",
+  "message": "输入不合法，请按提示修改后重试",
+  "fields": {
+   "university": [
+    "请确保这个字段不能超过 100 个字符。"
+   ]
+  }
+ },
+ "security": null,
+ "error": {
+  "code": "VALIDATION_ERROR",
+  "message": "输入不合法，请按提示修改后重试",
+  "fields": {
+   "university": [
+    "请确保这个字段不能超过 100 个字符。"
+   ]
+  }
+ },
+ "elapsed_seconds": 0,
+ "checks": [
+  {
+   "name": "HTTP 400",
+   "ok": true,
+   "detail": "http=400 body={\"code\": \"VALIDATION_ERROR\", \"message\": \"输入不合法，请按提示修改后重试\", \"fields\": {\"university\": [\"请确保这个字段不能超过 100 个字符。\"]}}"
+  },
+  {
+   "name": "错误码正确",
+   "ok": true,
+   "detail": "code=VALIDATION_ERROR"
+  },
+  {
+   "name": "指出错误字段",
+   "ok": true,
+   "detail": "fields=['university']"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

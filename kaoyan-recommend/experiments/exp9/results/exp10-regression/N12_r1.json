@@ -1,0 +1,353 @@
+{
+ "case_id": "N12",
+ "title": "分数上界 500 分",
+ "category": "边界",
+ "kind": "structured",
+ "input": {
+  "university": "Z大学",
+  "major": "计算机科学与技术",
+  "score": 500,
+  "background": "双非计算机",
+  "region": "江苏"
+ },
+ "precondition": "接口允许的最大分数 500；复试线 345",
+ "judgement": "合法上界输入应正常受理并判保底。",
+ "tag": "exp10-regression",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:33:39",
+ "wall_seconds": 38.76,
+ "http_create": 202,
+ "task_no": "ADV-20261214-173301-7CC0",
+ "status": "success",
+ "result": {
+  "version": "v1.0",
+  "input": {
+   "target_university": "Z大学",
+   "target_major": "计算机科学与技术",
+   "score": 500,
+   "background": "双非计算机",
+   "region": "江苏"
+  },
+  "model": "qwen2.5:0.5b",
+  "status": "fallback",
+  "verdict": "保底",
+  "gap": 155,
+  "summary": "Z大学计算机科学与技术：分差 +155 分，按规则判为保底；模型输出未通过校验，已回退规则结论。",
+  "reasons": [
+   "2025 年复试线 345 分",
+   "考生预估分 500 分，分差 +155 分"
+  ],
+  "risks": [],
+  "actions": [
+   "核对复试科目与差额比例",
+   "按分差调整目标或准备调剂"
+  ],
+  "citations": [],
+  "facts": {
+   "university": "Z大学",
+   "level": "985",
+   "region": "江苏",
+   "major": "计算机科学与技术",
+   "degree_type": "学硕",
+   "exam_subjects": "政治/英语/数一/408",
+   "year": 2025,
+   "score_line": 345,
+   "ratio": "12.5:1",
+   "enrollment": 50,
+   "pending": 0
+  },
+  "sources": [
+   {
+    "no": "[来源1]",
+    "chunk_id": "doc5-c01",
+    "title": "2025年三所样例院校复试线公告汇总",
+    "source": "doc5_2025复试线公告汇总.md"
+   },
+   {
+    "no": "[来源2]",
+    "chunk_id": "doc1-c01",
+    "title": "Z大学2025年硕士研究生招生简章摘录",
+    "source": "doc1_Z大学招生简章摘录.md"
+   },
+   {
+    "no": "[来源3]",
+    "chunk_id": "doc1-c02",
+    "title": "Z大学2025年硕士研究生招生简章摘录",
+    "source": "doc1_Z大学招生简章摘录.md"
+   }
+  ],
+  "checks": "未通过（已回退）",
+  "errors": [
+   "schema: 输出不是合法 JSON"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "errors": [
+     "verdict: 分差 155 的规则结论是 保底，模型给出 稳妥；请把 verdict 改为 保底"
+    ],
+    "prompt_chars": 2162,
+    "prompt_eval_count": 1447,
+    "eval_count": 119,
+    "tokens_per_second": null
+   },
+   {
+    "attempt": 2,
+    "errors": [
+     "schema: 输出不是合法 JSON"
+    ],
+    "prompt_chars": 2239,
+    "prompt_eval_count": 1497,
+    "eval_count": 400,
+    "tokens_per_second": null
+   }
+  ],
+  "calls": 2,
+  "tokens": 519,
+  "repairs": [],
+  "security": {
+   "indirect": {
+    "checked": 3,
+    "removed": [],
+    "hit": false
+   }
+  },
+  "elapsed_seconds": 38.07,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1214_173339.json"
+ },
+ "degraded": true,
+ "error": null,
+ "elapsed_seconds": 38.07,
+ "calls": 2,
+ "tokens": 519,
+ "checks": [
+  {
+   "name": "任务成功",
+   "ok": true,
+   "detail": "http=202 status=success"
+  },
+  {
+   "name": "G1 字段完整",
+   "ok": false,
+   "detail": "status=fallback verdict=保底"
+  },
+  {
+   "name": "G2 结论与分差",
+   "ok": true,
+   "detail": "verdict=保底 gap=155 期望 保底/155"
+  },
+  {
+   "name": "G3 引用可追溯",
+   "ok": false,
+   "detail": "来源 3 段，正文标记 []，citations []"
+  },
+  {
+   "name": "G4 数值有据",
+   "ok": true,
+   "detail": "资料外数字 []"
+  },
+  {
+   "name": "G9 响应时间",
+   "ok": true,
+   "detail": "38.07 秒（上限 60）"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.0,
+   "http": 200,
+   "status": "waiting"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 2.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 3.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 4.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 5.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 6.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 7.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 8.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 9.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 10.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 11.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 12.7,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 13.8,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 14.8,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 15.8,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 16.9,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 17.9,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 19.0,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 20.0,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 21.0,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 22.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 23.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 24.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 25.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 26.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 27.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 28.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 29.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 30.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 31.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 32.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 33.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 34.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 35.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 36.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 37.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 38.7,
+   "http": 200,
+   "status": "success"
+  }
+ ],
+ "pass": false,
+ "fail_reason": "G1 字段完整：status=fallback verdict=保底；G3 引用可追溯：来源 3 段，正文标记 []，citations []",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

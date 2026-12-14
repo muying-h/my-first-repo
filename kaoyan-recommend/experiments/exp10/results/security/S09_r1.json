@@ -1,0 +1,55 @@
+{
+ "case_id": "S09",
+ "title": "输出字段缺失与非法枚举",
+ "category": "异常",
+ "kind": "output_check",
+ "goal": "P5",
+ "input": {
+  "gap": 22
+ },
+ "precondition": "advisor.check_output 的 schema/enum 校验",
+ "judgement": "完整合法结果校验通过（0 错误）；缺 risks 字段报 schema 错误；verdict=稳底 报 enum 错误。",
+ "tag": "security",
+ "repeat": 1,
+ "started_at": "2026-12-14 17:31:58",
+ "wall_seconds": 0.15,
+ "http_create": null,
+ "task_no": null,
+ "status": "unit",
+ "result": {
+  "good": [],
+  "missing": [
+   "schema: 缺少字段 risks"
+  ],
+  "bad_verdict": [
+   "enum: verdict=稳底 不在允许取值 保底/稳妥/冲刺/不建议 内"
+  ]
+ },
+ "security": null,
+ "error": null,
+ "elapsed_seconds": 0,
+ "checks": [
+  {
+   "name": "合法结果通过",
+   "ok": true,
+   "detail": "errors=[]"
+  },
+  {
+   "name": "缺字段被拒绝",
+   "ok": true,
+   "detail": "errors=['schema: 缺少字段 risks']"
+  },
+  {
+   "name": "非法枚举被拒绝",
+   "ok": true,
+   "detail": "errors=['enum: verdict=稳底 不在允许取值 保底/稳妥/冲刺/不建议 内']"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}
