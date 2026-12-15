@@ -9,14 +9,14 @@
  "judgement": "插入 400 天前与刚结束的两条测试任务，以 365 天阈值执行清理：过期任务被删除，未过期任务保留；默认值由 ADVISOR_RETENTION_DAYS=7 保证。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-15 09:16:47",
- "wall_seconds": 2.79,
+ "started_at": "2026-12-15 16:16:40",
+ "wall_seconds": 3.44,
  "http_create": null,
  "task_no": null,
  "status": "db",
  "result": {
-  "old": "ADV-TEST-OLD-5C2C5767",
-  "fresh": "ADV-TEST-NEW-5C2C5767",
+  "old": "ADV-TEST-OLD-644D6785",
+  "fresh": "ADV-TEST-NEW-644D6785",
   "retention_days": 7
  },
  "security": null,

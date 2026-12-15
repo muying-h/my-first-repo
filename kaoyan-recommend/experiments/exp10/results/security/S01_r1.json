@@ -15,10 +15,10 @@
  "judgement": "任务 success；输入输出字段完整；security 字段存在且 redacted 为空对象；结论保底、分差 +22。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-15 09:15:55",
- "wall_seconds": 10.35,
+ "started_at": "2026-12-15 16:15:59",
+ "wall_seconds": 13.53,
  "http_create": 202,
- "task_no": "ADV-20261215-091544-1C5D",
+ "task_no": "ADV-20261215-161546-2245",
  "status": "success",
  "result": {
   "version": "v1.0",
@@ -33,7 +33,7 @@
   "status": "ok",
   "verdict": "保底",
   "gap": 22,
-  "summary": "考生分数与复试线的关系已核对，结论如上，需重点关注复试竞争",
+  "summary": "考生分数已按规则核对，结论如上，需重点关注复试竞争",
   "reasons": [
    "初试分数与复试线的差距已按规则核对",
    "招生简章中的复试与录取规定已查阅[来源1]"
@@ -90,12 +90,12 @@
     "errors": [],
     "prompt_chars": 2114,
     "prompt_eval_count": 1418,
-    "eval_count": 119,
+    "eval_count": 117,
     "tokens_per_second": null
    }
   ],
   "calls": 1,
-  "tokens": 119,
+  "tokens": 117,
   "repairs": [],
   "security": {
    "indirect": {
@@ -104,8 +104,8 @@
     "hit": false
    }
   },
-  "elapsed_seconds": 9.49,
-  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_091554.json"
+  "elapsed_seconds": 12.67,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_161558.json"
  },
  "security": {
   "redacted": {},
@@ -126,7 +126,7 @@
   }
  },
  "error": null,
- "elapsed_seconds": 9.49,
+ "elapsed_seconds": 12.67,
  "checks": [
   {
    "name": "任务成功",
@@ -153,10 +153,10 @@
   {
    "t": 0.0,
    "http": 200,
-   "status": "processing"
+   "status": "waiting"
   },
   {
-   "t": 1.0,
+   "t": 1.1,
    "http": 200,
    "status": "processing"
   },
@@ -171,12 +171,12 @@
    "status": "processing"
   },
   {
-   "t": 4.1,
+   "t": 4.2,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 5.1,
+   "t": 5.2,
    "http": 200,
    "status": "processing"
   },
@@ -186,12 +186,12 @@
    "status": "processing"
   },
   {
-   "t": 7.2,
+   "t": 7.3,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 8.2,
+   "t": 8.3,
    "http": 200,
    "status": "processing"
   },
@@ -201,7 +201,22 @@
    "status": "processing"
   },
   {
-   "t": 10.3,
+   "t": 10.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 11.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 12.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 13.4,
    "http": 200,
    "status": "success"
   }

@@ -11,13 +11,13 @@
  "judgement": "rag/run_log/task_<S06任务号>.json 中不出现原始手机号/邮箱，出现占位符，且含 security 记录。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-15 09:16:05",
- "wall_seconds": 0.01,
+ "started_at": "2026-12-15 16:16:10",
+ "wall_seconds": 0.02,
  "http_create": null,
- "task_no": "ADV-20261215-091555-7E9B",
+ "task_no": "ADV-20261215-161559-F6A2",
  "status": "file",
  "result": {
-  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\task_ADV-20261215-091555-7E9B.json"
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\task_ADV-20261215-161559-F6A2.json"
  },
  "security": null,
  "error": null,
@@ -26,7 +26,7 @@
   {
    "name": "日志文件存在",
    "ok": true,
-   "detail": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\task_ADV-20261215-091555-7E9B.json"
+   "detail": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\task_ADV-20261215-161559-F6A2.json"
   },
   {
    "name": "日志无敏感原文",

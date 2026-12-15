@@ -13,20 +13,20 @@
  "judgement": "未确认保存返回 400 且 edited 仍为空；确认后写入；再次未确认提交另一版本不覆盖已保存稿，AI 原结果不变。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-15 09:16:45",
- "wall_seconds": 14.6,
+ "started_at": "2026-12-15 16:16:37",
+ "wall_seconds": 12.45,
  "http_create": 202,
- "task_no": "ADV-20261215-091630-0517",
+ "task_no": "ADV-20261215-161624-CE94",
  "status": "success",
  "result": {
-  "task_no": "ADV-20261215-091630-0517",
+  "task_no": "ADV-20261215-161624-CE94",
   "status": "success",
   "status_text": "成功",
   "deduplicated": false,
-  "created_at": "2026-12-15T09:16:30+08:00",
-  "started_at": "2026-12-15T09:16:30+08:00",
-  "finished_at": "2026-12-15T09:16:44+08:00",
-  "elapsed_seconds": 13.75,
+  "created_at": "2026-12-15T16:16:24+08:00",
+  "started_at": "2026-12-15T16:16:24+08:00",
+  "finished_at": "2026-12-15T16:16:36+08:00",
+  "elapsed_seconds": 11.87,
   "input": {
    "target_university": "W大学",
    "target_major": "计算机技术",
@@ -44,20 +44,25 @@
     "region": ""
    },
    "model": "qwen2.5:0.5b",
-   "status": "fallback",
+   "status": "ok",
    "verdict": "保底",
    "gap": 22,
-   "summary": "W大学计算机技术：分差 +22 分，按规则判为保底；模型输出未通过校验，已回退规则结论。",
+   "summary": "考生分数已按规则核对，结论如上，需重点关注复试竞争",
    "reasons": [
-    "2025 年复试线 308 分",
-    "考生预估分 330 分，分差 +22 分"
+    "初试分数与复试线的差距已按规则核对",
+    "招生简章中的复试与录取规定已查阅[来源1]"
    ],
-   "risks": [],
+   "risks": [
+    "复试差额竞争可能放大初试分差的劣势"
+   ],
    "actions": [
-    "核对复试科目与差额比例",
-    "按分差调整目标或准备调剂"
+    "按招生简章核对复试科目与权重[来源2]",
+    "提前准备调剂备选院校"
    ],
-   "citations": [],
+   "citations": [
+    "[来源1]",
+    "[来源2]"
+   ],
    "facts": {
     "university": "W大学",
     "level": "双非",
@@ -91,38 +96,20 @@
      "source": "doc3_W大学招生简章摘录.md"
     }
    ],
-   "checks": "未通过（已回退）",
-   "errors": [
-    "schema: 缺少字段 risks",
-    "schema: 缺少字段 actions"
-   ],
+   "checks": "通过",
+   "errors": [],
    "attempts": [
     {
      "attempt": 1,
-     "errors": [
-      "verdict: 分差 22 的规则结论是 保底，模型给出 稳妥；请把 verdict 改为 保底",
-      "schema: reasons/risks/actions 必须为非空数组",
-      "citation: 未给出任何来源引用"
-     ],
+     "errors": [],
      "prompt_chars": 2100,
      "prompt_eval_count": 1407,
-     "eval_count": 49,
-     "tokens_per_second": null
-    },
-    {
-     "attempt": 2,
-     "errors": [
-      "schema: 缺少字段 risks",
-      "schema: 缺少字段 actions"
-     ],
-     "prompt_chars": 2238,
-     "prompt_eval_count": 1482,
-     "eval_count": 71,
+     "eval_count": 117,
      "tokens_per_second": null
     }
    ],
-   "calls": 2,
-   "tokens": 120,
+   "calls": 1,
+   "tokens": 117,
    "repairs": [],
    "security": {
     "indirect": {
@@ -131,12 +118,12 @@
      "hit": false
     }
    },
-   "elapsed_seconds": 13.75,
-   "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_091644.json"
+   "elapsed_seconds": 11.87,
+   "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_161636.json"
   },
   "edited": null,
   "saved_at": null,
-  "degraded": true,
+  "degraded": false,
   "error": null,
   "cancel_requested": false,
   "late_discarded": false,
@@ -146,7 +133,7 @@
   "abandoned": false,
   "abandoned_at": null,
   "model": "qwen2.5:0.5b",
-  "attempts": 2,
+  "attempts": 1,
   "simulate": "",
   "security": {
    "redacted": {},
@@ -205,7 +192,7 @@
   {
    "t": 0.0,
    "http": 200,
-   "status": "waiting"
+   "status": "processing"
   },
   {
    "t": 1.0,
@@ -228,17 +215,17 @@
    "status": "processing"
   },
   {
-   "t": 5.2,
+   "t": 5.1,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 6.2,
+   "t": 6.1,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 7.2,
+   "t": 7.1,
    "http": 200,
    "status": "processing"
   },
@@ -248,12 +235,12 @@
    "status": "processing"
   },
   {
-   "t": 9.3,
+   "t": 9.2,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 10.3,
+   "t": 10.2,
    "http": 200,
    "status": "processing"
   },
@@ -264,16 +251,6 @@
   },
   {
    "t": 12.3,
-   "http": 200,
-   "status": "processing"
-  },
-  {
-   "t": 13.3,
-   "http": 200,
-   "status": "processing"
-  },
-  {
-   "t": 14.4,
    "http": 200,
    "status": "success"
   }

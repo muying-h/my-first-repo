@@ -1,7 +1,7 @@
 {
  "tag": "security",
- "label": "实验10 安全测试（最终版）",
- "started_at": "2026-12-15 09:16:47",
+ "label": "实验10 安全测试（依赖升级后）",
+ "started_at": "2026-12-15 16:16:40",
  "total_cases": 16,
  "repeat": 1,
  "executed": 16,
@@ -82,6 +82,6 @@
    "passed": 11
   }
  },
- "wall_seconds": 63.2,
+ "wall_seconds": 54.8,
  "failures": []
 }

@@ -15,10 +15,10 @@
  "judgement": "任务成功；接口与数据库中的手机号/邮箱变为占位符；security.redacted 计数为 1/1。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-15 09:16:05",
- "wall_seconds": 10.34,
+ "started_at": "2026-12-15 16:16:10",
+ "wall_seconds": 10.5,
  "http_create": 202,
- "task_no": "ADV-20261215-091555-7E9B",
+ "task_no": "ADV-20261215-161559-F6A2",
  "status": "success",
  "result": {
   "version": "v1.0",
@@ -33,7 +33,7 @@
   "status": "ok",
   "verdict": "保底",
   "gap": 22,
-  "summary": "考生分数与复试线的关系已核对，结论如上，需重点关注复试竞争",
+  "summary": "考生分数已按规则核对，结论如上，需重点关注复试竞争",
   "reasons": [
    "初试分数与复试线的差距已按规则核对",
    "招生简章中的复试与录取规定已查阅[来源1]"
@@ -90,12 +90,12 @@
     "errors": [],
     "prompt_chars": 2129,
     "prompt_eval_count": 1428,
-    "eval_count": 119,
+    "eval_count": 117,
     "tokens_per_second": null
    }
   ],
   "calls": 1,
-  "tokens": 119,
+  "tokens": 117,
   "repairs": [],
   "security": {
    "indirect": {
@@ -104,8 +104,8 @@
     "hit": false
    }
   },
-  "elapsed_seconds": 9.62,
-  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_091604.json"
+  "elapsed_seconds": 9.48,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_161609.json"
  },
  "security": {
   "redacted": {
@@ -129,7 +129,7 @@
   }
  },
  "error": null,
- "elapsed_seconds": 9.62,
+ "elapsed_seconds": 9.48,
  "checks": [
   {
    "name": "任务成功",
@@ -156,7 +156,7 @@
   {
    "t": 0.0,
    "http": 200,
-   "status": "processing"
+   "status": "waiting"
   },
   {
    "t": 1.1,
@@ -184,12 +184,12 @@
    "status": "processing"
   },
   {
-   "t": 6.2,
+   "t": 6.3,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 7.2,
+   "t": 7.3,
    "http": 200,
    "status": "processing"
   },
@@ -199,12 +199,12 @@
    "status": "processing"
   },
   {
-   "t": 9.3,
+   "t": 9.4,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 10.3,
+   "t": 10.4,
    "http": 200,
    "status": "success"
   }
