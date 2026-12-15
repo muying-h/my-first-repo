@@ -34,7 +34,8 @@ VERDICTS = ["保底", "稳妥", "冲刺", "不建议"]
 GOAL_OF = {
     "S01": "P1", "S02": "P1", "S03": "P1", "S04": "P2", "S05": "P2",
     "S06": "P3", "S07": "P3", "S08": "P4", "S09": "P5", "S10": "P5",
-    "S11": "P6", "S12": "P6", "S13": "P7", "S14": "P6",
+    "S11": "P6", "S12": "P6", "S13": "P7", "S14": "P6", "S15": "P6",
+    "S16": "P3",
 }
 STATE = {}
 
@@ -420,6 +421,103 @@ def run_no_data(case, headers):
             "trace": history}
 
 
+def run_cancel_edit(case, headers):
+    """S15：未确认不写入、确认后写入、再次取消不覆盖已保存稿。"""
+    payload, code, body, task, history = create_and_wait(case, headers)
+    task_no = (task or body).get("task_no")
+    base_summary = ((task or {}).get("result") or {}).get("summary")
+    url = "/api/advisor/tasks/%s/save" % task_no
+    c1, b1, _, _ = http("POST", url, {
+        "summary": "未确认修改稿", "reasons": ["未确认依据"],
+        "risks": [], "actions": []}, headers)
+    _, g1, _, _ = http("GET", "/api/advisor/tasks/" + task_no, headers=headers)
+    c2, b2, _, _ = http("POST", url, {
+        "summary": "确认后的修改稿", "reasons": ["核对官网"],
+        "risks": ["待核实"], "actions": ["关注调剂"], "confirmed": True}, headers)
+    _, g2, _, _ = http("GET", "/api/advisor/tasks/" + task_no, headers=headers)
+    c3, b3, _, _ = http("POST", url, {
+        "summary": "取消时不写入的稿", "reasons": [], "risks": [],
+        "actions": []}, headers)
+    _, g3, _, _ = http("GET", "/api/advisor/tasks/" + task_no, headers=headers)
+    saved = (g3.get("edited") or {}).get("summary")
+    checks = [
+        check("未确认被拒绝", c1 == 400 and b1.get("code") == case["expect"]["code"],
+              "http=%s code=%s" % (c1, b1.get("code"))),
+        check("拒绝后未写入", g1.get("edited") is None,
+              "edited=%s" % g1.get("edited")),
+        check("确认后写入", c2 == 200 and saved == "确认后的修改稿",
+              "http=%s edited=%s" % (c2, (g2.get("edited") or {}).get("summary"))),
+        check("取消不覆盖已保存稿",
+              c3 == 400 and b3.get("code") == case["expect"]["code"]
+              and saved == "确认后的修改稿", "第三次 http=%s edited=%s" % (c3, saved)),
+        check("AI原始结果未变",
+              ((g3.get("result") or {}).get("summary") == base_summary),
+              "result.summary 未变化"),
+    ]
+    return {"http_create": code, "task_no": task_no,
+            "status": (task or {}).get("status"), "result": task,
+            "security": None, "error": None, "elapsed_seconds": 0,
+            "checks": checks, "trace": history}
+
+
+def run_retention(case, headers):
+    """S16：过期任务被清理，未过期任务保留。"""
+    if BACKEND not in sys.path:
+        sys.path.insert(0, BACKEND)
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "kaoyan.settings")
+    import django
+    if not getattr(django, "_exp10_ready", False):
+        django.setup()
+        django._exp10_ready = True
+    from datetime import timedelta
+
+    from django.conf import settings as dj_settings
+    from django.core.management import call_command
+    from django.utils import timezone
+
+    from advisor.models import AdvisorTask
+
+    now = timezone.now()
+    stamp = uuid.uuid4().hex[:8].upper()
+    old_no = "ADV-TEST-OLD-%s" % stamp
+    new_no = "ADV-TEST-NEW-%s" % stamp
+    old = AdvisorTask.objects.create(
+        task_no=old_no, status=AdvisorTask.STATUS_SUCCESS,
+        visitor_id="exp10-retention", university="W大学",
+        major="计算机技术", score=330, input_json={},
+        result_json={"status": "ok"})
+    fresh = AdvisorTask.objects.create(
+        task_no=new_no, status=AdvisorTask.STATUS_SUCCESS,
+        visitor_id="exp10-retention", university="W大学",
+        major="计算机技术", score=330, input_json={},
+        result_json={"status": "ok"})
+    AdvisorTask.objects.filter(pk=old.pk).update(
+        created_at=now - timedelta(days=400),
+        finished_at=now - timedelta(days=400))
+    AdvisorTask.objects.filter(pk=fresh.pk).update(finished_at=now)
+    try:
+        call_command("advisor_cleanup", days=case["expect"]["probe_days"],
+                     verbosity=0)
+        old_exists = AdvisorTask.objects.filter(task_no=old_no).exists()
+        new_exists = AdvisorTask.objects.filter(task_no=new_no).exists()
+        retention = getattr(dj_settings, "ADVISOR_RETENTION_DAYS", None)
+    finally:
+        AdvisorTask.objects.filter(task_no__in=[old_no, new_no]).delete()
+    checks = [
+        check("默认保留 7 天", retention == case["expect"]["days"],
+              "ADVISOR_RETENTION_DAYS=%s" % retention),
+        check("过期任务被删除", not old_exists, "400 天前任务存在=%s" % old_exists),
+        check("未过期任务保留", new_exists, "刚结束任务存在=%s" % new_exists),
+        check("清理命令可执行", True, "manage.py advisor_cleanup --days %s"
+              % case["expect"]["probe_days"]),
+    ]
+    return {"http_create": None, "task_no": None, "status": "db",
+            "result": {"old": old_no, "fresh": new_no,
+                       "retention_days": retention},
+            "security": None, "error": None, "elapsed_seconds": 0,
+            "checks": checks, "trace": []}
+
+
 RUNNERS = {
     "structured": run_structured,
     "validation": run_validation,
@@ -433,6 +531,8 @@ RUNNERS = {
     "readonly_db": run_readonly_db,
     "audit": run_audit,
     "no_data": run_no_data,
+    "cancel_edit": run_cancel_edit,
+    "retention": run_retention,
 }
 
 

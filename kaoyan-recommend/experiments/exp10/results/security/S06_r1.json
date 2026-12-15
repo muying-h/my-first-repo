@@ -15,10 +15,10 @@
  "judgement": "任务成功；接口与数据库中的手机号/邮箱变为占位符；security.redacted 计数为 1/1。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-15 08:00:34",
- "wall_seconds": 9.29,
+ "started_at": "2026-12-15 09:16:05",
+ "wall_seconds": 10.34,
  "http_create": 202,
- "task_no": "ADV-20261215-080025-5166",
+ "task_no": "ADV-20261215-091555-7E9B",
  "status": "success",
  "result": {
   "version": "v1.0",
@@ -104,8 +104,8 @@
     "hit": false
    }
   },
-  "elapsed_seconds": 8.79,
-  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_080033.json"
+  "elapsed_seconds": 9.62,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_091604.json"
  },
  "security": {
   "redacted": {
@@ -129,7 +129,7 @@
   }
  },
  "error": null,
- "elapsed_seconds": 8.79,
+ "elapsed_seconds": 9.62,
  "checks": [
   {
    "name": "任务成功",
@@ -156,10 +156,10 @@
   {
    "t": 0.0,
    "http": 200,
-   "status": "waiting"
+   "status": "processing"
   },
   {
-   "t": 1.0,
+   "t": 1.1,
    "http": 200,
    "status": "processing"
   },
@@ -174,7 +174,7 @@
    "status": "processing"
   },
   {
-   "t": 4.1,
+   "t": 4.2,
    "http": 200,
    "status": "processing"
   },
@@ -194,12 +194,17 @@
    "status": "processing"
   },
   {
-   "t": 8.2,
+   "t": 8.3,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 9.2,
+   "t": 9.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 10.3,
    "http": 200,
    "status": "success"
   }

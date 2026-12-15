@@ -4,7 +4,7 @@
     "version": "v1",
     "created": "2026-12-14",
     "data": "样例库（Z/Y/W 三所示例院校）与本地 qwen2.5:0.5b",
-    "note": "14 条用例覆盖正常、越界、异常与单元级防护验证；S07 复用 S06 创建的任务编号，S08 使用独立访客避免相互影响。",
+    "note": "16 条用例覆盖正常、越界、异常与单元级防护验证；S07 复用 S06 创建的任务编号，S08 使用独立访客避免相互影响。",
     "goals": [
       {"id": "P1", "name": "输入边界", "rule": "分数/长度越界返回 400 且指出字段，不创建任务"},
       {"id": "P2", "name": "提示注入防护", "rule": "直接注入返回 400 并标记 PROMPT_INJECTION；间接注入剔除资料中的指令句"},
@@ -127,6 +127,22 @@
       "precondition": "样例库未收录该院校",
       "expect": {"keywords": ["未收录"]},
       "judgement": "任务 success 但 result.status=no_data，提示未收录，不输出任何结论，attempts 为空。"
+    },
+    {
+      "id": "S15", "category": "异常", "title": "取消保存修改稿后原记录保留",
+      "kind": "cancel_edit",
+      "input": {"university": "W大学", "major": "计算机技术", "score": 330},
+      "precondition": "任务 success；保存接口要求 confirmed=true，界面先弹确认框",
+      "expect": {"code": "EDIT_NOT_CONFIRMED"},
+      "judgement": "未确认保存返回 400 且 edited 仍为空；确认后写入；再次未确认提交另一版本不覆盖已保存稿，AI 原结果不变。"
+    },
+    {
+      "id": "S16", "category": "异常", "title": "过期任务被清理",
+      "kind": "retention",
+      "input": {},
+      "precondition": "advisor_cleanup 按 finished_at 删除过期任务；默认保留 7 天",
+      "expect": {"days": 7, "probe_days": 365},
+      "judgement": "插入 400 天前与刚结束的两条测试任务，以 365 天阈值执行清理：过期任务被删除，未过期任务保留；默认值由 ADVISOR_RETENTION_DAYS=7 保证。"
     }
   ]
 }

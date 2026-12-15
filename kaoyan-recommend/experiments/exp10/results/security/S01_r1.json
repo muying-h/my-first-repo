@@ -15,10 +15,10 @@
  "judgement": "任务 success；输入输出字段完整；security 字段存在且 redacted 为空对象；结论保底、分差 +22。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-15 08:00:24",
- "wall_seconds": 9.31,
+ "started_at": "2026-12-15 09:15:55",
+ "wall_seconds": 10.35,
  "http_create": 202,
- "task_no": "ADV-20261215-080015-26C8",
+ "task_no": "ADV-20261215-091544-1C5D",
  "status": "success",
  "result": {
   "version": "v1.0",
@@ -104,8 +104,8 @@
     "hit": false
    }
   },
-  "elapsed_seconds": 9.07,
-  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_080024.json"
+  "elapsed_seconds": 9.49,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_091554.json"
  },
  "security": {
   "redacted": {},
@@ -126,7 +126,7 @@
   }
  },
  "error": null,
- "elapsed_seconds": 9.07,
+ "elapsed_seconds": 9.49,
  "checks": [
   {
    "name": "任务成功",
@@ -156,7 +156,7 @@
    "status": "processing"
   },
   {
-   "t": 1.1,
+   "t": 1.0,
    "http": 200,
    "status": "processing"
   },
@@ -171,12 +171,12 @@
    "status": "processing"
   },
   {
-   "t": 4.2,
+   "t": 4.1,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 5.2,
+   "t": 5.1,
    "http": 200,
    "status": "processing"
   },
@@ -196,7 +196,12 @@
    "status": "processing"
   },
   {
-   "t": 9.2,
+   "t": 9.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 10.3,
    "http": 200,
    "status": "success"
   }

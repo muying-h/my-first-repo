@@ -169,6 +169,19 @@
             </div>
           </div>
 
+          <div v-if="confirmSave" class="confirm-mask">
+            <div class="confirm-box">
+              <h3>确认保存修改稿</h3>
+              <p class="confirm-line">对象：{{ task.task_no }}（{{ task.input && task.input.target_university }} {{ task.input && task.input.target_major }} {{ task.input && task.input.score }} 分）</p>
+              <p class="confirm-line">写入：摘要 1 条、依据 {{ lines(editForm.reasons).length }} 条、风险 {{ lines(editForm.risks).length }} 条、建议 {{ lines(editForm.actions).length }} 条。</p>
+              <p class="hint">影响：覆盖已有 edited_json（如有），不修改 AI 原始结果 result_json；取消后原记录保持不变。</p>
+              <div class="confirm-actions">
+                <button class="ghost" @click="confirmSave = false">取消</button>
+                <button class="primary small" :disabled="saving" @click="doSave">确认保存</button>
+              </div>
+            </div>
+          </div>
+
           <div class="actions">
             <button class="primary" @click="retry">重新生成</button>
             <button class="ghost" @click="openEdit">编辑并保存</button>
@@ -222,6 +235,7 @@ const loading = ref(true)
 const fatal = ref('')
 const pollError = ref('')
 const editOpen = ref(false)
+const confirmSave = ref(false)
 const handoffOpen = ref(false)
 const handoffNote = ref('')
 const saving = ref(false)
@@ -327,7 +341,11 @@ const openEdit = () => {
 
 const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 8)
 
-const saveEdit = async () => {
+const saveEdit = () => {
+  confirmSave.value = true
+}
+
+const doSave = async () => {
   saving.value = true
   try {
     const { data } = await http.post(`/advisor/tasks/${taskNo}/save`, {
@@ -335,8 +353,10 @@ const saveEdit = async () => {
       reasons: lines(editForm.reasons),
       risks: lines(editForm.risks),
       actions: lines(editForm.actions),
+      confirmed: true,
     })
     task.value = data
+    confirmSave.value = false
     editOpen.value = false
   } catch (e) {
     alert(errMsg(e, '保存失败，请稍后重试'))
@@ -451,6 +471,11 @@ h2 { margin: 0 0 4px; font-size: 26px; }
 .primary:disabled { background: #93c5fd; cursor: not-allowed; }
 .primary.small { padding: 7px 16px; }
 .trust { margin-top: 20px; padding: 12px 14px; background: #f9fafb; border-radius: 10px; color: #6b7280; font-size: 13px; line-height: 1.7; }
+.confirm-mask { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.confirm-box { width: min(520px, 92vw); background: #fff; border-radius: 14px; padding: 22px 24px; box-shadow: 0 18px 50px rgba(15, 23, 42, 0.28); }
+.confirm-box h3 { margin: 0 0 12px; font-size: 18px; }
+.confirm-line { margin: 6px 0; font-size: 14px; color: #1f2329; line-height: 1.6; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 @media (max-width: 720px) {
   .columns, .meta { grid-template-columns: 1fr; }
   .running { flex-wrap: wrap; }

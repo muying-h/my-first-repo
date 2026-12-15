@@ -52,6 +52,8 @@ class EditSerializer(serializers.Serializer):
                                   max_length=8, required=False, default=list)
     actions = serializers.ListField(child=serializers.CharField(max_length=300),
                                     max_length=8, required=False, default=list)
+    # 实验10：保存修改稿会覆盖人工稿，必须由界面确认后显式置 true
+    confirmed = serializers.BooleanField(required=False, default=False)
 
 
 class HandoffSerializer(serializers.Serializer):

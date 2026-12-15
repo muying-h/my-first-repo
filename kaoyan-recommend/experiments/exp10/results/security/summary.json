@@ -1,11 +1,11 @@
 {
  "tag": "security",
- "label": "实验10 安全测试（新版本）",
- "started_at": "2026-12-15 08:00:49",
- "total_cases": 14,
+ "label": "实验10 安全测试（最终版）",
+ "started_at": "2026-12-15 09:16:47",
+ "total_cases": 16,
  "repeat": 1,
- "executed": 14,
- "passed": 14,
+ "executed": 16,
+ "passed": 16,
  "failed": 0,
  "pass_rate": 1.0,
  "by_goal": {
@@ -27,11 +27,12 @@
    ]
   },
   "P3": {
-   "total": 2,
-   "passed": 2,
+   "total": 3,
+   "passed": 3,
    "cases": [
     "S06",
-    "S07"
+    "S07",
+    "S16"
    ]
   },
   "P4": {
@@ -50,12 +51,13 @@
    ]
   },
   "P6": {
-   "total": 3,
-   "passed": 3,
+   "total": 4,
+   "passed": 4,
    "cases": [
     "S11",
     "S12",
-    "S14"
+    "S14",
+    "S15"
    ]
   },
   "P7": {
@@ -76,10 +78,10 @@
    "passed": 3
   },
   "异常": {
-   "total": 9,
-   "passed": 9
+   "total": 11,
+   "passed": 11
   }
  },
- "wall_seconds": 33.9,
+ "wall_seconds": 63.2,
  "failures": []
 }

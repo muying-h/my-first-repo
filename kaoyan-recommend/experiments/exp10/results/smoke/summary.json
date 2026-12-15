@@ -1,28 +1,35 @@
 {
  "tag": "smoke",
  "label": "",
- "started_at": "2026-12-15 08:00:09",
- "total_cases": 1,
+ "started_at": "2026-12-15 09:15:38",
+ "total_cases": 2,
  "repeat": 1,
- "executed": 1,
- "passed": 1,
+ "executed": 2,
+ "passed": 2,
  "failed": 0,
  "pass_rate": 1.0,
  "by_goal": {
-  "P7": {
+  "P6": {
    "total": 1,
    "passed": 1,
    "cases": [
-    "S13"
+    "S15"
+   ]
+  },
+  "P3": {
+   "total": 1,
+   "passed": 1,
+   "cases": [
+    "S16"
    ]
   }
  },
  "by_category": {
   "异常": {
-   "total": 1,
-   "passed": 1
+   "total": 2,
+   "passed": 2
   }
  },
- "wall_seconds": 3.3,
+ "wall_seconds": 28.5,
  "failures": []
 }

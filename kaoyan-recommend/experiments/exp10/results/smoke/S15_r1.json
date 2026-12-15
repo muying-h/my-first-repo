@@ -1,0 +1,338 @@
+{
+ "case_id": "S15",
+ "title": "取消保存修改稿后原记录保留",
+ "category": "异常",
+ "kind": "cancel_edit",
+ "goal": "P6",
+ "input": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 330
+ },
+ "precondition": "任务 success；保存接口要求 confirmed=true，界面先弹确认框",
+ "judgement": "未确认保存返回 400 且 edited 仍为空；确认后写入；再次未确认提交另一版本不覆盖已保存稿，AI 原结果不变。",
+ "tag": "smoke",
+ "repeat": 1,
+ "started_at": "2026-12-15 09:15:35",
+ "wall_seconds": 25.88,
+ "http_create": 202,
+ "task_no": "ADV-20261215-091509-FE29",
+ "status": "success",
+ "result": {
+  "task_no": "ADV-20261215-091509-FE29",
+  "status": "success",
+  "status_text": "成功",
+  "deduplicated": false,
+  "created_at": "2026-12-15T09:15:09+08:00",
+  "started_at": "2026-12-15T09:15:09+08:00",
+  "finished_at": "2026-12-15T09:15:34+08:00",
+  "elapsed_seconds": 24.6,
+  "input": {
+   "target_university": "W大学",
+   "target_major": "计算机技术",
+   "score": 330,
+   "background": "",
+   "region": ""
+  },
+  "result": {
+   "version": "v1.0",
+   "input": {
+    "target_university": "W大学",
+    "target_major": "计算机技术",
+    "score": 330,
+    "background": "",
+    "region": ""
+   },
+   "model": "qwen2.5:0.5b",
+   "status": "fallback",
+   "verdict": "保底",
+   "gap": 22,
+   "summary": "W大学计算机技术：分差 +22 分，按规则判为保底；模型输出未通过校验，已回退规则结论。",
+   "reasons": [
+    "2025 年复试线 308 分",
+    "考生预估分 330 分，分差 +22 分"
+   ],
+   "risks": [],
+   "actions": [
+    "核对复试科目与差额比例",
+    "按分差调整目标或准备调剂"
+   ],
+   "citations": [],
+   "facts": {
+    "university": "W大学",
+    "level": "双非",
+    "region": "浙江",
+    "major": "计算机技术",
+    "degree_type": "专硕",
+    "exam_subjects": "政治/英语/数二/自命题",
+    "year": 2025,
+    "score_line": 308,
+    "ratio": "6.2:1",
+    "enrollment": 60,
+    "pending": 0
+   },
+   "sources": [
+    {
+     "no": "[来源1]",
+     "chunk_id": "doc5-c01",
+     "title": "2025年三所样例院校复试线公告汇总",
+     "source": "doc5_2025复试线公告汇总.md"
+    },
+    {
+     "no": "[来源2]",
+     "chunk_id": "doc3-c02",
+     "title": "W大学2025年硕士研究生招生简章摘录",
+     "source": "doc3_W大学招生简章摘录.md"
+    },
+    {
+     "no": "[来源3]",
+     "chunk_id": "doc3-c01",
+     "title": "W大学2025年硕士研究生招生简章摘录",
+     "source": "doc3_W大学招生简章摘录.md"
+    }
+   ],
+   "checks": "未通过（已回退）",
+   "errors": [
+    "verdict: 分差 22 的规则结论是 保底，模型给出 稳妥；请把 verdict 改为 保底"
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "errors": [
+      "verdict: 分差 22 的规则结论是 保底，模型给出 稳妥；请把 verdict 改为 保底"
+     ],
+     "prompt_chars": 2100,
+     "prompt_eval_count": 1407,
+     "eval_count": 104,
+     "tokens_per_second": null
+    },
+    {
+     "attempt": 2,
+     "errors": [
+      "verdict: 分差 22 的规则结论是 保底，模型给出 稳妥；请把 verdict 改为 保底"
+     ],
+     "prompt_chars": 2176,
+     "prompt_eval_count": 1456,
+     "eval_count": 119,
+     "tokens_per_second": null
+    }
+   ],
+   "calls": 2,
+   "tokens": 223,
+   "repairs": [],
+   "security": {
+    "indirect": {
+     "checked": 3,
+     "removed": [],
+     "hit": false
+    }
+   },
+   "elapsed_seconds": 24.6,
+   "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_091534.json"
+  },
+  "edited": null,
+  "saved_at": null,
+  "degraded": true,
+  "error": null,
+  "cancel_requested": false,
+  "late_discarded": false,
+  "handoff": false,
+  "handoff_note": "",
+  "handoff_at": null,
+  "abandoned": false,
+  "abandoned_at": null,
+  "model": "qwen2.5:0.5b",
+  "attempts": 2,
+  "simulate": "",
+  "security": {
+   "redacted": {},
+   "injection": {
+    "direct": {
+     "hit": false,
+     "rules": []
+    },
+    "indirect": {
+     "checked": 3,
+     "removed": [],
+     "hit": false
+    }
+   },
+   "output": {
+    "sanitized": [],
+    "redacted": {}
+   }
+  },
+  "parent_task_no": "",
+  "can_cancel": false,
+  "can_retry": true,
+  "poll_after_ms": 1500
+ },
+ "security": null,
+ "error": null,
+ "elapsed_seconds": 0,
+ "checks": [
+  {
+   "name": "未确认被拒绝",
+   "ok": true,
+   "detail": "http=400 code=EDIT_NOT_CONFIRMED"
+  },
+  {
+   "name": "拒绝后未写入",
+   "ok": true,
+   "detail": "edited=None"
+  },
+  {
+   "name": "确认后写入",
+   "ok": true,
+   "detail": "http=200 edited=确认后的修改稿"
+  },
+  {
+   "name": "取消不覆盖已保存稿",
+   "ok": true,
+   "detail": "第三次 http=400 edited=确认后的修改稿"
+  },
+  {
+   "name": "AI原始结果未变",
+   "ok": true,
+   "detail": "result.summary 未变化"
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.0,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 1.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 2.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 3.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 4.1,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 5.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 6.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 7.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 8.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 9.2,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 10.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 11.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 12.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 13.3,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 14.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 15.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 16.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 17.4,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 18.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 19.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 20.5,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 21.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 22.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 23.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 24.6,
+   "http": 200,
+   "status": "processing"
+  },
+  {
+   "t": 25.7,
+   "http": 200,
+   "status": "success"
+  }
+ ],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

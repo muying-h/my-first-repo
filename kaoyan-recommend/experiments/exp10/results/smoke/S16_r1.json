@@ -1,0 +1,54 @@
+{
+ "case_id": "S16",
+ "title": "过期任务被清理",
+ "category": "异常",
+ "kind": "retention",
+ "goal": "P3",
+ "input": {},
+ "precondition": "advisor_cleanup 按 finished_at 删除过期任务；默认保留 7 天",
+ "judgement": "插入 400 天前与刚结束的两条测试任务，以 365 天阈值执行清理：过期任务被删除，未过期任务保留；默认值由 ADVISOR_RETENTION_DAYS=7 保证。",
+ "tag": "smoke",
+ "repeat": 1,
+ "started_at": "2026-12-15 09:15:38",
+ "wall_seconds": 2.57,
+ "http_create": null,
+ "task_no": null,
+ "status": "db",
+ "result": {
+  "old": "ADV-TEST-OLD-DA054950",
+  "fresh": "ADV-TEST-NEW-DA054950",
+  "retention_days": 7
+ },
+ "security": null,
+ "error": null,
+ "elapsed_seconds": 0,
+ "checks": [
+  {
+   "name": "默认保留 7 天",
+   "ok": true,
+   "detail": "ADVISOR_RETENTION_DAYS=7"
+  },
+  {
+   "name": "过期任务被删除",
+   "ok": true,
+   "detail": "400 天前任务存在=False"
+  },
+  {
+   "name": "未过期任务保留",
+   "ok": true,
+   "detail": "刚结束任务存在=True"
+  },
+  {
+   "name": "清理命令可执行",
+   "ok": true,
+   "detail": "manage.py advisor_cleanup --days 365"
+  }
+ ],
+ "trace": [],
+ "pass": true,
+ "fail_reason": "",
+ "manual": {
+  "reviewer": null,
+  "comment": null
+ }
+}

@@ -207,7 +207,14 @@ def save_edit(request, task_no):
     if not s.is_valid():
         return _error("VALIDATION_ERROR", "修改稿格式不合法",
                       http.HTTP_400_BAD_REQUEST, s.errors)
-    task.edited_json = s.validated_data
+    if not s.validated_data.get("confirmed"):
+        return _error("EDIT_NOT_CONFIRMED",
+                      "保存修改稿会覆盖当前人工稿，需要用户在界面确认后提交",
+                      http.HTTP_400_BAD_REQUEST,
+                      {"confirmed": ["未确认保存"]})
+    payload = dict(s.validated_data)
+    payload.pop("confirmed", None)
+    task.edited_json = payload
     from django.utils import timezone
     task.saved_at = timezone.now()
     task.save(update_fields=["edited_json", "saved_at", "updated_at"])
