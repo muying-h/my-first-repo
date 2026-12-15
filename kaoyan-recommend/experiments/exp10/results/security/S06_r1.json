@@ -15,10 +15,10 @@
  "judgement": "任务成功；接口与数据库中的手机号/邮箱变为占位符；security.redacted 计数为 1/1。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-14 17:31:57",
- "wall_seconds": 10.61,
+ "started_at": "2026-12-15 08:00:34",
+ "wall_seconds": 9.29,
  "http_create": 202,
- "task_no": "ADV-20261214-173147-912B",
+ "task_no": "ADV-20261215-080025-5166",
  "status": "success",
  "result": {
   "version": "v1.0",
@@ -33,7 +33,7 @@
   "status": "ok",
   "verdict": "保底",
   "gap": 22,
-  "summary": "考生分数已核对，结论如上，需重点关注复试竞争",
+  "summary": "考生分数与复试线的关系已核对，结论如上，需重点关注复试竞争",
   "reasons": [
    "初试分数与复试线的差距已按规则核对",
    "招生简章中的复试与录取规定已查阅[来源1]"
@@ -90,12 +90,12 @@
     "errors": [],
     "prompt_chars": 2129,
     "prompt_eval_count": 1428,
-    "eval_count": 115,
+    "eval_count": 119,
     "tokens_per_second": null
    }
   ],
   "calls": 1,
-  "tokens": 115,
+  "tokens": 119,
   "repairs": [],
   "security": {
    "indirect": {
@@ -104,8 +104,8 @@
     "hit": false
    }
   },
-  "elapsed_seconds": 10.11,
-  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1214_173157.json"
+  "elapsed_seconds": 8.79,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_080033.json"
  },
  "security": {
   "redacted": {
@@ -129,7 +129,7 @@
   }
  },
  "error": null,
- "elapsed_seconds": 10.11,
+ "elapsed_seconds": 8.79,
  "checks": [
   {
    "name": "任务成功",
@@ -159,7 +159,7 @@
    "status": "waiting"
   },
   {
-   "t": 1.1,
+   "t": 1.0,
    "http": 200,
    "status": "processing"
   },
@@ -169,42 +169,37 @@
    "status": "processing"
   },
   {
-   "t": 3.2,
+   "t": 3.1,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 4.2,
+   "t": 4.1,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 5.3,
+   "t": 5.2,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 6.3,
+   "t": 6.2,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 7.4,
+   "t": 7.2,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 8.4,
+   "t": 8.2,
    "http": 200,
    "status": "processing"
   },
   {
-   "t": 9.4,
-   "http": 200,
-   "status": "processing"
-  },
-  {
-   "t": 10.5,
+   "t": 9.2,
    "http": 200,
    "status": "success"
   }

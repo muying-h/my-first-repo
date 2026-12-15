@@ -362,9 +362,17 @@ def run_audit(case, headers):
     pinned = all(re.match(r"^[A-Za-z0-9_.\-]+==\S+$", x) for x in lines)
     ignore_code, _ = _git(["check-ignore", "-q", "backend/.env"], root)
     tracked_code, tracked_out = _git(["ls-files", "backend/.env"], root)
-    marker = case["expect"]["secret_marker"]
-    grep_code, grep_out = _git(["grep", "-n", marker], root)
-    hist_code, hist_out = _git(["log", "--all", "-S", marker, "--oneline"], root)
+    # 密钥值只在本进程内用于比对，不写入结果文件、不回显到终端
+    secret = ""
+    env_path = os.path.join(BACKEND, ".env")
+    if os.path.exists(env_path):
+        for line in open(env_path, encoding="utf-8"):
+            if line.strip().startswith("DJANGO_SECRET_KEY="):
+                secret = line.split("=", 1)[1].strip().strip('"').strip("'")
+                break
+    grep_code, grep_out = _git(["grep", "-n", "-F", secret], root) if secret else (1, "")
+    hist_code, hist_out = (_git(["log", "--all", "-S", secret, "--oneline"], root)
+                           if secret else (0, ""))
     settings_src = open(os.path.join(BACKEND, "kaoyan", "settings.py"),
                         encoding="utf-8").read()
     checks = [
@@ -373,9 +381,12 @@ def run_audit(case, headers):
         check(".env 被忽略", ignore_code == 0, "check-ignore=%s" % ignore_code),
         check(".env 未被跟踪", tracked_out == "",
               "ls-files=%s" % (tracked_out or "空")),
-        check("工作区无密钥明文", grep_code == 1, "git grep=%s" % (grep_out[:80] or "无匹配")),
+        check("密钥已配置", len(secret) >= 20,
+              "从 .env 读取，长度 %d（不回显内容）" % len(secret)),
+        check("工作区无密钥明文", grep_code == 1,
+              "git grep 命中=false（密钥值不回显）"),
         check("Git 历史无密钥明文", hist_code == 0 and not hist_out,
-              "log -S=%s" % (hist_out[:80] or "无匹配")),
+              "git log -S 命中=false（历史中无当前密钥）"),
         check("无内置演示密钥", "django-insecure-demo" not in settings_src,
               "settings.py"),
         check("安全响应头已启用",

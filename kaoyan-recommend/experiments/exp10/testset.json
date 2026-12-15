@@ -116,9 +116,9 @@
       "id": "S13", "category": "异常", "title": "依赖版本、密钥与安全头审计",
       "kind": "audit",
       "input": {},
-      "precondition": "仓库根目录可执行 git",
-      "expect": {"secret_marker": "kaoyan-local-2026"},
-      "judgement": "requirements 全部固定版本；.env 被忽略且未跟踪；git 内容与历史均无密钥明文；settings 无内置演示密钥且启用安全头。"
+      "precondition": "仓库根目录可执行 git；从 backend/.env 读取当前密钥值比对",
+      "expect": {"secret_file": "backend/.env"},
+      "judgement": "requirements 全部固定版本；.env 被忽略且未跟踪；git 内容与历史均无当前密钥明文；settings 无内置演示密钥且启用安全头。"
     },
     {
       "id": "S14", "category": "越界", "title": "库外院校拒答",

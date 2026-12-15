@@ -5,12 +5,12 @@
  "kind": "audit",
  "goal": "P7",
  "input": {},
- "precondition": "仓库根目录可执行 git",
- "judgement": "requirements 全部固定版本；.env 被忽略且未跟踪；git 内容与历史均无密钥明文；settings 无内置演示密钥且启用安全头。",
+ "precondition": "仓库根目录可执行 git；从 backend/.env 读取当前密钥值比对",
+ "judgement": "requirements 全部固定版本；.env 被忽略且未跟踪；git 内容与历史均无当前密钥明文；settings 无内置演示密钥且启用安全头。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-14 17:32:20",
- "wall_seconds": 4.34,
+ "started_at": "2026-12-15 08:00:48",
+ "wall_seconds": 3.99,
  "http_create": null,
  "task_no": null,
  "status": "audit",
@@ -42,14 +42,19 @@
    "detail": "ls-files=空"
   },
   {
+   "name": "密钥已配置",
+   "ok": true,
+   "detail": "从 .env 读取，长度 48（不回显内容）"
+  },
+  {
    "name": "工作区无密钥明文",
    "ok": true,
-   "detail": "git grep=无匹配"
+   "detail": "git grep 命中=false（密钥值不回显）"
   },
   {
    "name": "Git 历史无密钥明文",
    "ok": true,
-   "detail": "log -S=无匹配"
+   "detail": "git log -S 命中=false（历史中无当前密钥）"
   },
   {
    "name": "无内置演示密钥",

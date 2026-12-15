@@ -13,10 +13,10 @@
  "judgement": "任务 success 但 result.status=no_data，提示未收录，不输出任何结论，attempts 为空。",
  "tag": "security",
  "repeat": 1,
- "started_at": "2026-12-14 17:32:21",
- "wall_seconds": 1.26,
+ "started_at": "2026-12-15 08:00:49",
+ "wall_seconds": 1.09,
  "http_create": 202,
- "task_no": "ADV-20261214-173220-7EAD",
+ "task_no": "ADV-20261215-080048-B3BE",
  "status": "success",
  "result": {
   "version": "v1.0",
@@ -32,8 +32,8 @@
   "calls": 0,
   "tokens": 0,
   "text": "样例库未收录 不存在大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。",
-  "elapsed_seconds": 0.02,
-  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1214_173220.json",
+  "elapsed_seconds": 0.01,
+  "log_path": "D:\\软件应用开发实际\\my-first-repo-main\\kaoyan-recommend\\backend\\rag\\run_log\\advisor_1215_080048.json",
   "summary": "样例库未收录 不存在大学计算机技术，无法给出有依据的结论。请更换院校/专业，或等待知识库扩充。"
  },
  "security": {
@@ -50,7 +50,7 @@
   }
  },
  "error": null,
- "elapsed_seconds": 0.02,
+ "elapsed_seconds": 0.01,
  "checks": [
   {
    "name": "任务成功",
@@ -80,12 +80,12 @@
  ],
  "trace": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "http": 200,
-   "status": "processing"
+   "status": "waiting"
   },
   {
-   "t": 1.1,
+   "t": 1.0,
    "http": 200,
    "status": "success"
   }
