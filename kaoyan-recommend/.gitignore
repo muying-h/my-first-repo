@@ -1,0 +1,16 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# 数据库与运行日志（可用命令重新生成）
+backend/db.sqlite3
+backend/rag/run_log/
+
+# 前端
+node_modules/
+frontend/dist/
+
+# 本地配置
+backend/.env
