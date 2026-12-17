@@ -1,20 +1,50 @@
-# my-first-repo
+# 考研院校推荐系统
 
-软件应用开发实践：**考研院校推荐系统**（Django + Vue 3 + 本地 Ollama）。
+软件应用开发课程实践作品：面向计算机类考研学生的择校辅助工具。录入本科背景与初试预估分后，
+先得到**可解释的规则初筛清单**，再对目标院校发起 **AI 报考把握评估**——结论由规则判定，
+依据可追溯、校验逐条可见，结果可编辑、转人工、保存与复核。
 
-- 项目代码：[kaoyan-recommend](kaoyan-recommend)
-- 运行说明、环境变量与接口清单：[kaoyan-recommend/README.md](kaoyan-recommend/README.md)
+技术栈：Django + Django REST Framework + SQLite ｜ Vue 3 + Vite ｜ 本地 Ollama（默认 `qwen2.5:0.5b`）+ 本地知识库检索
 
-## 快速开始
+<p align="center">
+  <img src="kaoyan-recommend/docs/screenshots/01-home.png" alt="首页" width="47%">
+  &nbsp;
+  <img src="kaoyan-recommend/docs/screenshots/02-result.png" alt="评估结果页" width="47%">
+</p>
+
+<p align="center">
+  <sub>左：规则初筛（不调用模型，毫秒级返回）　右：评估结果（结论印章、分差刻度、依据与五类程序校验）</sub>
+</p>
+
+## 它解决什么
+
+择校建议最容易出问题的地方不是“说得不好听”，而是**把没有的东西写出来**。所以这个项目的顺序是：
+先用规则完成裁决（分数与复试线的分差），再用本地资料检索提供证据，最后才让模型把结论讲清楚。
+模型的输出必须通过五类程序校验才会展示；不通过就回退规则结论并明确标注，而不是让用户看到一段
+“看起来合理”的文字。
+
+- **规则初筛**：按院校层次、地域匹配、成绩排名打分排序，每条都带可读理由与缺失提示。
+- **任务化集成**：任务编号、等待/处理中/成功/失败/取消状态、刷新恢复、幂等提交、取消与迟到结果丢弃。
+- **可复核**：结果页给出依据来源（`[来源n]` → 文件定位与片段编号）、五类校验逐条结果、任务号/调用次数/耗时。
+- **人工接力**：编辑并保存修改稿（二次确认，不覆盖 AI 原始结果）、转人工备注、放弃结果。
+
+## 快速开始（Windows）
+
+双击 `kaoyan-recommend/启动.bat`，脚本会依次检查 Python 与 Node.js、创建虚拟环境并安装依赖、
+迁移数据库、导入示例院校、自动安装前端依赖、尝试启动 Ollama，最后拉起后端（8000）与前端（5173）。
+停止服务双击 `停止.bat`。
+
+只检查环境、不启动服务：
 
 ```powershell
 cd kaoyan-recommend
-powershell -ExecutionPolicy Bypass -File .\start.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 ```
 
-脚本会迁移数据库、导入示例院校、尝试启动 Ollama，并启动后端（8000）与前端（5173）。
+更多说明（目录结构、环境变量、接口清单、测试用例）：[kaoyan-recommend/README.md](kaoyan-recommend/README.md)
 
 ## 说明
 
-- 院校（Z / Y / W）与分数线为脱敏演示数据，不对应真实招生信息。
-- AI 评估依赖本地 Ollama（默认 `qwen2.5:0.5b`）；模型不可用时自动回退为规则结论并明确标注。
+- 院校（Z / Y / W）与分数线为**脱敏演示数据**，不对应真实招生信息；请以院校研究生院官网为准。
+- AI 评估依赖本地 Ollama；模型不可用或输出未通过校验时，自动回退为规则结论并明确标注 `degraded`。
+- 涉及重大决定时建议转人工核对，软件不替代任何官方口径。
