@@ -6,6 +6,18 @@
 > 本项目为软件工程课程实践作品。院校（Z / Y / W）与分数为**脱敏演示数据**，
 > 不对应真实招生信息；AI 结论仅供参考，重要决定请以院校研究生院官网为准。
 
+## 界面预览
+
+<p align="center">
+  <img src="docs/screenshots/01-home.png" alt="首页：规则初筛 + AI 评估两条入口" width="47%">
+  &nbsp;
+  <img src="docs/screenshots/02-result.png" alt="评估结果：结论印章、分差刻度、依据与程序校验" width="47%">
+</p>
+
+<p align="center">
+  <sub>左：首页（规则初筛，不调用模型）　右：评估结果（结论由规则判定，依据可追溯，校验逐条可见）</sub>
+</p>
+
 ## 功能
 
 - **背景录入与规则初筛**：按院校层次、地域匹配、成绩排名打分排序，给出候选清单。
@@ -41,20 +53,33 @@ kaoyan-recommend/
 │     ├─ api.js          # 统一请求层（代理前缀、访客标识、错误提示）
 │     ├─ views/          # 首页/背景/结果/院校库/评估/任务/记录
 │     └─ styles/main.css # 全局样式
-└─ start.ps1             # 一键启动脚本
+├─ 启动.bat / 停止.bat   # 双击启动与停止（Windows）
+├─ docs/screenshots/     # 界面截图（README 预览用）
+└─ start.ps1             # 一键启动脚本（供 bat 与命令行调用）
 ```
 
 ## 快速开始
 
-### 方式一：一键启动（Windows PowerShell）
+### 方式一：双击启动（推荐，Windows）
+
+解压后直接双击本目录下的 **`启动.bat`**，不需要打开命令行。脚本会依次完成：
+
+1. 检查 Python 与 Node.js（缺失时给出中文提示）；
+2. 首次运行创建 `.venv` 并安装 `backend/requirements.txt`（约 1—2 分钟）；
+3. 迁移数据库并导入示例院校（幂等，可重复执行）；
+4. `frontend/node_modules` 不存在时自动 `npm install`；
+5. 尝试启动 Ollama，并检查 `qwen2.5:0.5b` 是否已下载；
+6. 拉起 Django（8000）与 Vite（5173），6 秒后打开浏览器。
+
+停止服务：双击 **`停止.bat`**，或关闭新打开的两个命令行窗口。
+
+只检查环境、不启动服务：
 
 ```powershell
-cd kaoyan-recommend
-powershell -ExecutionPolicy Bypass -File .\start.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 ```
 
-脚本会依次：迁移数据库、导入示例院校、尝试启动 Ollama、启动 Django（8000）与 Vite（5173）并打开浏览器。
-如虚拟环境不在默认位置，可先设置：
+如虚拟环境要放到别处，可先指定解释器：
 
 ```powershell
 $env:KAOYAN_PYTHON = "D:\path\to\python.exe"
