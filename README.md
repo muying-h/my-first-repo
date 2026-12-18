@@ -43,6 +43,23 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 
 更多说明（目录结构、环境变量、接口清单、测试用例）：[kaoyan-recommend/README.md](kaoyan-recommend/README.md)
 
+## 可信度是怎么被检验的
+
+除了常规的正确率，项目还回答了“结论为什么可能不可信、护栏本身有没有用”。所有实验都在
+[experiments/](kaoyan-recommend/experiments) 下，可复现、不依赖数据规模：
+
+| 实验 | 结论 | 位置 |
+| --- | --- | --- |
+| 护栏变异测试 | 20/20 捕获已知坏输出、0/20 误杀已知好输出 | [exp11](kaoyan-recommend/experiments/exp11/README.md) |
+| 不确定性按层归因 | 6 类故障 × 若干样本，30/30 归因到正确层（证据/规则/表达） | [uncertainty.py](kaoyan-recommend/backend/advisor/uncertainty.py) |
+| 分数—结论曲线 | 250→400 扫描，切换点 298/308/323，可给“差几分”的反事实 | `exp11_score_curve.py` |
+| 语义不变性 | 48 次改写检索院校命中 100%；40 次完整链路结论 8/8 一致 | `exp11_invariance.py`、`exp11_generation_invariance.py` |
+| 结论回归 diff | 改一条复试线，12 条固定用例里 6 条翻转并列出复核清单 | `exp11_regression.py` |
+| 安全测试 | 16/16 通过：越界、注入、脱敏、限流、隔离、依赖与密钥 | [exp10](kaoyan-recommend/experiments/exp10/README.md) |
+
+结果页会把每条结论的“不确定性画像”和“结论在什么情况下失效”一起展示，
+所以用户看到的不是一个置信度分数，而是这条结论的不可信来自资料、规则还是模型。
+
 ## 说明
 
 - 院校（Z / Y / W）与分数线为**脱敏演示数据**，不对应真实招生信息；请以院校研究生院官网为准。

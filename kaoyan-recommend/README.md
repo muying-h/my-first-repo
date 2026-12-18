@@ -127,7 +127,7 @@ ollama pull qwen2.5:0.5b
 | `ADVISOR_RETENTION_DAYS` | `7` | 已结束任务保留天数 |
 | `ADVISOR_ALLOW_FAULT_INJECTION` | `0` | 置 `1` 才允许 `simulate=timeout/error` |
 | `OLLAMA_BASE` | `http://localhost:11434` | 模型服务地址 |
-| `ADVISOR_GEN_MODEL` | `qwen2.5:1.5b` | 生成模型（本机可用 `qwen2.5:0.5b`） |
+| `ADVISOR_GEN_MODEL` | `qwen2.5:0.5b` | 生成模型（本机也可用 `qwen2.5:1.5b`，表达更顺但更慢） |
 
 前端请求前缀可用 `VITE_API_BASE` 覆盖（默认 `/api`，开发时由 Vite 代理到后端）。
 

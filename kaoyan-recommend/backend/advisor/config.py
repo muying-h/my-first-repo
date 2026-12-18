@@ -11,7 +11,9 @@ CONFIG_VERSION = os.environ.get("ADVISOR_CONFIG_VERSION", "v1.0")
 
 # ---- 本地 Ollama（实验1已部署）----
 OLLAMA_BASE = os.environ.get("OLLAMA_BASE", "http://localhost:11434")
-GEN_MODEL = os.environ.get("ADVISOR_GEN_MODEL", "qwen2.5:1.5b")
+# 默认与 启动.bat / README 保持一致：脚本只自动准备 qwen2.5:0.5b；
+# 想换更大模型用 ADVISOR_GEN_MODEL=qwen2.5:1.5b（表达更顺，但结论仍由规则给出）。
+GEN_MODEL = os.environ.get("ADVISOR_GEN_MODEL", "qwen2.5:0.5b")
 EMBED_MODEL = os.environ.get("ADVISOR_EMBED_MODEL", "nomic-embed-text")
 
 # ---- 生成参数 ----
