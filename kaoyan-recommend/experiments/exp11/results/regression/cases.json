@@ -1,0 +1,318 @@
+{
+ "before": [
+  {
+   "id": "R01",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 340,
+   "score_line": 308,
+   "gap": 32,
+   "verdict": "保底",
+   "evidence_ids": [
+    "W大学-计算机技术-2025"
+   ],
+   "fingerprint": "bc6c74973b1f"
+  },
+  {
+   "id": "R02",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 330,
+   "score_line": 308,
+   "gap": 22,
+   "verdict": "保底",
+   "evidence_ids": [
+    "W大学-计算机技术-2025"
+   ],
+   "fingerprint": "488f1aba5913"
+  },
+  {
+   "id": "R03",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 315,
+   "score_line": 308,
+   "gap": 7,
+   "verdict": "稳妥",
+   "evidence_ids": [
+    "W大学-计算机技术-2025"
+   ],
+   "fingerprint": "c4b5671d27db"
+  },
+  {
+   "id": "R04",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 300,
+   "score_line": 308,
+   "gap": -8,
+   "verdict": "冲刺",
+   "evidence_ids": [
+    "W大学-计算机技术-2025"
+   ],
+   "fingerprint": "c76bfaf76afe"
+  },
+  {
+   "id": "R05",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 375,
+   "score_line": 345,
+   "gap": 30,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Z大学-计算机科学与技术-2025"
+   ],
+   "fingerprint": "15dd71988836"
+  },
+  {
+   "id": "R06",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 360,
+   "score_line": 345,
+   "gap": 15,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Z大学-计算机科学与技术-2025"
+   ],
+   "fingerprint": "a4b730df8306"
+  },
+  {
+   "id": "R07",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 345,
+   "score_line": 345,
+   "gap": 0,
+   "verdict": "稳妥",
+   "evidence_ids": [
+    "Z大学-计算机科学与技术-2025"
+   ],
+   "fingerprint": "6a4d5bfd4cec"
+  },
+  {
+   "id": "R08",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 330,
+   "score_line": 345,
+   "gap": -15,
+   "verdict": "不建议",
+   "evidence_ids": [
+    "Z大学-计算机科学与技术-2025"
+   ],
+   "fingerprint": "98eb140fe03e"
+  },
+  {
+   "id": "R09",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 350,
+   "score_line": 320,
+   "gap": 30,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Y大学-软件工程-2025"
+   ],
+   "fingerprint": "86b1c37a6dcd"
+  },
+  {
+   "id": "R10",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 335,
+   "score_line": 320,
+   "gap": 15,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Y大学-软件工程-2025"
+   ],
+   "fingerprint": "082259593d16"
+  },
+  {
+   "id": "R11",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 320,
+   "score_line": 320,
+   "gap": 0,
+   "verdict": "稳妥",
+   "evidence_ids": [
+    "Y大学-软件工程-2025"
+   ],
+   "fingerprint": "6070e4137a91"
+  },
+  {
+   "id": "R12",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 305,
+   "score_line": 320,
+   "gap": -15,
+   "verdict": "不建议",
+   "evidence_ids": [
+    "Y大学-软件工程-2025"
+   ],
+   "fingerprint": "1c72966a512a"
+  }
+ ],
+ "after": [
+  {
+   "id": "R01",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 340,
+   "score_line": 360,
+   "gap": -20,
+   "verdict": "不建议",
+   "evidence_ids": [
+    "W大学-计算机技术-2026"
+   ],
+   "fingerprint": "27982f7fd9fe"
+  },
+  {
+   "id": "R02",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 330,
+   "score_line": 360,
+   "gap": -30,
+   "verdict": "不建议",
+   "evidence_ids": [
+    "W大学-计算机技术-2026"
+   ],
+   "fingerprint": "302f4e38f6cf"
+  },
+  {
+   "id": "R03",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 315,
+   "score_line": 360,
+   "gap": -45,
+   "verdict": "不建议",
+   "evidence_ids": [
+    "W大学-计算机技术-2026"
+   ],
+   "fingerprint": "7d6a58ca53be"
+  },
+  {
+   "id": "R04",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 300,
+   "score_line": 360,
+   "gap": -60,
+   "verdict": "不建议",
+   "evidence_ids": [
+    "W大学-计算机技术-2026"
+   ],
+   "fingerprint": "69ab7ac50f17"
+  },
+  {
+   "id": "R05",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 375,
+   "score_line": 345,
+   "gap": 30,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Z大学-计算机科学与技术-2025"
+   ],
+   "fingerprint": "15dd71988836"
+  },
+  {
+   "id": "R06",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 360,
+   "score_line": 345,
+   "gap": 15,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Z大学-计算机科学与技术-2025"
+   ],
+   "fingerprint": "a4b730df8306"
+  },
+  {
+   "id": "R07",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 345,
+   "score_line": 345,
+   "gap": 0,
+   "verdict": "稳妥",
+   "evidence_ids": [
+    "Z大学-计算机科学与技术-2025"
+   ],
+   "fingerprint": "6a4d5bfd4cec"
+  },
+  {
+   "id": "R08",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 330,
+   "score_line": 345,
+   "gap": -15,
+   "verdict": "不建议",
+   "evidence_ids": [
+    "Z大学-计算机科学与技术-2025"
+   ],
+   "fingerprint": "98eb140fe03e"
+  },
+  {
+   "id": "R09",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 350,
+   "score_line": 290,
+   "gap": 60,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Y大学-软件工程-2026"
+   ],
+   "fingerprint": "60d32cdfab3b"
+  },
+  {
+   "id": "R10",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 335,
+   "score_line": 290,
+   "gap": 45,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Y大学-软件工程-2026"
+   ],
+   "fingerprint": "a425dee86132"
+  },
+  {
+   "id": "R11",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 320,
+   "score_line": 290,
+   "gap": 30,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Y大学-软件工程-2026"
+   ],
+   "fingerprint": "593ea14b330d"
+  },
+  {
+   "id": "R12",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 305,
+   "score_line": 290,
+   "gap": 15,
+   "verdict": "保底",
+   "evidence_ids": [
+    "Y大学-软件工程-2026"
+   ],
+   "fingerprint": "a97fbe765da1"
+  }
+ ]
+}

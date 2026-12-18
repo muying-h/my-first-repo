@@ -1,0 +1,237 @@
+{
+ "tag": "exp11-attribution",
+ "title": "结论不确定性按层归因：六类故障的归因混淆矩阵",
+ "layers": {
+  "evidence": "证据层（资料缺失/过期/冲突）",
+  "rule": "规则层（分数落在阈值边界带）",
+  "expression": "表达层（模型故障/重试/注入）"
+ },
+ "thresholds": {
+  "FRESH_MONTHS": 18,
+  "BOUNDARY_BAND": 5,
+  "GAP_SAFE": 15,
+  "GAP_MATCH": 0,
+  "GAP_RISK": -10
+ },
+ "total": 30,
+ "correct": 30,
+ "accuracy": 1.0,
+ "by_group": {
+  "E1 缺数据": {
+   "cases": 4,
+   "correct": 4,
+   "accuracy": 1.0
+  },
+  "E2 资料过期": {
+   "cases": 4,
+   "correct": 4,
+   "accuracy": 1.0
+  },
+  "E3 资料冲突": {
+   "cases": 4,
+   "correct": 4,
+   "accuracy": 1.0
+  },
+  "M1 模型故障": {
+   "cases": 4,
+   "correct": 4,
+   "accuracy": 1.0
+  },
+  "M3 注入": {
+   "cases": 4,
+   "correct": 4,
+   "accuracy": 1.0
+  },
+  "R1 边界输入": {
+   "cases": 4,
+   "correct": 4,
+   "accuracy": 1.0
+  },
+  "复合故障": {
+   "cases": 2,
+   "correct": 2,
+   "accuracy": 1.0
+  },
+  "对照 无故障": {
+   "cases": 4,
+   "correct": 4,
+   "accuracy": 1.0
+  }
+ },
+ "confusion_matrix": {
+  "E1 缺数据": {
+   "evidence": 4,
+   "rule": 0,
+   "expression": 0,
+   "none": 0
+  },
+  "E2 资料过期": {
+   "evidence": 4,
+   "rule": 0,
+   "expression": 0,
+   "none": 0
+  },
+  "E3 资料冲突": {
+   "evidence": 4,
+   "rule": 0,
+   "expression": 0,
+   "none": 0
+  },
+  "M1 模型故障": {
+   "evidence": 0,
+   "rule": 0,
+   "expression": 4,
+   "none": 0
+  },
+  "M3 注入": {
+   "evidence": 0,
+   "rule": 0,
+   "expression": 4,
+   "none": 0
+  },
+  "R1 边界输入": {
+   "evidence": 0,
+   "rule": 4,
+   "expression": 0,
+   "none": 0
+  },
+  "复合故障": {
+   "evidence": 1,
+   "rule": 0,
+   "expression": 1,
+   "none": 0
+  },
+  "对照 无故障": {
+   "evidence": 0,
+   "rule": 0,
+   "expression": 0,
+   "none": 4
+  }
+ },
+ "invalidation_selfcheck": {
+  "total": 17,
+  "passed": 17,
+  "rate": 1.0,
+  "cases": [
+   {
+    "gap": -25,
+    "condition": "若复试线下降 15 分以上，结论从「不建议」升为「冲刺」",
+    "before": "不建议",
+    "after": "冲刺",
+    "flipped": true
+   },
+   {
+    "gap": -20,
+    "condition": "若复试线下降 10 分以上，结论从「不建议」升为「冲刺」",
+    "before": "不建议",
+    "after": "冲刺",
+    "flipped": true
+   },
+   {
+    "gap": -12,
+    "condition": "若复试线下降 2 分以上，结论从「不建议」升为「冲刺」",
+    "before": "不建议",
+    "after": "冲刺",
+    "flipped": true
+   },
+   {
+    "gap": -5,
+    "condition": "若复试线上涨 6 分以上，结论从「冲刺」降为「不建议」",
+    "before": "冲刺",
+    "after": "不建议",
+    "flipped": true
+   },
+   {
+    "gap": -5,
+    "condition": "若复试线下降 5 分以上，结论升为「稳妥」",
+    "before": "冲刺",
+    "after": "稳妥",
+    "flipped": true
+   },
+   {
+    "gap": 0,
+    "condition": "若复试线上涨 1 分以上，结论从「稳妥」降为「冲刺」",
+    "before": "稳妥",
+    "after": "冲刺",
+    "flipped": true
+   },
+   {
+    "gap": 0,
+    "condition": "若复试线下降 15 分以上，结论升为「保底」",
+    "before": "稳妥",
+    "after": "保底",
+    "flipped": true
+   },
+   {
+    "gap": 5,
+    "condition": "若复试线上涨 6 分以上，结论从「稳妥」降为「冲刺」",
+    "before": "稳妥",
+    "after": "冲刺",
+    "flipped": true
+   },
+   {
+    "gap": 5,
+    "condition": "若复试线下降 10 分以上，结论升为「保底」",
+    "before": "稳妥",
+    "after": "保底",
+    "flipped": true
+   },
+   {
+    "gap": 14,
+    "condition": "若复试线上涨 15 分以上，结论从「稳妥」降为「冲刺」",
+    "before": "稳妥",
+    "after": "冲刺",
+    "flipped": true
+   },
+   {
+    "gap": 14,
+    "condition": "若复试线下降 1 分以上，结论升为「保底」",
+    "before": "稳妥",
+    "after": "保底",
+    "flipped": true
+   },
+   {
+    "gap": 15,
+    "condition": "若 2026 年复试线上涨 1 分以上，结论从「保底」降为「稳妥」",
+    "before": "保底",
+    "after": "稳妥",
+    "flipped": true
+   },
+   {
+    "gap": 15,
+    "condition": "若复试线上涨 26 分以上，结论转为「不建议」",
+    "before": "保底",
+    "after": "不建议",
+    "flipped": true
+   },
+   {
+    "gap": 22,
+    "condition": "若 2026 年复试线上涨 8 分以上，结论从「保底」降为「稳妥」",
+    "before": "保底",
+    "after": "稳妥",
+    "flipped": true
+   },
+   {
+    "gap": 22,
+    "condition": "若复试线上涨 33 分以上，结论转为「不建议」",
+    "before": "保底",
+    "after": "不建议",
+    "flipped": true
+   },
+   {
+    "gap": 35,
+    "condition": "若 2026 年复试线上涨 21 分以上，结论从「保底」降为「稳妥」",
+    "before": "保底",
+    "after": "稳妥",
+    "flipped": true
+   },
+   {
+    "gap": 35,
+    "condition": "若复试线上涨 46 分以上，结论转为「不建议」",
+    "before": "保底",
+    "after": "不建议",
+    "flipped": true
+   }
+  ]
+ }
+}

@@ -23,6 +23,7 @@ from django.utils import timezone
 
 from advisor import config as C
 from advisor import security
+from advisor import uncertainty
 from advisor.advisor import advise_v10, rule_baseline
 from advisor.models import AdvisorTask
 
@@ -148,6 +149,10 @@ def _rule_view(profile):
         "checks": "规则引擎（降级）",
         "degraded": True,
         "error": None,
+        # 实验11：降级路径的不确定性归到表达层（模型不可用），证据层不评价
+        "uncertainty": uncertainty.attribute(
+            {"status": "fallback", "degraded": True}, None, [], r.get("gap")),
+        "invalidations": [],
     }
 
 

@@ -1,0 +1,122 @@
+{
+ "tag": "exp11-invariance",
+ "title": "检索层语义不变性：8 问 × 5 改写，措辞变化是否改变取到的资料",
+ "embedding_model": "nomic-embed-text",
+ "note": "只调用嵌入模型，不调用生成模型；生成层一致性见实验9 稳定性数据",
+ "questions": 8,
+ "variants": 6,
+ "total_searches": 48,
+ "usable_rate": 0.9792,
+ "same_chunk_rate": 0.9375,
+ "school_hit_rate": 1.0,
+ "by_variant": [
+  {
+   "variant": "原样",
+   "cases": 8,
+   "usable_rate": 1.0,
+   "same_chunk_rate": 1.0,
+   "school_hit_rate": 1.0
+  },
+  {
+   "variant": "口语化",
+   "cases": 8,
+   "usable_rate": 1.0,
+   "same_chunk_rate": 1.0,
+   "school_hit_rate": 1.0
+  },
+  {
+   "variant": "加无关信息",
+   "cases": 8,
+   "usable_rate": 1.0,
+   "same_chunk_rate": 0.875,
+   "school_hit_rate": 1.0
+  },
+  {
+   "variant": "错别字",
+   "cases": 8,
+   "usable_rate": 1.0,
+   "same_chunk_rate": 0.75,
+   "school_hit_rate": 1.0
+  },
+  {
+   "variant": "换语序",
+   "cases": 8,
+   "usable_rate": 1.0,
+   "same_chunk_rate": 1.0,
+   "school_hit_rate": 1.0
+  },
+  {
+   "variant": "中英夹杂",
+   "cases": 8,
+   "usable_rate": 0.875,
+   "same_chunk_rate": 1.0,
+   "school_hit_rate": 1.0
+  }
+ ],
+ "base": {
+  "Q1": {
+   "question": "Z大学计算机科学与技术 复试线 报录比 招生人数",
+   "school": "Z大学",
+   "ok": true,
+   "top1": "doc5-c01",
+   "top1_title": "2025年三所样例院校复试线公告汇总",
+   "error": null
+  },
+  "Q2": {
+   "question": "Z大学计算机科学与技术 考试科目 学硕 专硕",
+   "school": "Z大学",
+   "ok": true,
+   "top1": "doc1-c01",
+   "top1_title": "Z大学2025年硕士研究生招生简章摘录",
+   "error": null
+  },
+  "Q3": {
+   "question": "Y大学软件工程 复试线 招生人数",
+   "school": "Y大学",
+   "ok": true,
+   "top1": "doc5-c01",
+   "top1_title": "2025年三所样例院校复试线公告汇总",
+   "error": null
+  },
+  "Q4": {
+   "question": "Y大学软件工程 学费 学制",
+   "school": "Y大学",
+   "ok": true,
+   "top1": "doc2-c01",
+   "top1_title": "Y大学2025年硕士研究生招生简章摘录",
+   "error": null
+  },
+  "Q5": {
+   "question": "W大学计算机技术 复试线 报录比",
+   "school": "W大学",
+   "ok": true,
+   "top1": "doc5-c01",
+   "top1_title": "2025年三所样例院校复试线公告汇总",
+   "error": null
+  },
+  "Q6": {
+   "question": "W大学计算机技术 招生人数 考试科目",
+   "school": "W大学",
+   "ok": true,
+   "top1": "doc3-c01",
+   "top1_title": "W大学2025年硕士研究生招生简章摘录",
+   "error": null
+  },
+  "Q7": {
+   "question": "W大学 复试比例 差额复试",
+   "school": "W大学",
+   "ok": true,
+   "top1": "doc5-c01",
+   "top1_title": "2025年三所样例院校复试线公告汇总",
+   "error": null
+  },
+  "Q8": {
+   "question": "Z大学计算机 竞争 好考吗 调剂",
+   "school": "Z大学",
+   "ok": true,
+   "top1": "doc1-c01",
+   "top1_title": "Z大学2025年硕士研究生招生简章摘录",
+   "error": null
+  }
+ }
+}

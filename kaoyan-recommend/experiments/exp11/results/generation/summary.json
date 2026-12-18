@@ -1,0 +1,130 @@
+{
+ "tag": "exp11-generation-invariance",
+ "title": "生成层语义不变性：8 个画像 × 5 种表述的完整链路复跑",
+ "model": "qwen2.5:0.5b",
+ "profiles": 8,
+ "variants": 5,
+ "total_calls": 40,
+ "consistent_profiles": 8,
+ "profile_consistency": 1.0,
+ "first_pass": 13,
+ "first_pass_rate": 0.325,
+ "degraded": 0,
+ "avg_elapsed": 14.39,
+ "wall_seconds": 575.5,
+ "by_profile": [
+  {
+   "pid": "P1",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 330,
+   "verdicts": [
+    "保底"
+   ],
+   "consistent": true,
+   "first_pass": 4,
+   "attempts": 6,
+   "avg_elapsed": 11.12,
+   "fallback": 1
+  },
+  {
+   "pid": "P2",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 310,
+   "verdicts": [
+    "稳妥"
+   ],
+   "consistent": true,
+   "first_pass": 1,
+   "attempts": 9,
+   "avg_elapsed": 14.78,
+   "fallback": 0
+  },
+  {
+   "pid": "P3",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 300,
+   "verdicts": [
+    "冲刺"
+   ],
+   "consistent": true,
+   "first_pass": 0,
+   "attempts": 10,
+   "avg_elapsed": 15.45,
+   "fallback": 5
+  },
+  {
+   "pid": "P4",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 290,
+   "verdicts": [
+    "不建议"
+   ],
+   "consistent": true,
+   "first_pass": 3,
+   "attempts": 7,
+   "avg_elapsed": 12.64,
+   "fallback": 0
+  },
+  {
+   "pid": "P5",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 360,
+   "verdicts": [
+    "保底"
+   ],
+   "consistent": true,
+   "first_pass": 2,
+   "attempts": 8,
+   "avg_elapsed": 16.75,
+   "fallback": 1
+  },
+  {
+   "pid": "P6",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 335,
+   "verdicts": [
+    "冲刺"
+   ],
+   "consistent": true,
+   "first_pass": 0,
+   "attempts": 10,
+   "avg_elapsed": 14.96,
+   "fallback": 5
+  },
+  {
+   "pid": "P7",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 340,
+   "verdicts": [
+    "保底"
+   ],
+   "consistent": true,
+   "first_pass": 2,
+   "attempts": 8,
+   "avg_elapsed": 12.66,
+   "fallback": 1
+  },
+  {
+   "pid": "P8",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 315,
+   "verdicts": [
+    "冲刺"
+   ],
+   "consistent": true,
+   "first_pass": 1,
+   "attempts": 9,
+   "avg_elapsed": 16.75,
+   "fallback": 3
+  }
+ ],
+ "fallback_status": 16
+}

@@ -18,6 +18,7 @@ import time
 
 from advisor import config as C
 from advisor import security
+from advisor import uncertainty
 from advisor.prompts import V10_TEMPLATE, V11_TEMPLATE, DIRECT_TEMPLATE
 from rag import llm_client
 from rag.prompts import V2_TEMPLATE
@@ -242,6 +243,13 @@ def check_output(data, facts, sources, gap):
     novel = [n for n in _numbers(text) if n not in allowed]
     if novel:
         errors.append("grounding: 出现资料与数据之外的数字 %s" % novel)
+    # 实验11 变异测试补充：比值型数据（6.2:1）逐位数字都小，会绕过上面的数字白名单，
+    # 因此对 "a:b" 整体再比对一次资料原文，避免编造报录比蒙混通过。
+    src_text = " ".join(str(s.get("text", "")) for s in sources)
+    fake_ratio = [r for r in re.findall(r"\d+(?:\.\d+)?:\d+(?:\.\d+)?", text)
+                  if r not in src_text]
+    if fake_ratio:
+        errors.append("grounding: 出现资料之外的比值 %s" % fake_ratio)
     return errors
 
 
@@ -494,6 +502,11 @@ def advise_v10(profile, verbose=True, save_log=True, should_stop=None):
                repairs=(data.get("repairs") or []) if data else [],
                security={"indirect": indirect_guard},
                elapsed_seconds=round(time.perf_counter() - t0, 2))
+    # 实验11：不确定性问题按层归因 + 结论失效条件（纯函数，不改变判定结果）
+    out["uncertainty"] = uncertainty.attribute(
+        out, f, sources, gap,
+        security={"direct": {"hit": False, "rules": []}, "indirect": indirect_guard})
+    out["invalidations"] = uncertainty.invalidation_conditions(f, gap)
     # 实验10：返回前清洗 HTML 标签与危险协议，避免前端直接渲染时被利用
     out, sanitized = security.sanitize_output(out)
     if sanitized:

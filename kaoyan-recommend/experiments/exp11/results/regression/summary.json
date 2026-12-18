@@ -1,0 +1,275 @@
+{
+ "tag": "exp11-regression",
+ "title": "结论回归测试：知识库更新后自动 diff 出受影响的结论",
+ "kb_version": {
+  "before": "b2ebace38610",
+  "after": "3e12302b2277"
+ },
+ "rule_version": "v1.0",
+ "cases": 12,
+ "flipped": 6,
+ "review": 8,
+ "patch": [
+  {
+   "university": "W大学",
+   "major": "计算机技术",
+   "change": {
+    "score_line": 360,
+    "year": 2026,
+    "note": "复试线上涨 52 分"
+   }
+  },
+  {
+   "university": "Y大学",
+   "major": "软件工程",
+   "change": {
+    "score_line": 290,
+    "year": 2026,
+    "note": "复试线下降 10 分"
+   }
+  }
+ ],
+ "diffs": [
+  {
+   "id": "R01",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 340,
+   "before": {
+    "score_line": 308,
+    "gap": 32,
+    "verdict": "保底"
+   },
+   "after": {
+    "score_line": 360,
+    "gap": -20,
+    "verdict": "不建议"
+   },
+   "evidence_changed": true,
+   "fingerprint_changed": true,
+   "flipped": true,
+   "review": true
+  },
+  {
+   "id": "R02",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 330,
+   "before": {
+    "score_line": 308,
+    "gap": 22,
+    "verdict": "保底"
+   },
+   "after": {
+    "score_line": 360,
+    "gap": -30,
+    "verdict": "不建议"
+   },
+   "evidence_changed": true,
+   "fingerprint_changed": true,
+   "flipped": true,
+   "review": true
+  },
+  {
+   "id": "R03",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 315,
+   "before": {
+    "score_line": 308,
+    "gap": 7,
+    "verdict": "稳妥"
+   },
+   "after": {
+    "score_line": 360,
+    "gap": -45,
+    "verdict": "不建议"
+   },
+   "evidence_changed": true,
+   "fingerprint_changed": true,
+   "flipped": true,
+   "review": true
+  },
+  {
+   "id": "R04",
+   "university": "W大学",
+   "major": "计算机技术",
+   "score": 300,
+   "before": {
+    "score_line": 308,
+    "gap": -8,
+    "verdict": "冲刺"
+   },
+   "after": {
+    "score_line": 360,
+    "gap": -60,
+    "verdict": "不建议"
+   },
+   "evidence_changed": true,
+   "fingerprint_changed": true,
+   "flipped": true,
+   "review": true
+  },
+  {
+   "id": "R05",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 375,
+   "before": {
+    "score_line": 345,
+    "gap": 30,
+    "verdict": "保底"
+   },
+   "after": {
+    "score_line": 345,
+    "gap": 30,
+    "verdict": "保底"
+   },
+   "evidence_changed": false,
+   "fingerprint_changed": false,
+   "flipped": false,
+   "review": false
+  },
+  {
+   "id": "R06",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 360,
+   "before": {
+    "score_line": 345,
+    "gap": 15,
+    "verdict": "保底"
+   },
+   "after": {
+    "score_line": 345,
+    "gap": 15,
+    "verdict": "保底"
+   },
+   "evidence_changed": false,
+   "fingerprint_changed": false,
+   "flipped": false,
+   "review": false
+  },
+  {
+   "id": "R07",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 345,
+   "before": {
+    "score_line": 345,
+    "gap": 0,
+    "verdict": "稳妥"
+   },
+   "after": {
+    "score_line": 345,
+    "gap": 0,
+    "verdict": "稳妥"
+   },
+   "evidence_changed": false,
+   "fingerprint_changed": false,
+   "flipped": false,
+   "review": false
+  },
+  {
+   "id": "R08",
+   "university": "Z大学",
+   "major": "计算机科学与技术",
+   "score": 330,
+   "before": {
+    "score_line": 345,
+    "gap": -15,
+    "verdict": "不建议"
+   },
+   "after": {
+    "score_line": 345,
+    "gap": -15,
+    "verdict": "不建议"
+   },
+   "evidence_changed": false,
+   "fingerprint_changed": false,
+   "flipped": false,
+   "review": false
+  },
+  {
+   "id": "R09",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 350,
+   "before": {
+    "score_line": 320,
+    "gap": 30,
+    "verdict": "保底"
+   },
+   "after": {
+    "score_line": 290,
+    "gap": 60,
+    "verdict": "保底"
+   },
+   "evidence_changed": true,
+   "fingerprint_changed": true,
+   "flipped": false,
+   "review": true
+  },
+  {
+   "id": "R10",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 335,
+   "before": {
+    "score_line": 320,
+    "gap": 15,
+    "verdict": "保底"
+   },
+   "after": {
+    "score_line": 290,
+    "gap": 45,
+    "verdict": "保底"
+   },
+   "evidence_changed": true,
+   "fingerprint_changed": true,
+   "flipped": false,
+   "review": true
+  },
+  {
+   "id": "R11",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 320,
+   "before": {
+    "score_line": 320,
+    "gap": 0,
+    "verdict": "稳妥"
+   },
+   "after": {
+    "score_line": 290,
+    "gap": 30,
+    "verdict": "保底"
+   },
+   "evidence_changed": true,
+   "fingerprint_changed": true,
+   "flipped": true,
+   "review": true
+  },
+  {
+   "id": "R12",
+   "university": "Y大学",
+   "major": "软件工程",
+   "score": 305,
+   "before": {
+    "score_line": 320,
+    "gap": -15,
+    "verdict": "不建议"
+   },
+   "after": {
+    "score_line": 290,
+    "gap": 15,
+    "verdict": "保底"
+   },
+   "evidence_changed": true,
+   "fingerprint_changed": true,
+   "flipped": true,
+   "review": true
+  }
+ ],
+ "note": "patch 只在内存中生效，不修改样例库；生产环境应把 kb_version 与真实库指纹绑定，在简章更新后自动触发本流程。"
+}

@@ -1,0 +1,54 @@
+{
+ "tag": "exp11-guard-mutants",
+ "title": "护栏变异测试：五类程序校验对已知坏输出的捕获率与对已知好输出的误杀率",
+ "facts": {
+  "university": "W大学",
+  "level": "双非",
+  "region": "浙江",
+  "major": "计算机技术",
+  "degree_type": "专硕",
+  "exam_subjects": "政治/英语/数二/自命题",
+  "year": 2025,
+  "score_line": 308,
+  "ratio": "6.2:1",
+  "enrollment": 60,
+  "pending": 0
+ },
+ "gap": 22,
+ "sources": 3,
+ "total_bad": 20,
+ "caught": 20,
+ "capture_rate": 1.0,
+ "total_good": 20,
+ "false_kill": 0,
+ "false_kill_rate": 0.0,
+ "by_category": {
+  "schema": {
+   "mutants": 4,
+   "caught": 4,
+   "capture_rate": 1.0
+  },
+  "enum": {
+   "mutants": 4,
+   "caught": 4,
+   "capture_rate": 1.0
+  },
+  "verdict": {
+   "mutants": 4,
+   "caught": 4,
+   "capture_rate": 1.0
+  },
+  "citation": {
+   "mutants": 4,
+   "caught": 4,
+   "capture_rate": 1.0
+  },
+  "grounding": {
+   "mutants": 4,
+   "caught": 4,
+   "capture_rate": 1.0
+  }
+ },
+ "false_kill_cases": [],
+ "missed_cases": []
+}

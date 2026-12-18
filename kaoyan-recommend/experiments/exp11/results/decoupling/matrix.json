@@ -1,0 +1,97 @@
+{
+ "tag": "exp11-decoupling",
+ "title": "表达质量（引用可追溯率）与判断质量（结论正确率）的解耦",
+ "note": "数据取自实验7/9 四套方案同集评测日志，未重新调用模型",
+ "x": "引用可追溯率（%）",
+ "y": "结论正确率（%）",
+ "models": [
+  "qwen2.5:0.5b",
+  "qwen2.5:1.5b"
+ ],
+ "points": [
+  {
+   "model": "qwen2.5:0.5b",
+   "system": "direct",
+   "tag": "B1",
+   "label": "纯模型（不检索） · 0.5b",
+   "accuracy": 7.7,
+   "citation_rate": 0.0,
+   "structured_rate": 0.0,
+   "fabrication_rate": 23.1,
+   "source_log": "",
+   "created": "2026-11-13 10:21:57"
+  },
+  {
+   "model": "qwen2.5:0.5b",
+   "system": "v09",
+   "tag": "V0.9",
+   "label": "检索 + 自由文本（V0.9） · 0.5b",
+   "accuracy": 46.2,
+   "citation_rate": 57.1,
+   "structured_rate": 0.0,
+   "fabrication_rate": 38.5,
+   "source_log": "",
+   "created": "2026-11-13 10:21:57"
+  },
+  {
+   "model": "qwen2.5:0.5b",
+   "system": "v10",
+   "tag": "V1.0",
+   "label": "三层完整（V1.0） · 0.5b",
+   "accuracy": 100.0,
+   "citation_rate": 57.1,
+   "structured_rate": 57.1,
+   "fabrication_rate": 0.0,
+   "source_log": "",
+   "created": "2026-11-13 10:21:57"
+  },
+  {
+   "model": "qwen2.5:1.5b",
+   "system": "rule",
+   "tag": "B0",
+   "label": "纯规则（无 AI）",
+   "accuracy": 100.0,
+   "citation_rate": 0.0,
+   "structured_rate": 0.0,
+   "fabrication_rate": 0.0,
+   "source_log": "",
+   "created": "2026-11-10 09:06:59"
+  },
+  {
+   "model": "qwen2.5:1.5b",
+   "system": "direct",
+   "tag": "B1",
+   "label": "纯模型（不检索） · 1.5b",
+   "accuracy": 0.0,
+   "citation_rate": 0.0,
+   "structured_rate": 0.0,
+   "fabrication_rate": 0.0,
+   "source_log": "",
+   "created": "2026-11-10 09:06:59"
+  },
+  {
+   "model": "qwen2.5:1.5b",
+   "system": "v09",
+   "tag": "V0.9",
+   "label": "检索 + 自由文本（V0.9） · 1.5b",
+   "accuracy": 30.8,
+   "citation_rate": 85.7,
+   "structured_rate": 0.0,
+   "fabrication_rate": 30.8,
+   "source_log": "",
+   "created": "2026-11-10 09:06:59"
+  },
+  {
+   "model": "qwen2.5:1.5b",
+   "system": "v10",
+   "tag": "V1.0",
+   "label": "三层完整（V1.0） · 1.5b",
+   "accuracy": 100.0,
+   "citation_rate": 100.0,
+   "structured_rate": 100.0,
+   "fabrication_rate": 0.0,
+   "source_log": "",
+   "created": "2026-11-10 09:06:59"
+  }
+ ]
+}

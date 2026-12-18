@@ -281,6 +281,29 @@
               <p v-else class="muted small">
                 五类校验全部通过后，模型结论才被展示；任一不通过即回退规则结论。
               </p>
+
+              <!-- 实验11：不确定性画像（按层归因，取代单一置信度分数） -->
+              <div v-if="result.uncertainty" class="uncertainty">
+                <h3>不确定性画像 <span class="muted mono">按层归因</span></h3>
+                <ul>
+                  <li v-for="it in result.uncertainty.items" :key="'u' + it.layer">
+                    <span class="dot" :class="it.level" />
+                    <b>{{ it.name }}</b>
+                    <span class="txt">{{ it.detail }}</span>
+                  </li>
+                </ul>
+                <p class="muted small">
+                  {{ result.uncertainty.summary }} 处置：{{ result.uncertainty.action }}
+                </p>
+              </div>
+
+              <!-- 实验11：结论的失效条件（可证伪） -->
+              <div v-if="(result.invalidations || []).length" class="invalidations">
+                <h3>结论在什么情况下失效</h3>
+                <ul>
+                  <li v-for="(c, i) in result.invalidations" :key="'iv' + i">{{ c }}</li>
+                </ul>
+              </div>
             </section>
 
             <!-- 记录 -->
@@ -1569,6 +1592,89 @@ onUnmounted(() => {
 .checks .desc {
   color: var(--ink-3);
   font-size: 11.5px;
+}
+
+/* 不确定性画像（实验11） */
+.uncertainty {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dotted var(--line);
+}
+
+.uncertainty h3,
+.invalidations h3 {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.uncertainty ul,
+.invalidations ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.uncertainty li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.uncertainty li b {
+  flex: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.uncertainty li .txt {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.uncertainty .dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  transform: translateY(-1px);
+}
+
+.uncertainty .dot.warn {
+  background: #c98a2b;
+}
+
+.uncertainty .dot.block {
+  background: var(--danger);
+}
+
+.invalidations {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dotted var(--line);
+}
+
+.invalidations li {
+  position: relative;
+  padding: 3px 0 3px 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.invalidations li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink-3);
 }
 
 .errors {

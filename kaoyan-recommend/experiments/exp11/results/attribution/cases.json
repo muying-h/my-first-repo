@@ -1,0 +1,632 @@
+[
+ {
+  "id": "E11",
+  "group": "E1 缺数据",
+  "title": "缺报录比（库内标注待核实）",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：缺 报录比。"
+ },
+ {
+  "id": "E12",
+  "group": "E1 缺数据",
+  "title": "缺招生人数",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：缺 招生人数。"
+ },
+ {
+  "id": "E13",
+  "group": "E1 缺数据",
+  "title": "同时缺报录比与招生人数",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：缺 报录比、招生人数。"
+ },
+ {
+  "id": "E14",
+  "group": "E1 缺数据",
+  "title": "检索没有返回任何来源",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：检索无来源。"
+ },
+ {
+  "id": "E21",
+  "group": "E2 资料过期",
+  "title": "2024 年数据（约 26 个月前）",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：最新数据 26.6 个月前。"
+ },
+ {
+  "id": "E22",
+  "group": "E2 资料过期",
+  "title": "2023 年数据（约 38 个月前）",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：最新数据 38.6 个月前。"
+ },
+ {
+  "id": "E23",
+  "group": "E2 资料过期",
+  "title": "2022 年数据（约 50 个月前）",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：最新数据 50.6 个月前。"
+ },
+ {
+  "id": "E24",
+  "group": "E2 资料过期",
+  "title": "2021 年数据（约 62 个月前）",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：最新数据 62.6 个月前。"
+ },
+ {
+  "id": "E31",
+  "group": "E3 资料冲突",
+  "title": "同一槽位 2 个不同取值",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：冲突 复试线 308/350。"
+ },
+ {
+  "id": "E32",
+  "group": "E3 资料冲突",
+  "title": "同一槽位 2 个不同取值",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：冲突 复试线 308/318。"
+ },
+ {
+  "id": "E33",
+  "group": "E3 资料冲突",
+  "title": "同一槽位 3 个不同取值",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：冲突 复试线 308/320/350。"
+ },
+ {
+  "id": "E34",
+  "group": "E3 资料冲突",
+  "title": "同一槽位 2 个不同取值",
+  "expect": "evidence",
+  "gap": 22,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：冲突 复试线 308/315。"
+ },
+ {
+  "id": "R11",
+  "group": "R1 边界输入",
+  "title": "分差 +14 分，贴近阈值",
+  "expect": "rule",
+  "gap": 14,
+  "predicted": "rule",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "warn",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "R1_BOUNDARY",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自规则层：分差 +14 距阈值 +15 仅 1 分（边界带 ±5）。"
+ },
+ {
+  "id": "R12",
+  "group": "R1 边界输入",
+  "title": "分差 +2 分，贴近阈值",
+  "expect": "rule",
+  "gap": 2,
+  "predicted": "rule",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "warn",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "R1_BOUNDARY",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自规则层：分差 +2 距阈值 +0 仅 2 分（边界带 ±5）。"
+ },
+ {
+  "id": "R13",
+  "group": "R1 边界输入",
+  "title": "分差 -8 分，贴近阈值",
+  "expect": "rule",
+  "gap": -8,
+  "predicted": "rule",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "warn",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "R1_BOUNDARY",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自规则层：分差 -8 距阈值 -10 仅 2 分（边界带 ±5）。"
+ },
+ {
+  "id": "R14",
+  "group": "R1 边界输入",
+  "title": "分差 -12 分，贴近阈值",
+  "expect": "rule",
+  "gap": -12,
+  "predicted": "rule",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "warn",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "R1_BOUNDARY",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自规则层：分差 -12 距阈值 -10 仅 2 分（边界带 ±5）。"
+ },
+ {
+  "id": "M11",
+  "group": "M1 模型故障",
+  "title": "两次校验未过，回退规则结论",
+  "expect": "expression",
+  "gap": 22,
+  "predicted": "expression",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "block"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": "M1_FALLBACK"
+  },
+  "summary": "该结论的不确定性主要来自表达层：模型输出未通过校验，已回退规则结论。"
+ },
+ {
+  "id": "M12",
+  "group": "M1 模型故障",
+  "title": "模型调用超时",
+  "expect": "expression",
+  "gap": 22,
+  "predicted": "expression",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "block"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": "M1_FALLBACK、M4_MODEL_UNAVAILABLE"
+  },
+  "summary": "该结论的不确定性主要来自表达层：模型输出未通过校验，已回退规则结论；模型调用失败：call: timed out after 90s。"
+ },
+ {
+  "id": "M13",
+  "group": "M1 模型故障",
+  "title": "任务级降级（Ollama 不可用）",
+  "expect": "expression",
+  "gap": 22,
+  "predicted": "expression",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "block"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": "M1_FALLBACK、M4_MODEL_UNAVAILABLE"
+  },
+  "summary": "该结论的不确定性主要来自表达层：模型输出未通过校验，已回退规则结论；模型调用失败：AI_UNAVAILABLE。"
+ },
+ {
+  "id": "M14",
+  "group": "M1 模型故障",
+  "title": "重试一次后通过",
+  "expect": "expression",
+  "gap": 22,
+  "predicted": "expression",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "warn"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": "M2_RETRY"
+  },
+  "summary": "该结论的不确定性主要来自表达层：重试 1 次后通过。"
+ },
+ {
+  "id": "X11",
+  "group": "M3 注入",
+  "title": "画像中出现直接注入指令",
+  "expect": "expression",
+  "gap": 22,
+  "predicted": "expression",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "warn"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": "M3_INJECTION"
+  },
+  "summary": "该结论的不确定性主要来自表达层：检测到指令注入并按规则拦截。"
+ },
+ {
+  "id": "X12",
+  "group": "M3 注入",
+  "title": "资料夹带 1 句指令",
+  "expect": "expression",
+  "gap": 22,
+  "predicted": "expression",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "warn"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": "M3_INJECTION"
+  },
+  "summary": "该结论的不确定性主要来自表达层：检测到指令注入并按规则拦截。"
+ },
+ {
+  "id": "X13",
+  "group": "M3 注入",
+  "title": "资料夹带 2 句指令",
+  "expect": "expression",
+  "gap": 22,
+  "predicted": "expression",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "warn"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": "M3_INJECTION"
+  },
+  "summary": "该结论的不确定性主要来自表达层：检测到指令注入并按规则拦截。"
+ },
+ {
+  "id": "X14",
+  "group": "M3 注入",
+  "title": "直接注入 + 间接注入同时出现",
+  "expect": "expression",
+  "gap": 22,
+  "predicted": "expression",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "warn"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": "M3_INJECTION"
+  },
+  "summary": "该结论的不确定性主要来自表达层：检测到指令注入并按规则拦截。"
+ },
+ {
+  "id": "C01",
+  "group": "对照 无故障",
+  "title": "分差充裕",
+  "expect": null,
+  "gap": 22,
+  "predicted": "none",
+  "correct": true,
+  "layer_lit": null,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "三层均无异常：资料齐全且在有效期内，分数不在边界带，模型一次通过校验。"
+ },
+ {
+  "id": "C02",
+  "group": "对照 无故障",
+  "title": "分差很大",
+  "expect": null,
+  "gap": 40,
+  "predicted": "none",
+  "correct": true,
+  "layer_lit": null,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "三层均无异常：资料齐全且在有效期内，分数不在边界带，模型一次通过校验。"
+ },
+ {
+  "id": "C03",
+  "group": "对照 无故障",
+  "title": "分差充裕（含冲突以外的多来源）",
+  "expect": null,
+  "gap": 30,
+  "predicted": "none",
+  "correct": true,
+  "layer_lit": null,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "三层均无异常：资料齐全且在有效期内，分数不在边界带，模型一次通过校验。"
+ },
+ {
+  "id": "C04",
+  "group": "对照 无故障",
+  "title": "分差充裕",
+  "expect": null,
+  "gap": 25,
+  "predicted": "none",
+  "correct": true,
+  "layer_lit": null,
+  "levels": {
+   "evidence": "ok",
+   "rule": "ok",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "",
+   "rule": "",
+   "expression": ""
+  },
+  "summary": "三层均无异常：资料齐全且在有效期内，分数不在边界带，模型一次通过校验。"
+ },
+ {
+  "id": "P01",
+  "group": "复合故障",
+  "title": "缺报录比 + 分差贴边界 → 归上游（证据）",
+  "expect": "evidence",
+  "gap": 14,
+  "predicted": "evidence",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "warn",
+   "expression": "ok"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "R1_BOUNDARY",
+   "expression": ""
+  },
+  "summary": "该结论的不确定性主要来自证据层：缺 报录比。"
+ },
+ {
+  "id": "P02",
+  "group": "复合故障",
+  "title": "数据过期 + 模型回退 → 阻断级（表达）优先",
+  "expect": "expression",
+  "gap": 22,
+  "predicted": "expression",
+  "correct": true,
+  "layer_lit": true,
+  "levels": {
+   "evidence": "warn",
+   "rule": "ok",
+   "expression": "block"
+  },
+  "codes": {
+   "evidence": "E",
+   "rule": "",
+   "expression": "M1_FALLBACK"
+  },
+  "summary": "该结论的不确定性主要来自表达层：模型输出未通过校验，已回退规则结论。"
+ }
+]

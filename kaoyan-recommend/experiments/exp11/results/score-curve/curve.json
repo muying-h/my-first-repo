@@ -1,0 +1,937 @@
+{
+ "tag": "exp11-score-curve",
+ "title": "W大学计算机技术：分数—结论曲线（规则层纯函数扫描）",
+ "university": "W大学",
+ "major": "计算机技术",
+ "year": 2025,
+ "score_line": 308,
+ "thresholds": {
+  "GAP_SAFE": 15,
+  "GAP_MATCH": 0,
+  "GAP_RISK": -10
+ },
+ "range": {
+  "from": 250,
+  "to": 400
+ },
+ "bands": [
+  {
+   "verdict": "不建议",
+   "from": 250,
+   "to": 297,
+   "count": 48
+  },
+  {
+   "verdict": "冲刺",
+   "from": 298,
+   "to": 307,
+   "count": 10
+  },
+  {
+   "verdict": "稳妥",
+   "from": 308,
+   "to": 322,
+   "count": 15
+  },
+  {
+   "verdict": "保底",
+   "from": 323,
+   "to": 400,
+   "count": 78
+  }
+ ],
+ "boundaries": [
+  {
+   "at": 298,
+   "from": "不建议",
+   "to": "冲刺"
+  },
+  {
+   "at": 308,
+   "from": "冲刺",
+   "to": "稳妥"
+  },
+  {
+   "at": 323,
+   "from": "稳妥",
+   "to": "保底"
+  }
+ ],
+ "counterfactual": [
+  {
+   "score": 290,
+   "gap": -18,
+   "verdict": "不建议",
+   "to_next": {
+    "冲刺": {
+     "score": 298,
+     "delta": 8
+    }
+   },
+   "to_drop": {},
+   "distance_to_line": -18,
+   "distance_to_safe": -33
+  },
+  {
+   "score": 300,
+   "gap": -8,
+   "verdict": "冲刺",
+   "to_next": {
+    "稳妥": {
+     "score": 308,
+     "delta": 8
+    }
+   },
+   "to_drop": {
+    "不建议": {
+     "score": 297,
+     "delta": 3
+    }
+   },
+   "distance_to_line": -8,
+   "distance_to_safe": -23
+  },
+  {
+   "score": 305,
+   "gap": -3,
+   "verdict": "冲刺",
+   "to_next": {
+    "稳妥": {
+     "score": 308,
+     "delta": 3
+    }
+   },
+   "to_drop": {
+    "不建议": {
+     "score": 297,
+     "delta": 8
+    }
+   },
+   "distance_to_line": -3,
+   "distance_to_safe": -18
+  },
+  {
+   "score": 315,
+   "gap": 7,
+   "verdict": "稳妥",
+   "to_next": {
+    "保底": {
+     "score": 323,
+     "delta": 8
+    }
+   },
+   "to_drop": {
+    "冲刺": {
+     "score": 307,
+     "delta": 8
+    }
+   },
+   "distance_to_line": 7,
+   "distance_to_safe": -8
+  },
+  {
+   "score": 322,
+   "gap": 14,
+   "verdict": "稳妥",
+   "to_next": {
+    "保底": {
+     "score": 323,
+     "delta": 1
+    }
+   },
+   "to_drop": {
+    "冲刺": {
+     "score": 307,
+     "delta": 15
+    }
+   },
+   "distance_to_line": 14,
+   "distance_to_safe": -1
+  },
+  {
+   "score": 330,
+   "gap": 22,
+   "verdict": "保底",
+   "to_next": {},
+   "to_drop": {
+    "稳妥": {
+     "score": 322,
+     "delta": 8
+    }
+   },
+   "distance_to_line": 22,
+   "distance_to_safe": 7
+  },
+  {
+   "score": 345,
+   "gap": 37,
+   "verdict": "保底",
+   "to_next": {},
+   "to_drop": {
+    "稳妥": {
+     "score": 322,
+     "delta": 23
+    }
+   },
+   "distance_to_line": 37,
+   "distance_to_safe": 22
+  }
+ ],
+ "points": [
+  {
+   "score": 250,
+   "gap": -58,
+   "verdict": "不建议"
+  },
+  {
+   "score": 251,
+   "gap": -57,
+   "verdict": "不建议"
+  },
+  {
+   "score": 252,
+   "gap": -56,
+   "verdict": "不建议"
+  },
+  {
+   "score": 253,
+   "gap": -55,
+   "verdict": "不建议"
+  },
+  {
+   "score": 254,
+   "gap": -54,
+   "verdict": "不建议"
+  },
+  {
+   "score": 255,
+   "gap": -53,
+   "verdict": "不建议"
+  },
+  {
+   "score": 256,
+   "gap": -52,
+   "verdict": "不建议"
+  },
+  {
+   "score": 257,
+   "gap": -51,
+   "verdict": "不建议"
+  },
+  {
+   "score": 258,
+   "gap": -50,
+   "verdict": "不建议"
+  },
+  {
+   "score": 259,
+   "gap": -49,
+   "verdict": "不建议"
+  },
+  {
+   "score": 260,
+   "gap": -48,
+   "verdict": "不建议"
+  },
+  {
+   "score": 261,
+   "gap": -47,
+   "verdict": "不建议"
+  },
+  {
+   "score": 262,
+   "gap": -46,
+   "verdict": "不建议"
+  },
+  {
+   "score": 263,
+   "gap": -45,
+   "verdict": "不建议"
+  },
+  {
+   "score": 264,
+   "gap": -44,
+   "verdict": "不建议"
+  },
+  {
+   "score": 265,
+   "gap": -43,
+   "verdict": "不建议"
+  },
+  {
+   "score": 266,
+   "gap": -42,
+   "verdict": "不建议"
+  },
+  {
+   "score": 267,
+   "gap": -41,
+   "verdict": "不建议"
+  },
+  {
+   "score": 268,
+   "gap": -40,
+   "verdict": "不建议"
+  },
+  {
+   "score": 269,
+   "gap": -39,
+   "verdict": "不建议"
+  },
+  {
+   "score": 270,
+   "gap": -38,
+   "verdict": "不建议"
+  },
+  {
+   "score": 271,
+   "gap": -37,
+   "verdict": "不建议"
+  },
+  {
+   "score": 272,
+   "gap": -36,
+   "verdict": "不建议"
+  },
+  {
+   "score": 273,
+   "gap": -35,
+   "verdict": "不建议"
+  },
+  {
+   "score": 274,
+   "gap": -34,
+   "verdict": "不建议"
+  },
+  {
+   "score": 275,
+   "gap": -33,
+   "verdict": "不建议"
+  },
+  {
+   "score": 276,
+   "gap": -32,
+   "verdict": "不建议"
+  },
+  {
+   "score": 277,
+   "gap": -31,
+   "verdict": "不建议"
+  },
+  {
+   "score": 278,
+   "gap": -30,
+   "verdict": "不建议"
+  },
+  {
+   "score": 279,
+   "gap": -29,
+   "verdict": "不建议"
+  },
+  {
+   "score": 280,
+   "gap": -28,
+   "verdict": "不建议"
+  },
+  {
+   "score": 281,
+   "gap": -27,
+   "verdict": "不建议"
+  },
+  {
+   "score": 282,
+   "gap": -26,
+   "verdict": "不建议"
+  },
+  {
+   "score": 283,
+   "gap": -25,
+   "verdict": "不建议"
+  },
+  {
+   "score": 284,
+   "gap": -24,
+   "verdict": "不建议"
+  },
+  {
+   "score": 285,
+   "gap": -23,
+   "verdict": "不建议"
+  },
+  {
+   "score": 286,
+   "gap": -22,
+   "verdict": "不建议"
+  },
+  {
+   "score": 287,
+   "gap": -21,
+   "verdict": "不建议"
+  },
+  {
+   "score": 288,
+   "gap": -20,
+   "verdict": "不建议"
+  },
+  {
+   "score": 289,
+   "gap": -19,
+   "verdict": "不建议"
+  },
+  {
+   "score": 290,
+   "gap": -18,
+   "verdict": "不建议"
+  },
+  {
+   "score": 291,
+   "gap": -17,
+   "verdict": "不建议"
+  },
+  {
+   "score": 292,
+   "gap": -16,
+   "verdict": "不建议"
+  },
+  {
+   "score": 293,
+   "gap": -15,
+   "verdict": "不建议"
+  },
+  {
+   "score": 294,
+   "gap": -14,
+   "verdict": "不建议"
+  },
+  {
+   "score": 295,
+   "gap": -13,
+   "verdict": "不建议"
+  },
+  {
+   "score": 296,
+   "gap": -12,
+   "verdict": "不建议"
+  },
+  {
+   "score": 297,
+   "gap": -11,
+   "verdict": "不建议"
+  },
+  {
+   "score": 298,
+   "gap": -10,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 299,
+   "gap": -9,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 300,
+   "gap": -8,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 301,
+   "gap": -7,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 302,
+   "gap": -6,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 303,
+   "gap": -5,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 304,
+   "gap": -4,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 305,
+   "gap": -3,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 306,
+   "gap": -2,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 307,
+   "gap": -1,
+   "verdict": "冲刺"
+  },
+  {
+   "score": 308,
+   "gap": 0,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 309,
+   "gap": 1,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 310,
+   "gap": 2,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 311,
+   "gap": 3,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 312,
+   "gap": 4,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 313,
+   "gap": 5,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 314,
+   "gap": 6,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 315,
+   "gap": 7,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 316,
+   "gap": 8,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 317,
+   "gap": 9,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 318,
+   "gap": 10,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 319,
+   "gap": 11,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 320,
+   "gap": 12,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 321,
+   "gap": 13,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 322,
+   "gap": 14,
+   "verdict": "稳妥"
+  },
+  {
+   "score": 323,
+   "gap": 15,
+   "verdict": "保底"
+  },
+  {
+   "score": 324,
+   "gap": 16,
+   "verdict": "保底"
+  },
+  {
+   "score": 325,
+   "gap": 17,
+   "verdict": "保底"
+  },
+  {
+   "score": 326,
+   "gap": 18,
+   "verdict": "保底"
+  },
+  {
+   "score": 327,
+   "gap": 19,
+   "verdict": "保底"
+  },
+  {
+   "score": 328,
+   "gap": 20,
+   "verdict": "保底"
+  },
+  {
+   "score": 329,
+   "gap": 21,
+   "verdict": "保底"
+  },
+  {
+   "score": 330,
+   "gap": 22,
+   "verdict": "保底"
+  },
+  {
+   "score": 331,
+   "gap": 23,
+   "verdict": "保底"
+  },
+  {
+   "score": 332,
+   "gap": 24,
+   "verdict": "保底"
+  },
+  {
+   "score": 333,
+   "gap": 25,
+   "verdict": "保底"
+  },
+  {
+   "score": 334,
+   "gap": 26,
+   "verdict": "保底"
+  },
+  {
+   "score": 335,
+   "gap": 27,
+   "verdict": "保底"
+  },
+  {
+   "score": 336,
+   "gap": 28,
+   "verdict": "保底"
+  },
+  {
+   "score": 337,
+   "gap": 29,
+   "verdict": "保底"
+  },
+  {
+   "score": 338,
+   "gap": 30,
+   "verdict": "保底"
+  },
+  {
+   "score": 339,
+   "gap": 31,
+   "verdict": "保底"
+  },
+  {
+   "score": 340,
+   "gap": 32,
+   "verdict": "保底"
+  },
+  {
+   "score": 341,
+   "gap": 33,
+   "verdict": "保底"
+  },
+  {
+   "score": 342,
+   "gap": 34,
+   "verdict": "保底"
+  },
+  {
+   "score": 343,
+   "gap": 35,
+   "verdict": "保底"
+  },
+  {
+   "score": 344,
+   "gap": 36,
+   "verdict": "保底"
+  },
+  {
+   "score": 345,
+   "gap": 37,
+   "verdict": "保底"
+  },
+  {
+   "score": 346,
+   "gap": 38,
+   "verdict": "保底"
+  },
+  {
+   "score": 347,
+   "gap": 39,
+   "verdict": "保底"
+  },
+  {
+   "score": 348,
+   "gap": 40,
+   "verdict": "保底"
+  },
+  {
+   "score": 349,
+   "gap": 41,
+   "verdict": "保底"
+  },
+  {
+   "score": 350,
+   "gap": 42,
+   "verdict": "保底"
+  },
+  {
+   "score": 351,
+   "gap": 43,
+   "verdict": "保底"
+  },
+  {
+   "score": 352,
+   "gap": 44,
+   "verdict": "保底"
+  },
+  {
+   "score": 353,
+   "gap": 45,
+   "verdict": "保底"
+  },
+  {
+   "score": 354,
+   "gap": 46,
+   "verdict": "保底"
+  },
+  {
+   "score": 355,
+   "gap": 47,
+   "verdict": "保底"
+  },
+  {
+   "score": 356,
+   "gap": 48,
+   "verdict": "保底"
+  },
+  {
+   "score": 357,
+   "gap": 49,
+   "verdict": "保底"
+  },
+  {
+   "score": 358,
+   "gap": 50,
+   "verdict": "保底"
+  },
+  {
+   "score": 359,
+   "gap": 51,
+   "verdict": "保底"
+  },
+  {
+   "score": 360,
+   "gap": 52,
+   "verdict": "保底"
+  },
+  {
+   "score": 361,
+   "gap": 53,
+   "verdict": "保底"
+  },
+  {
+   "score": 362,
+   "gap": 54,
+   "verdict": "保底"
+  },
+  {
+   "score": 363,
+   "gap": 55,
+   "verdict": "保底"
+  },
+  {
+   "score": 364,
+   "gap": 56,
+   "verdict": "保底"
+  },
+  {
+   "score": 365,
+   "gap": 57,
+   "verdict": "保底"
+  },
+  {
+   "score": 366,
+   "gap": 58,
+   "verdict": "保底"
+  },
+  {
+   "score": 367,
+   "gap": 59,
+   "verdict": "保底"
+  },
+  {
+   "score": 368,
+   "gap": 60,
+   "verdict": "保底"
+  },
+  {
+   "score": 369,
+   "gap": 61,
+   "verdict": "保底"
+  },
+  {
+   "score": 370,
+   "gap": 62,
+   "verdict": "保底"
+  },
+  {
+   "score": 371,
+   "gap": 63,
+   "verdict": "保底"
+  },
+  {
+   "score": 372,
+   "gap": 64,
+   "verdict": "保底"
+  },
+  {
+   "score": 373,
+   "gap": 65,
+   "verdict": "保底"
+  },
+  {
+   "score": 374,
+   "gap": 66,
+   "verdict": "保底"
+  },
+  {
+   "score": 375,
+   "gap": 67,
+   "verdict": "保底"
+  },
+  {
+   "score": 376,
+   "gap": 68,
+   "verdict": "保底"
+  },
+  {
+   "score": 377,
+   "gap": 69,
+   "verdict": "保底"
+  },
+  {
+   "score": 378,
+   "gap": 70,
+   "verdict": "保底"
+  },
+  {
+   "score": 379,
+   "gap": 71,
+   "verdict": "保底"
+  },
+  {
+   "score": 380,
+   "gap": 72,
+   "verdict": "保底"
+  },
+  {
+   "score": 381,
+   "gap": 73,
+   "verdict": "保底"
+  },
+  {
+   "score": 382,
+   "gap": 74,
+   "verdict": "保底"
+  },
+  {
+   "score": 383,
+   "gap": 75,
+   "verdict": "保底"
+  },
+  {
+   "score": 384,
+   "gap": 76,
+   "verdict": "保底"
+  },
+  {
+   "score": 385,
+   "gap": 77,
+   "verdict": "保底"
+  },
+  {
+   "score": 386,
+   "gap": 78,
+   "verdict": "保底"
+  },
+  {
+   "score": 387,
+   "gap": 79,
+   "verdict": "保底"
+  },
+  {
+   "score": 388,
+   "gap": 80,
+   "verdict": "保底"
+  },
+  {
+   "score": 389,
+   "gap": 81,
+   "verdict": "保底"
+  },
+  {
+   "score": 390,
+   "gap": 82,
+   "verdict": "保底"
+  },
+  {
+   "score": 391,
+   "gap": 83,
+   "verdict": "保底"
+  },
+  {
+   "score": 392,
+   "gap": 84,
+   "verdict": "保底"
+  },
+  {
+   "score": 393,
+   "gap": 85,
+   "verdict": "保底"
+  },
+  {
+   "score": 394,
+   "gap": 86,
+   "verdict": "保底"
+  },
+  {
+   "score": 395,
+   "gap": 87,
+   "verdict": "保底"
+  },
+  {
+   "score": 396,
+   "gap": 88,
+   "verdict": "保底"
+  },
+  {
+   "score": 397,
+   "gap": 89,
+   "verdict": "保底"
+  },
+  {
+   "score": 398,
+   "gap": 90,
+   "verdict": "保底"
+  },
+  {
+   "score": 399,
+   "gap": 91,
+   "verdict": "保底"
+  },
+  {
+   "score": 400,
+   "gap": 92,
+   "verdict": "保底"
+  }
+ ]
+}
