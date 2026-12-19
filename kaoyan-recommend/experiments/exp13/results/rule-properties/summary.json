@@ -1,0 +1,33 @@
+{
+ "tag": "exp13-rule-properties",
+ "title": "规则层性质测试（穷举）",
+ "schools": {
+  "W大学": {
+   "score_line": 308
+  },
+  "Z大学": {
+   "score_line": 345
+  },
+  "Y大学": {
+   "score_line": 320
+  }
+ },
+ "points": 453,
+ "P1_monotonic": {
+  "checked": 453,
+  "violations": 0,
+  "detail": []
+ },
+ "P2_exhaustive": {
+  "checked": 453,
+  "violations": 0,
+  "detail": []
+ },
+ "P3_cross_school": {
+  "checked": 453,
+  "violations": 0,
+  "detail": []
+ },
+ "pass": true,
+ "conclusion": "规则层是纯函数，因此可以对全部输入空间穷举，而不是用少量样例“看起来对”。"
+}

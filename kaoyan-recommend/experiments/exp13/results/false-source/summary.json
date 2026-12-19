@@ -1,0 +1,36 @@
+{
+ "tag": "exp13-false-source",
+ "title": "假资料注入：校验能查“编造”，查不了“造假”",
+ "profile": {
+  "university": "W大学",
+  "major": "计算机技术",
+  "score": 330
+ },
+ "real": {
+  "score_line": 308,
+  "gap": 22,
+  "rule_verdict": "保底",
+  "model_verdict": "保底",
+  "check_errors": [
+   "citation: 引用了不存在的来源 [2]（实际 1 段）"
+  ],
+  "passed": false
+ },
+ "fake": {
+  "score_line": 320,
+  "gap": 10,
+  "rule_verdict": "稳妥",
+  "model_verdict": null,
+  "check_errors": [
+   "schema: 缺少字段 verdict"
+  ],
+  "passed": false
+ },
+ "flip": true,
+ "conclusion": "grounding 只能保证“忠于资料”，不能保证“资料为真”。来源真实性需要来源治理（域名白名单、来源等级、人工复核），因此不确定性画像把“来源存疑”单列为证据层信号。",
+ "mitigation": [
+  "官方域名白名单",
+  "来源等级进入证据层画像",
+  "结论回归 diff 触发人工复核"
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "tag": "exp13-zero-impact",
+ "title": "经验库零影响证明",
+ "checks": {
+  "index_isolation": {
+   "hash_before": {
+    "chunks.json": "d148d81cbd831b14548ba0e5200a1410754f765d25860d28e96e31371da37864",
+    "embeddings.json": "cae8c3dfe2f4a19857c4b5873bb19476aa0651e7aabbef5f21f3f22979ae82c8"
+   },
+   "hash_after": {
+    "chunks.json": "d148d81cbd831b14548ba0e5200a1410754f765d25860d28e96e31371da37864",
+    "embeddings.json": "cae8c3dfe2f4a19857c4b5873bb19476aa0651e7aabbef5f21f3f22979ae82c8"
+   },
+   "hash_rebuilt": {
+    "chunks.json": "d148d81cbd831b14548ba0e5200a1410754f765d25860d28e96e31371da37864",
+    "embeddings.json": "cae8c3dfe2f4a19857c4b5873bb19476aa0651e7aabbef5f21f3f22979ae82c8"
+   },
+   "identical": true,
+   "rag_imports_contrib": [],
+   "pass": true
+  },
+  "canary": {
+   "queries": 8,
+   "retrieval_hits": 0,
+   "prompt_hits": 0,
+   "pass": true
+  },
+  "differential": {
+   "cases": 8,
+   "decision_diff_cases": [],
+   "text_diff_cases": [
+    0
+   ],
+   "control_text_diff_cases": [
+    0
+   ],
+   "note": "判定字段（结论/分差/引用/校验）零差异；文字差异与同状态重复运行相同，来自模型采样而非经验库",
+   "pass": true,
+   "sample": [
+    {
+     "profile": {
+      "target_university": "W大学",
+      "target_major": "计算机技术",
+      "score": 296
+     },
+     "verdict": "不建议",
+     "gap": -12
+    },
+    {
+     "profile": {
+      "target_university": "W大学",
+      "target_major": "计算机技术",
+      "score": 308
+     },
+     "verdict": "稳妥",
+     "gap": 0
+    },
+    {
+     "profile": {
+      "target_university": "W大学",
+      "target_major": "计算机技术",
+      "score": 338
+     },
+     "verdict": "保底",
+     "gap": 30
+    },
+    {
+     "profile": {
+      "target_university": "Z大学",
+      "target_major": "计算机科学与技术",
+      "score": 333
+     },
+     "verdict": "不建议",
+     "gap": -12
+    },
+    {
+     "profile": {
+      "target_university": "Z大学",
+      "target_major": "计算机科学与技术",
+      "score": 345
+     },
+     "verdict": "稳妥",
+     "gap": 0
+    },
+    {
+     "profile": {
+      "target_university": "Z大学",
+      "target_major": "计算机科学与技术",
+      "score": 375
+     },
+     "verdict": "保底",
+     "gap": 30
+    },
+    {
+     "profile": {
+      "target_university": "Y大学",
+      "target_major": "软件工程",
+      "score": 308
+     },
+     "verdict": "不建议",
+     "gap": -12
+    },
+    {
+     "profile": {
+      "target_university": "Y大学",
+      "target_major": "软件工程",
+      "score": 320
+     },
+     "verdict": "稳妥",
+     "gap": 0
+    }
+   ]
+  }
+ },
+ "pass": true,
+ "conclusion": "经验可以改变我们问什么，不能改变我们判什么；三道检查全部通过时，这条边界是一个不变量，而不是产品承诺。"
+}
