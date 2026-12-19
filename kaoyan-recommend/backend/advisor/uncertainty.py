@@ -30,7 +30,10 @@ SLOT_NAMES = {"score_line": "复试线", "ratio": "报录比",
 LAYER_NAMES = {"evidence": "证据层", "rule": "规则层", "expression": "表达层"}
 LEVEL_ORDER = {"ok": 0, "warn": 1, "block": 2}
 
-_LINE_PAT = re.compile(r"复试(?:分数线|线)[^\d]{0,10}(\d{3})")
+# 只认“复试线 + 独立的 3 位分数”，避免把“复试线2024年…”里的年份切成 202
+_LINE_PAT = re.compile(r"复试(?:分数线|线)\D{0,6}(?<!\d)(\d{3})(?!\d)")
+# 跨校汇总资料（一段里出现多所大学）不参与同槽位冲突判断
+_SCHOOL_PAT = re.compile(r"[A-Za-z\u4e00-\u9fa5]{1,6}大学")
 _PUBLISH_MONTH_DAY = (9, 30)
 
 
@@ -57,10 +60,16 @@ def _missing_slots(facts):
 
 
 def _conflicts(sources):
-    """同一槽位出现两个及以上不同取值即记为冲突（如 2024 与 2025 复试线并存）。"""
+    """同一槽位出现两个及以上不同取值即记为冲突（如 2024 与 2025 复试线并存）。
+
+    跨校汇总资料（一段里出现多所大学）会把不同学校的线放在一起，
+    不能算作同一槽位的冲突，直接跳过，避免每条结论都被误标为“冲突”。
+    """
     seen = {}
     for s in sources or []:
         text = str(s.get("text", ""))
+        if len(set(_SCHOOL_PAT.findall(text))) > 1:
+            continue
         for n in _LINE_PAT.findall(text):
             seen.setdefault("复试线", set()).add(n)
     return {k: sorted(v) for k, v in seen.items() if len(v) > 1}

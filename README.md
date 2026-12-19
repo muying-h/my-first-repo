@@ -60,6 +60,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 结果页会把每条结论的“不确定性画像”和“结论在什么情况下失效”一起展示，
 所以用户看到的不是一个置信度分数，而是这条结论的不可信来自资料、规则还是模型。
 
+![不确定性画像与失效条件](kaoyan-recommend/docs/screenshots/03-uncertainty.png)
+
 ## 说明
 
 - 院校（Z / Y / W）与分数线为**脱敏演示数据**，不对应真实招生信息；请以院校研究生院官网为准。
