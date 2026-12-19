@@ -323,6 +323,40 @@
                 程序补齐记录：{{ (result.repairs || []).join('；') }}
               </p>
             </section>
+
+            <!-- 相关经验（实验12：投稿式经验库，只展示、不参与判定） -->
+            <section class="block community">
+              <h2><span class="idx">04</span>相关经验
+                <span class="tag">用户投稿 · 未参与本次判定</span>
+              </h2>
+              <ul v-if="(result.community || []).length" class="posts">
+                <li v-for="p in result.community" :key="'post' + p.id">
+                  <div class="post-head">
+                    <b>{{ p.title }}</b>
+                    <span class="mono">{{ p.nickname }} · {{ p.created_at }}</span>
+                  </div>
+                  <p>{{ p.body }}</p>
+                  <span class="post-note">{{ p.note }}</span>
+                </li>
+              </ul>
+              <p v-else class="muted small">该院校暂无通过审核的经验投稿。</p>
+
+              <details class="post-form">
+                <summary>我也要投稿（审核通过后才展示）</summary>
+                <div class="post-row">
+                  <input v-model="post.title" maxlength="80" placeholder="标题，如：专业课复习节奏" />
+                  <input v-model="post.nickname" maxlength="30" placeholder="昵称（可留空）" />
+                </div>
+                <textarea v-model="post.body" maxlength="2000" rows="4"
+                          placeholder="只写准备方式与经验，不要写具体分数或“内部消息”；分数与线以官网公告为准。"></textarea>
+                <div class="post-row">
+                  <button class="primary" :disabled="postSending" @click="submitPost">
+                    {{ postSending ? '提交中…' : '提交审核' }}
+                  </button>
+                  <span v-if="postMsg" class="muted small">{{ postMsg }}</span>
+                </div>
+              </details>
+            </section>
           </div>
 
           <!-- 编辑 -->
@@ -413,6 +447,7 @@
 import { computed, onUnmounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import http, { errMsg } from '../api'
+import { submitContribPost } from '../contrib'
 
 const route = useRoute()
 const router = useRouter()
@@ -429,6 +464,36 @@ const handoffNote = ref('')
 const saving = ref(false)
 const handing = ref(false)
 const editForm = reactive({ summary: '', reasons: '', risks: '', actions: '' })
+// 实验12：投稿表单（只写经验，不写分数）
+const post = reactive({ title: '', nickname: '', body: '' })
+const postSending = ref(false)
+const postMsg = ref('')
+
+async function submitPost() {
+  if (postSending.value) return
+  postMsg.value = ''
+  if (!post.title.trim() || !post.body.trim()) {
+    postMsg.value = '标题和正文都要填'
+    return
+  }
+  postSending.value = true
+  try {
+    const r = await submitContribPost({
+      title: post.title.trim(),
+      nickname: post.nickname.trim(),
+      body: post.body.trim(),
+      university: task.value ? task.value.university : '',
+      major: task.value ? task.value.major : '',
+    })
+    postMsg.value = '已提交（编号 ' + r.id + '），审核通过后会出现在这里'
+    post.title = ''
+    post.body = ''
+  } catch (e) {
+    postMsg.value = errMsg(e, '提交失败，请稍后重试')
+  } finally {
+    postSending.value = false
+  }
+}
 
 let timer = null
 let pollFails = 0
@@ -1931,5 +1996,102 @@ onUnmounted(() => {
   .refusal {
     grid-template-columns: 1fr;
   }
+}
+
+/* 相关经验（实验12：投稿式经验库） */
+.community .tag {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  vertical-align: 2px;
+}
+
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.posts li {
+  padding: 10px 0 12px;
+  border-bottom: 1px dotted var(--line);
+}
+
+.posts li:last-child {
+  border-bottom: none;
+}
+
+.post-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.post-head b {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.post-head span {
+  flex: none;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.posts p {
+  margin: 6px 0 4px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.post-note {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+
+.post-form {
+  margin-top: 10px;
+  border-top: 1px dotted var(--line);
+  padding-top: 10px;
+}
+
+.post-form summary {
+  cursor: pointer;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.post-row {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.post-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 12px;
+  background: #fff;
+}
+
+.post-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 12px;
+  line-height: 1.7;
+  font-family: inherit;
+  resize: vertical;
 }
 </style>

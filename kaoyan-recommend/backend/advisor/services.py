@@ -298,6 +298,15 @@ def run_task(pk):
         if advisor_security.get("indirect"):
             sec["injection"]["indirect"] = advisor_security["indirect"]
         sec["output"] = {"sanitized": removed, "redacted": result_pii}
+        # 实验12：把已通过审核的经验投稿附在结果里（仅展示，未参与判定）
+        try:
+            from contrib import service as community
+            result["community"] = community.related_posts(
+                profile.get("target_university", ""),
+                profile.get("target_major", ""))
+        except Exception:  # 投稿表不存在或查询失败不影响主链路
+            logger.warning("community posts unavailable", exc_info=True)
+            result["community"] = []
         advisor_status = result.get("status", "failed")
         now = timezone.now()
         # 只在任务仍为 processing 时写入成功结果；已取消则视为迟到结果丢弃

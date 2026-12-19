@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'recommend',
     'rag.apps.RagConfig',
     'advisor.apps.AdvisorConfig',
+    'contrib.apps.ContribConfig',
 ]
 
 MIDDLEWARE = [
