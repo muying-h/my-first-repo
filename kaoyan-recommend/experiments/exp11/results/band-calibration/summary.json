@@ -1,0 +1,98 @@
+{
+ "tag": "exp11-band-calibration",
+ "title": "边界带宽度校准：提示率与漏检率的权衡",
+ "score_line": 308,
+ "range": [
+  250,
+  400
+ ],
+ "delta": 5,
+ "sensitive_points": [
+  293,
+  294,
+  295,
+  296,
+  297,
+  298,
+  299,
+  300,
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  318,
+  319,
+  320,
+  321,
+  322,
+  323,
+  324,
+  325,
+  326,
+  327
+ ],
+ "rows": [
+  {
+   "width": 2,
+   "flag_rate": 0.0993,
+   "flagged": 15,
+   "sensitive": 30,
+   "missed": 15,
+   "miss_rate": 0.5
+  },
+  {
+   "width": 3,
+   "flag_rate": 0.1391,
+   "flagged": 21,
+   "sensitive": 30,
+   "missed": 9,
+   "miss_rate": 0.3
+  },
+  {
+   "width": 5,
+   "flag_rate": 0.2119,
+   "flagged": 32,
+   "sensitive": 30,
+   "missed": 0,
+   "miss_rate": 0.0
+  },
+  {
+   "width": 8,
+   "flag_rate": 0.2781,
+   "flagged": 42,
+   "sensitive": 30,
+   "missed": 0,
+   "miss_rate": 0.0
+  },
+  {
+   "width": 10,
+   "flag_rate": 0.3046,
+   "flagged": 46,
+   "sensitive": 30,
+   "missed": 0,
+   "miss_rate": 0.0
+  },
+  {
+   "width": 15,
+   "flag_rate": 0.3709,
+   "flagged": 56,
+   "sensitive": 30,
+   "missed": 0,
+   "miss_rate": 0.0
+  }
+ ],
+ "chosen": {
+  "width": 5,
+  "note": "以 ±5 为默认：漏检率 0，提示率仍在两成以内"
+ },
+ "first_zero_miss_width": 5,
+ "conformal_note": "覆盖率保证需要独立校准集：把历史任务按时间切分，用前一段估计非一致性分数、后一段验证覆盖率，样本量至少数百条；当前样例集规模不满足，故只做描述性校准。"
+}

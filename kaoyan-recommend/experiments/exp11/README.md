@@ -14,6 +14,7 @@ experiments/exp11/
 ├── exp11_generation_invariance.py    # 生成层语义不变性（40 次完整链路）
 ├── exp11_decoupling.py               # 表达质量/判断质量解耦 2×2（读已有评测日志）
 ├── exp11_regression.py               # 知识库更新的结论回归 diff（不调模型）
+├── exp11_band_calibration.py         # 边界带宽度校准：提示率 vs 漏检率（不调模型）
 └── results/
     ├── guard-mutants/                # summary.json + cases.json
     ├── attribution/
@@ -21,7 +22,8 @@ experiments/exp11/
     ├── invariance/
     ├── generation/
     ├── decoupling/                   # 含 matrix.json 与 decoupling.png
-    └── regression/
+    ├── regression/
+    └── band-calibration/
 ```
 
 ## 运行
@@ -33,6 +35,7 @@ python ../experiments/exp11/exp11_guard_mutants.py
 python ../experiments/exp11/exp11_uncertainty.py
 python ../experiments/exp11/exp11_score_curve.py
 python ../experiments/exp11/exp11_regression.py
+python ../experiments/exp11/exp11_band_calibration.py
 python ../experiments/exp11/exp11_decoupling.py      # 依赖实验9 的评测日志
 python ../experiments/exp11/exp11_invariance.py      # 需 Ollama + nomic-embed-text
 python ../experiments/exp11/exp11_generation_invariance.py   # 需 Ollama + qwen2.5:0.5b
@@ -51,6 +54,7 @@ python ../experiments/exp11/exp11_generation_invariance.py   # 需 Ollama + qwen
 | 生成层语义不变性 | 8 个画像 × 5 种表述，结论 8/8 一致 | 40 次真实调用中首轮通过 13 次、16 次回退规则结论 |
 | 解耦 2×2 | 0.5b 纯模型 7.7% → 三层完整 100% | 引用规范 ≠ 结论可靠 |
 | 结论回归 diff | 12 条中 6 条翻转、8 条需复核，未涉及的 4 条不受影响 | 知识库版本与规则版本一并记入指纹 |
+| 边界带校准 | ±5 分：提示率 21.2%、漏检 0；±3 分漏检 30% | 30 个“上下 5 分就换档”的敏感点，全量扫描 151 个分数 |
 
 ## 与报告的关系
 
@@ -61,6 +65,9 @@ python ../experiments/exp11/exp11_generation_invariance.py   # 需 Ollama + qwen
   由 `advise_v10` 与降级路径调用，结果页“不确定性画像 / 结论在什么情况下失效”两块直接来自该模块。
 
 ## 边界说明
+
+边界带用的是描述性校准（在规则层上穷举），不是 conformal：后者需要独立校准集与交换性假设，
+样例集规模不足，做法写在 `exp11_band_calibration.py` 末尾。
 
 拒答、选择性预测、不确定性分解、conformal prediction 都已有研究；本目录不主张首创，
 只主张在择校决策场景下把这些做成可运行、可演示、可复现的工程实现，并给出上表中的量化证据。
