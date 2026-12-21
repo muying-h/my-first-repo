@@ -6,9 +6,9 @@ from .models import Post
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ("title", "university", "major", "nickname", "status",
-                    "created_at", "reviewed_at")
-    list_filter = ("status", "university")
+    list_display = ("title", "category", "university", "major", "nickname",
+                    "coins", "status", "created_at", "reviewed_at")
+    list_filter = ("status", "category", "university")
     search_fields = ("title", "body", "nickname")
     actions = ("mark_approved", "mark_rejected")
 

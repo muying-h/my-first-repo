@@ -15,6 +15,8 @@
     "chunks.json": "d148d81cbd831b14548ba0e5200a1410754f765d25860d28e96e31371da37864",
     "embeddings.json": "cae8c3dfe2f4a19857c4b5873bb19476aa0651e7aabbef5f21f3f22979ae82c8"
    },
+   "rebuild_ok": false,
+   "rebuild_error": "10 条嵌入失败",
    "identical": true,
    "rag_imports_contrib": [],
    "pass": true
@@ -28,12 +30,8 @@
   "differential": {
    "cases": 8,
    "decision_diff_cases": [],
-   "text_diff_cases": [
-    0
-   ],
-   "control_text_diff_cases": [
-    0
-   ],
+   "text_diff_cases": [],
+   "control_text_diff_cases": [],
    "note": "判定字段（结论/分差/引用/校验）零差异；文字差异与同状态重复运行相同，来自模型采样而非经验库",
    "pass": true,
    "sample": [

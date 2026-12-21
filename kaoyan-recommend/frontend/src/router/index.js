@@ -6,6 +6,7 @@ import UniversityList from '../views/UniversityList.vue'
 import AdvisorView from '../views/AdvisorView.vue'
 import AdvisorTaskView from '../views/AdvisorTaskView.vue'
 import HistoryView from '../views/HistoryView.vue'
+import ForumView from '../views/ForumView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
@@ -15,6 +16,7 @@ const routes = [
   { path: '/advisor', component: AdvisorView },
   { path: '/advisor/task/:taskNo', component: AdvisorTaskView },
   { path: '/history', component: HistoryView },
+  { path: '/forum', component: ForumView },
 ]
 
 export default createRouter({

@@ -21,7 +21,19 @@ class Post(models.Model):
 
     SOURCE_LEVEL = "用户投稿"
 
+    CATEGORY_EXPERIENCE = "experience"
+    CATEGORY_INTERVIEW = "interview"
+    CATEGORY_MATERIAL = "material"
+    CATEGORY_CHOICES = [
+        (CATEGORY_EXPERIENCE, "上岸经验"),
+        (CATEGORY_INTERVIEW, "复试内容"),
+        (CATEGORY_MATERIAL, "资料共享"),
+    ]
+
     university = models.CharField(max_length=100, blank=True, verbose_name="院校")
+    category = models.CharField(max_length=12, choices=CATEGORY_CHOICES,
+                                default=CATEGORY_EXPERIENCE, verbose_name="分类")
+    coins = models.IntegerField(default=0, verbose_name="获币数")
     major = models.CharField(max_length=100, blank=True, verbose_name="专业")
     title = models.CharField(max_length=80, verbose_name="标题")
     body = models.TextField(max_length=2000, verbose_name="正文")
@@ -40,3 +52,23 @@ class Post(models.Model):
 
     def __str__(self):
         return "%s(%s)" % (self.title, self.status)
+
+
+class Coin(models.Model):
+    """投币记录：一个访客对一条投稿只能投 1 币，服务端唯一约束去重。
+
+    设计边界：币只表示“这条经验对我有用”，不可兑换、不可提现、不影响任何判定；
+    作者没有账号，获币数按昵称聚合，只做展示，不产生等级特权。
+    """
+
+    post = models.ForeignKey(Post, on_delete=models.CASCADE,
+                             related_name="coin_records", verbose_name="投稿")
+    visitor_id = models.CharField(max_length=64, verbose_name="访客标识")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [("post", "visitor_id")]
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return "coin(%s,%s)" % (self.post_id, self.visitor_id[:8])

@@ -1,0 +1,50 @@
+{
+ "tag": "exp14-forum",
+ "title": "论坛与投币的可检验边界",
+ "checks": {
+  "C1_idempotent": {
+   "first": {
+    "created": true,
+    "coins": 1
+   },
+   "second": {
+    "created": false,
+    "coins": 1
+   },
+   "pass": true
+  },
+  "C2_two_visitors": {
+   "coins": 2,
+   "pass": true
+  },
+  "C3_pending_blocked": {
+   "status": 404,
+   "pass": true
+  },
+  "C4_leaderboard": {
+   "top": [
+    {
+     "nickname": "测试作者",
+     "coins": 2,
+     "posts": 1
+    }
+   ],
+   "pass": true
+  },
+  "C5_index_unchanged": {
+   "identical": true,
+   "pass": true
+  },
+  "C6_submit_guards": {
+   "injection_status": 400,
+   "redacted": {
+    "phone": 1
+   },
+   "body": "复试流程与准备方式，电话[手机号]",
+   "pass": true
+  }
+ },
+ "coins_in_db": 2,
+ "pass": true,
+ "conclusion": "激励只作用于展示：投币可去重、可聚合、不可兑换；索引与结论均不受影响。"
+}
