@@ -6,7 +6,7 @@
 import logging
 
 from django.db import IntegrityError
-from django.db.models import Count, F, Sum
+from django.db.models import Count, F, Q, Sum
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -41,7 +41,7 @@ def _limited(request):
     return None
 
 
-def _row(p, visitor=""):
+def _row(p, voted=False):
     return {
         "id": p.id, "university": p.university, "major": p.major,
         "category": p.category, "category_label": p.get_category_display(),
@@ -49,6 +49,7 @@ def _row(p, visitor=""):
         "nickname": p.nickname or "匿名同学",
         "source_level": p.source_level,
         "coins": p.coins,
+        "voted": voted,
         "created_at": p.created_at.strftime("%Y-%m-%d"),
     }
 
@@ -65,14 +66,28 @@ class PostCollection(APIView):
             qs = qs.filter(major=major)
         if category in dict(Post.CATEGORY_CHOICES):
             qs = qs.filter(category=category)
+        # 关键词搜索：空格分词，多个词之间是“且”，每个词在标题/正文/院校/专业/昵称里任一处命中即可
+        q = (request.query_params.get("q") or "").strip()[:50]
+        for kw in q.split()[:5]:
+            qs = qs.filter(Q(title__icontains=kw) | Q(body__icontains=kw)
+                           | Q(university__icontains=kw) | Q(major__icontains=kw)
+                           | Q(nickname__icontains=kw))
         if request.query_params.get("sort") == "hot":
             qs = qs.order_by("-coins", "-created_at")
         try:
             limit = min(int(request.query_params.get("limit") or 10), 30)
         except ValueError:
             limit = 10
-        rows = [_row(p) for p in qs[:limit]]
-        return Response({"count": len(rows), "results": rows})
+        total = qs.count()
+        page = list(qs[:limit])
+        # 已投状态由服务端判定（同一访客），不依赖浏览器本地记录
+        visitor = _visitor(request)
+        voted_ids = set(Coin.objects.filter(visitor_id=visitor,
+                                            post_id__in=[p.id for p in page])
+                        .values_list("post_id", flat=True))
+        rows = [_row(p, p.id in voted_ids) for p in page]
+        return Response({"count": len(rows), "total": total,
+                         "q": q, "results": rows})
 
     def post(self, request):
         resp = _limited(request)

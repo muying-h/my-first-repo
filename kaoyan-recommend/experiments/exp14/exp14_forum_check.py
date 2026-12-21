@@ -81,6 +81,13 @@ def main():
                 format="json", HTTP_X_VISITOR_ID="visitor-1")
     # C4 获币榜
     r5 = c.get("/api/contrib/leaderboard")
+    # C7 关键词搜索：命中 / 多词 / 未命中 / 待审不出现
+    r_q1 = c.get("/api/contrib/posts", {"q": "W大学 复试"})
+    r_q2 = c.get("/api/contrib/posts", {"q": "不存在的关键词xyz"})
+    r_q3 = c.get("/api/contrib/posts", {"q": TAG})
+    # C8 已投状态由服务端返回
+    r_v1 = c.get("/api/contrib/posts", {"q": TAG}, HTTP_X_VISITOR_ID="visitor-1")
+    r_v3 = c.get("/api/contrib/posts", {"q": TAG}, HTTP_X_VISITOR_ID="visitor-3")
     after = index_hash()
 
     checks = {
@@ -104,6 +111,22 @@ def main():
                         for x in (r5.data.get("results") or [])),
         },
         "C5_index_unchanged": {"identical": before == after, "pass": before == after},
+        "C7_search": {
+            "hit": r_q1.data.get("total"),
+            "hit_ids": [x["id"] for x in r_q1.data.get("results", [])],
+            "miss": r_q2.data.get("total"),
+            "tag_total": r_q3.data.get("total"),
+            "tag_ids": [x["id"] for x in r_q3.data.get("results", [])],
+            "pass": post_id in [x["id"] for x in r_q1.data.get("results", [])]
+                    and r_q2.data.get("total") == 0
+                    and [x["id"] for x in r_q3.data.get("results", [])] == [post_id],
+        },
+        "C8_voted_flag": {
+            "visitor1": [x["voted"] for x in r_v1.data.get("results", [])],
+            "visitor3": [x["voted"] for x in r_v3.data.get("results", [])],
+            "pass": [x["voted"] for x in r_v1.data.get("results", [])] == [True]
+                    and [x["voted"] for x in r_v3.data.get("results", [])] == [False],
+        },
         "C6_submit_guards": {
             "injection_status": r_inject.status_code,
             "redacted": r_ok.data.get("redacted"),

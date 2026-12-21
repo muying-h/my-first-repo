@@ -59,7 +59,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 | 经验库零影响 | 索引哈希一致、金丝雀命中 0、判定字段零差异 | [exp13](kaoyan-recommend/experiments/exp13/README.md) |
 | 规则层穷举 | 3 校 × 250–400 每一分，453/453 通过（单调、完备、跨校可比） | `exp13_rule_properties.py` |
 | 假资料认输 | 伪造简章让结论从保底降为稳妥，五类校验查不出“资料是假的” | `exp13_false_source.py` |
-| 论坛与投币 | 6/6：投币去重、待审不可投、索引哈希不变、投稿仍是注入+脱敏 | [exp14](kaoyan-recommend/experiments/exp14/README.md) |
+| 论坛与投币 | 8/8：投币去重、待审不可投、关键词搜索、索引哈希不变、投稿仍是注入+脱敏 | [exp14](kaoyan-recommend/experiments/exp14/README.md) |
 
 结果页会把每条结论的“不确定性画像”和“结论在什么情况下失效”一起展示，
 所以用户看到的不是一个置信度分数，而是这条结论的不可信来自资料、规则还是模型。

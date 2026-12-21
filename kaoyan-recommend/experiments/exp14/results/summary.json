@@ -35,6 +35,28 @@
    "identical": true,
    "pass": true
   },
+  "C7_search": {
+   "hit": 2,
+   "hit_ids": [
+    107,
+    1
+   ],
+   "miss": 0,
+   "tag_total": 1,
+   "tag_ids": [
+    107
+   ],
+   "pass": true
+  },
+  "C8_voted_flag": {
+   "visitor1": [
+    true
+   ],
+   "visitor3": [
+    false
+   ],
+   "pass": true
+  },
   "C6_submit_guards": {
    "injection_status": 400,
    "redacted": {

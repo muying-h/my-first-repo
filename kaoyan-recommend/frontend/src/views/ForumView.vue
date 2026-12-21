@@ -33,6 +33,11 @@
 
     <div class="body">
       <main>
+        <div class="search-row">
+          <input v-model="keyword" class="search" maxlength="50"
+            placeholder="搜索学校 / 专业 / 关键词，如：W大学 复试" @input="onSearchInput" @keyup.enter="load" />
+          <button v-if="keyword" class="clear" @click="clearSearch">清除</button>
+        </div>
         <div class="toolbar">
           <div class="tabs">
             <button v-for="t in tabs" :key="t.value"
@@ -43,6 +48,7 @@
             <option value="hot">获币最多</option>
           </select>
         </div>
+        <p v-if="keyword && !error" class="hint found">“{{ keyword }}” 找到 {{ total }} 条</p>
 
         <p v-if="error" class="tip bad">{{ error }}</p>
         <article v-for="p in posts" :key="p.id" class="card post">
@@ -59,7 +65,10 @@
             </button>
           </div>
         </article>
-        <p v-if="!posts.length && !error" class="empty">还没有通过审核的投稿。</p>
+        <p v-if="!posts.length && !error" class="empty">
+          {{ keyword || category ? '没有找到匹配的投稿。' : '还没有通过审核的投稿。' }}
+          <button v-if="keyword || category" class="link" @click="resetFilters">查看全部</button>
+        </p>
       </main>
 
       <aside class="card side">
@@ -91,6 +100,8 @@ const tabs = [
 ]
 const posts = ref([])
 const board = ref([])
+const total = ref(0)
+const keyword = ref('')
 const category = ref('')
 const sort = ref('new')
 const error = ref('')
@@ -114,15 +125,43 @@ function markVoted(id) {
   localStorage.setItem('kyd:coins', JSON.stringify(voted))
 }
 
+let searchTimer = null
+
+function onSearchInput() {
+  clearTimeout(searchTimer)
+  searchTimer = setTimeout(load, 300)
+}
+
+function clearSearch() {
+  keyword.value = ''
+  load()
+}
+
+function resetFilters() {
+  keyword.value = ''
+  category.value = ''
+  load()
+}
+
+async function loadBoard() {
+  const b = await fetchLeaderboard()
+  board.value = b.results || []
+}
+
 async function load() {
   error.value = ''
   try {
     const params = { limit: 20, sort: sort.value }
     if (category.value) params.category = category.value
+    if (keyword.value.trim()) params.q = keyword.value.trim()
     const r = await fetchContribPosts(params)
     posts.value = r.results || []
-    const b = await fetchLeaderboard()
-    board.value = b.results || []
+    total.value = r.total ?? posts.value.length
+    // 服务端返回的已投状态为准，本地记录只做兜底
+    for (const p of posts.value) {
+      if (p.voted) markVoted(p.id)
+    }
+    await loadBoard()
   } catch (e) {
     error.value = errMsg(e, '加载失败，请确认后端已启动')
   }
@@ -141,6 +180,7 @@ async function giveCoin(p) {
     markVoted(p.id)
     tip.value = r.message
     tipBad.value = false
+    await loadBoard()
   } catch (e) {
     tip.value = errMsg(e, '投币失败，请稍后再试')
     tipBad.value = true
@@ -192,7 +232,16 @@ textarea { resize: vertical; }
 .tip { font-size: 12px; color: #1f6d4a; }
 .tip.bad { color: #b4451f; }
 .body { display: grid; grid-template-columns: 1fr 280px; gap: 18px; margin-top: 18px; }
+.search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.search { flex: 1; border: 1px solid #d8ded9; border-radius: 6px; padding: 9px 12px;
+  font: inherit; background: #fff; }
+.search:focus { outline: none; border-color: #0f3d3e; }
+.clear { border: 1px solid #d8ded9; background: #fff; color: #55606b;
+  border-radius: 6px; padding: 0 14px; cursor: pointer; }
 .toolbar { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.hint.found { margin: -4px 0 10px; color: #0f3d3e; }
+.link { border: 0; background: none; color: #0f3d3e; text-decoration: underline;
+  cursor: pointer; padding: 0 4px; font: inherit; }
 .tabs button { border: 0; background: none; color: #55606b; padding: 6px 10px;
   cursor: pointer; border-radius: 6px; }
 .tabs button.on { background: #eff5f1; color: #0f3d3e; font-weight: 600; }
