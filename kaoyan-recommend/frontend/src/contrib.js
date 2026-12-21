@@ -2,7 +2,10 @@
 import http from './api'
 
 export function submitContribPost(payload) {
-  return http.post('/contrib/posts', payload).then((r) => r.data)
+  // 若当前浏览器登录了审核员账号，带上 Token，让后端拒绝“审核员投稿”
+  const t = getAdminToken()
+  const headers = t ? { Authorization: `Token ${t}` } : {}
+  return http.post('/contrib/posts', payload, { headers }).then((r) => r.data)
 }
 
 export function fetchContribPosts(params = {}) {

@@ -14,6 +14,7 @@
   C11 同问聚合：每人每帖 1 次、待审 404、按同问数排序、已同问状态
   C12 举报：每人每帖 1 次、非法原因 400、待审 404、说明脱敏、管理员可见
   C13 驳回退币：驳回后研币原路退回、举报结案留痕、公开不可见
+  C14 职责分离：审核员账号带 Token 投稿 403，匿名投稿仍正常
 
 用法（backend 目录）：
   ../.venv/Scripts/python.exe ../experiments/exp14/exp14_forum_check.py
@@ -180,6 +181,11 @@ def main():
                                          status=Report.STATUS_OPEN).count()
     handled_report = Report.objects.filter(post=same_post).first()
 
+    # C14 职责分离：审核员账号不能投稿（403），匿名投稿仍正常
+    r_admin_post = admin.post("/api/contrib/posts", {
+        "title": TAG + "-管理员投稿", "body": "审核员不应能投稿",
+        "category": "experience"}, format="json")
+
     r_logout = admin.post("/api/contrib/admin/logout", {}, format="json")
     r_after_logout = admin.get("/api/contrib/admin/posts")
     after = index_hash()
@@ -303,6 +309,14 @@ def main():
                     and handled_report.handled_by == "exp14_admin"
                     and open_reports == 0
                     and r_pub_same.data.get("total") == 0,
+        },
+        "C14_admin_cannot_post": {
+            "admin_post_status": r_admin_post.status_code,
+            "admin_post_code": r_admin_post.data.get("code"),
+            "anonymous_post_status": r_ok.status_code,
+            "pass": r_admin_post.status_code == 403
+                    and r_admin_post.data.get("code") == "FORBIDDEN"
+                    and r_ok.status_code == 201,
         },
         "C6_submit_guards": {
             "injection_status": r_inject.status_code,

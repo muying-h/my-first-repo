@@ -38,13 +38,13 @@
   "C7_search": {
    "hit": 2,
    "hit_ids": [
-    5,
+    10,
     1
    ],
    "miss": 0,
    "tag_total": 1,
    "tag_ids": [
-    5
+    10
    ],
    "pass": true
   },
@@ -89,7 +89,7 @@
     "asks": 2
    },
    "pending": 404,
-   "top_id": 8,
+   "top_id": 13,
    "top_asks": 2,
    "visitor1_asked": true,
    "visitor3_asked": false,
@@ -117,6 +117,12 @@
    "report_handled_by": "exp14_admin",
    "open_reports_left": 0,
    "public_total": 0,
+   "pass": true
+  },
+  "C14_admin_cannot_post": {
+   "admin_post_status": 403,
+   "admin_post_code": "FORBIDDEN",
+   "anonymous_post_status": 201,
    "pass": true
   },
   "C6_submit_guards": {

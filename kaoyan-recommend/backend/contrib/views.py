@@ -34,6 +34,18 @@ def _visitor(request):
         (request.META.get("REMOTE_ADDR") or "anonymous")
 
 
+def _admin_from_token(request):
+    """识别请求是否携带审核员 Token：用于禁止审核员账号投稿（避免自己审自己）。"""
+    auth = request.headers.get("Authorization") or ""
+    if not auth.startswith("Token "):
+        return None
+    token = Token.objects.filter(key=auth.split(" ", 1)[1].strip()) \
+        .select_related("user").first()
+    if token and token.user.is_staff:
+        return token.user
+    return None
+
+
 def _limited(request):
     try:
         check_rate_limit(_visitor(request), request.META.get("REMOTE_ADDR"))
@@ -102,6 +114,11 @@ class PostCollection(APIView):
                          "q": q, "results": rows})
 
     def post(self, request):
+        # 职责分离：审核员账号只负责审核，不能投稿，避免“自己投稿自己通过”
+        if _admin_from_token(request):
+            return Response({"code": "FORBIDDEN",
+                             "message": "审核员账号不能投稿，请退出审核员登录后再以匿名身份投稿"},
+                            status=status.HTTP_403_FORBIDDEN)
         resp = _limited(request)
         if resp:
             return resp
