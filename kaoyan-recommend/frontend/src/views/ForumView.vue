@@ -27,6 +27,7 @@
       <label class="full">标题<input v-model="form.title" maxlength="80" placeholder="一句话说清这条经验" /></label>
       <label class="full">正文<textarea v-model="form.body" rows="5" maxlength="2000"
         placeholder="只写准备方式与复试流程；手机号邮箱会自动脱敏"></textarea></label>
+      <p class="hint">本平台面向 18 周岁以上用户；请勿填写手机号、身份证号等个人信息，手机号与邮箱会自动脱敏。投稿只展示经验，不进入评估。</p>
       <p v-if="tip" class="tip" :class="{ bad: tipBad }">{{ tip }}</p>
       <button class="primary" :disabled="sending">{{ sending ? '提交中…' : '提交（待审核）' }}</button>
     </form>
@@ -46,11 +47,13 @@
           <select v-model="sort" @change="load">
             <option value="new">最新</option>
             <option value="hot">获币最多</option>
+            <option value="asked">同问最多</option>
           </select>
         </div>
         <p v-if="keyword && !error" class="hint found">“{{ keyword }}” 找到 {{ total }} 条</p>
 
         <p v-if="error" class="tip bad">{{ error }}</p>
+        <p v-if="tip" class="tip" :class="{ bad: tipBad }">{{ tip }}</p>
         <article v-for="p in posts" :key="p.id" class="card post">
           <div class="post-head">
             <span class="badge">{{ p.category_label }}</span>
@@ -59,11 +62,29 @@
           <h2>{{ p.title }}</h2>
           <p class="text">{{ p.body }}</p>
           <div class="foot">
-            <span class="src">用户投稿 · 未参与判定</span>
-            <button class="coin" :class="{ done: voted[p.id] }" @click="giveCoin(p)">
-              <span class="dot"></span>{{ voted[p.id] ? '已投币' : '投币' }} {{ p.coins }}
-            </button>
+            <span class="src">来源：{{ p.source_level || '用户投稿' }}（未经核验）· 未参与判定</span>
+            <div class="acts">
+              <button class="ask" :class="{ done: asked[p.id] }" @click="giveAsk(p)">
+                <span class="dot"></span>{{ asked[p.id] ? '已同问' : '同问' }} {{ p.asks }}
+              </button>
+              <button class="coin" :class="{ done: voted[p.id] }" @click="giveCoin(p)">
+                <span class="dot"></span>{{ voted[p.id] ? '已投币' : '投币' }} {{ p.coins }}
+              </button>
+              <button class="report-link" @click="openReport(p)">举报</button>
+            </div>
           </div>
+          <form v-if="reportId === p.id" class="report-form" @submit.prevent="sendReport(p)">
+            <select v-model="reportForm.reason">
+              <option value="spam">广告/引流</option>
+              <option value="abuse">攻击/辱骂</option>
+              <option value="privacy">泄露隐私</option>
+              <option value="false">虚假信息</option>
+              <option value="other">其他</option>
+            </select>
+            <input v-model="reportForm.detail" maxlength="200" placeholder="补充说明（可不填，手机号等会自动脱敏）" />
+            <button class="no" type="submit" :disabled="reportBusy">{{ reportBusy ? '提交中…' : '提交举报' }}</button>
+            <button class="plain" type="button" @click="reportId = null">取消</button>
+          </form>
         </article>
         <p v-if="!posts.length && !error" class="empty">
           {{ keyword || category ? '没有找到匹配的投稿。' : '还没有通过审核的投稿。' }}
@@ -89,7 +110,7 @@
 
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
-import { coinPost, fetchContribPosts, fetchLeaderboard, submitContribPost } from '../contrib'
+import { coinPost, fetchContribPosts, fetchLeaderboard, reportPost, sameQuestionPost, submitContribPost } from '../contrib'
 import { errMsg } from '../api'
 
 const tabs = [
@@ -110,6 +131,10 @@ const sending = ref(false)
 const tip = ref('')
 const tipBad = ref(false)
 const voted = reactive({})
+const asked = reactive({})
+const reportId = ref(null)
+const reportBusy = ref(false)
+const reportForm = reactive({ reason: 'spam', detail: '' })
 const form = reactive({
   university: '', major: '', category: 'experience', nickname: '', title: '', body: '',
 })
@@ -157,9 +182,10 @@ async function load() {
     const r = await fetchContribPosts(params)
     posts.value = r.results || []
     total.value = r.total ?? posts.value.length
-    // 服务端返回的已投状态为准，本地记录只做兜底
+    // 服务端返回的已投/已同问状态为准，本地记录只做兜底
     for (const p of posts.value) {
       if (p.voted) markVoted(p.id)
+      if (p.asked) asked[p.id] = true
     }
     await loadBoard()
   } catch (e) {
@@ -184,6 +210,42 @@ async function giveCoin(p) {
   } catch (e) {
     tip.value = errMsg(e, '投币失败，请稍后再试')
     tipBad.value = true
+  }
+}
+
+async function giveAsk(p) {
+  if (asked[p.id]) return
+  try {
+    const r = await sameQuestionPost(p.id)
+    p.asks = r.asks
+    asked[p.id] = true
+    tip.value = r.message
+    tipBad.value = false
+  } catch (e) {
+    tip.value = errMsg(e, '同问失败，请稍后再试')
+    tipBad.value = true
+  }
+}
+
+function openReport(p) {
+  reportId.value = p.id
+  reportForm.reason = 'spam'
+  reportForm.detail = ''
+  tip.value = ''
+}
+
+async function sendReport(p) {
+  reportBusy.value = true
+  try {
+    const r = await reportPost(p.id, reportForm.reason, reportForm.detail)
+    tip.value = r.message
+    tipBad.value = false
+    reportId.value = null
+  } catch (e) {
+    tip.value = errMsg(e, '举报提交失败，请稍后再试')
+    tipBad.value = true
+  } finally {
+    reportBusy.value = false
   }
 }
 
@@ -259,6 +321,24 @@ textarea { resize: vertical; }
   background: #b4451f; margin-right: 6px; }
 .coin.done { border-color: #cfd6d1; color: #8a938d; background: #f6f7f6; }
 .coin.done .dot { background: #b9c2bb; }
+.acts { display: flex; gap: 8px; align-items: center; }
+.ask { border: 1px solid #cfdcd6; background: #fff; color: #0f3d3e; border-radius: 20px;
+  padding: 5px 14px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.ask .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #0f3d3e; margin-right: 6px; }
+.ask.done { border-color: #cfd6d1; color: #8a938d; background: #f6f7f6; }
+.ask.done .dot { background: #b9c2bb; }
+.report-link { border: 0; background: none; color: #8a938d; font-size: 12px;
+  cursor: pointer; text-decoration: underline; }
+.report-form { display: flex; gap: 8px; align-items: center; margin-top: 10px;
+  padding-top: 10px; border-top: 1px dashed #eceeed; }
+.report-form select, .report-form input { margin-top: 0; }
+.report-form select { width: 130px; flex: none; }
+.report-form input { flex: 1; }
+.no { border: 1px solid #e0c9bd; background: #fff; color: #b4451f; border-radius: 6px;
+  padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+.no:disabled { opacity: .6; }
+.plain { border: 0; background: none; color: #55606b; cursor: pointer; padding: 8px 6px; }
 .side h3 { margin: 0 0 6px; font-size: 15px; color: #0f3d3e; }
 .hint { font-size: 11px; color: #8a938d; margin: 0 0 10px; line-height: 1.6; }
 .side ol { list-style: none; padding: 0; margin: 0; }

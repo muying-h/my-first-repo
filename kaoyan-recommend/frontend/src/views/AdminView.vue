@@ -26,7 +26,10 @@
             {{ t.label }}<span v-if="counts[t.value] !== undefined" class="num">{{ counts[t.value] }}</span>
           </button>
         </div>
-        <button class="ghost small" @click="load">刷新</button>
+        <div class="bar-right">
+          <span v-if="counts.open_reports" class="reports-badge">待处理举报 {{ counts.open_reports }}</span>
+          <button class="ghost small" @click="load">刷新</button>
+        </div>
       </div>
 
       <p v-if="tip" class="tip" :class="{ bad: tipBad }">{{ tip }}</p>
@@ -42,10 +45,18 @@
         <p class="text">{{ p.body }}</p>
         <p v-if="p.reviewed_by" class="audit">审核人：{{ p.reviewed_by }} · {{ p.reviewed_at }}
           <template v-if="p.review_note"> · 意见：{{ p.review_note }}</template></p>
-        <div v-if="p.status === 'pending'" class="actions">
-          <input v-model="notes[p.id]" class="note" maxlength="200" placeholder="审核意见（驳回必填）" />
-          <button class="ok" :disabled="busyId === p.id" @click="act(p, 'approve')">通过</button>
-          <button class="no" :disabled="busyId === p.id" @click="act(p, 'reject')">驳回</button>
+        <p v-if="p.refunded_coins" class="audit">已退回研币：{{ p.refunded_coins }} 枚</p>
+        <div v-if="p.report_count" class="reports">
+          <b>被举报 {{ p.report_count }} 次：</b>
+          <span v-for="(r, i) in p.reports" :key="i" class="report-item">
+            {{ r.reason_label }}<template v-if="r.detail">（{{ r.detail }}）</template>
+          </span>
+        </div>
+        <div v-if="p.status === 'pending' || p.status === 'approved'" class="actions">
+          <input v-model="notes[p.id]" class="note" maxlength="200"
+            :placeholder="p.status === 'approved' ? '下架/驳回原因（必填）' : '审核意见（驳回必填）'" />
+          <button v-if="p.status === 'pending'" class="ok" :disabled="busyId === p.id" @click="act(p, 'approve')">通过</button>
+          <button class="no" :disabled="busyId === p.id" @click="act(p, 'reject')">{{ p.status === 'approved' ? '驳回下架' : '驳回' }}</button>
         </div>
       </article>
       <p v-if="!posts.length && !error" class="empty">这个状态下没有投稿。</p>
@@ -132,7 +143,8 @@ async function act(p, action) {
   tip.value = ''
   try {
     const r = await reviewPost(p.id, action, note)
-    tip.value = action === 'approve' ? `已通过《${r.title}》` : `已驳回《${r.title}》`
+    const extra = action === 'reject' && r.refunded_coins ? `，已退回 ${r.refunded_coins} 枚研币` : ''
+    tip.value = action === 'approve' ? `已通过《${r.title}》` : `已驳回《${r.title}》${extra}`
     tipBad.value = false
     await load()
   } catch (e) {
@@ -168,6 +180,11 @@ input { width: 100%; box-sizing: border-box; margin-top: 6px; border: 1px solid 
 .primary:disabled { opacity: .6; }
 .hint { font-size: 11px; color: #8a938d; margin: 12px 0 0; line-height: 1.6; }
 .bar { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 12px; }
+.bar-right { display: flex; align-items: center; gap: 10px; }
+.reports-badge { background: #fbeeee; color: #b4451f; border-radius: 4px; font-size: 12px; padding: 4px 10px; }
+.reports { margin: 10px 0 0; padding: 8px 10px; background: #fdf6f4; border-radius: 6px;
+  font-size: 12px; color: #7a3a1f; line-height: 1.7; }
+.report-item { display: inline-block; margin-right: 10px; }
 .tabs button { border: 0; background: none; color: #55606b; padding: 6px 12px;
   cursor: pointer; border-radius: 6px; font: inherit; }
 .tabs button.on { background: #eff5f1; color: #0f3d3e; font-weight: 600; }

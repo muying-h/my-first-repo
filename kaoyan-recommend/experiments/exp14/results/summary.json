@@ -38,13 +38,13 @@
   "C7_search": {
    "hit": 2,
    "hit_ids": [
-    8,
+    5,
     1
    ],
    "miss": 0,
    "tag_total": 1,
    "tag_ids": [
-    8
+    5
    ],
    "pass": true
   },
@@ -75,6 +75,50 @@
    "public_after_reject": 0,
    "pass": true
   },
+  "C11_same_question": {
+   "first": {
+    "created": true,
+    "asks": 1
+   },
+   "second": {
+    "created": false,
+    "asks": 1
+   },
+   "third": {
+    "created": true,
+    "asks": 2
+   },
+   "pending": 404,
+   "top_id": 8,
+   "top_asks": 2,
+   "visitor1_asked": true,
+   "visitor3_asked": false,
+   "pass": true
+  },
+  "C12_report": {
+   "first": true,
+   "second": false,
+   "bad_reason": 400,
+   "pending": 404,
+   "detail": "加我微信 abc [手机号]",
+   "detail_redacted": true,
+   "admin_report_count": 1,
+   "admin_report_reason": "spam",
+   "open_reports": 1,
+   "pass": true
+  },
+  "C13_reject_refund": {
+   "coins_before": 2,
+   "status": "rejected",
+   "coins_after": 0,
+   "refunded": 2,
+   "coin_rows_left": 0,
+   "report_status": "handled",
+   "report_handled_by": "exp14_admin",
+   "open_reports_left": 0,
+   "public_total": 0,
+   "pass": true
+  },
   "C6_submit_guards": {
    "injection_status": 400,
    "redacted": {
@@ -86,5 +130,5 @@
  },
  "coins_in_db": 2,
  "pass": true,
- "conclusion": "激励只作用于展示：投币可去重、可聚合、不可兑换；索引与结论均不受影响。"
+ "conclusion": "激励与治理只作用于展示：投币/同问可去重、举报可处置、驳回退币留痕；索引与结论均不受影响。"
 }

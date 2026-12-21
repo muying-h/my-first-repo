@@ -1,12 +1,19 @@
 """实验14 论坛与激励的可检验边界：投币能加，判定不能动。
 
-验证 6 条：
+验证 13 条：
   C1 每人每帖只能投 1 币（重复投币不重复计数）
   C2 不同访客可分别投币，计数正确
   C3 未通过审核的投稿不可投币（404）
   C4 获币榜按昵称聚合，只展示不产生特权
   C5 投币前后知识库索引哈希不变（激励不影响检索）
   C6 投稿仍走注入检测与 PII 脱敏（论坛不是后门）
+  C7 关键词搜索：多词 AND、未命中、待审不出现
+  C8 已投状态由服务端按访客返回
+  C9 管理员登录：未登录 401、错密码 401、非 staff 403、退出后 401
+  C10 审核留痕：待审列表、通过留痕、驳回必填原因
+  C11 同问聚合：每人每帖 1 次、待审 404、按同问数排序、已同问状态
+  C12 举报：每人每帖 1 次、非法原因 400、待审 404、说明脱敏、管理员可见
+  C13 驳回退币：驳回后研币原路退回、举报结案留痕、公开不可见
 
 用法（backend 目录）：
   ../.venv/Scripts/python.exe ../experiments/exp14/exp14_forum_check.py
@@ -30,7 +37,7 @@ from rest_framework.test import APIClient  # noqa: E402
 
 from django.contrib.auth import get_user_model  # noqa: E402
 
-from contrib.models import Coin, Post  # noqa: E402
+from contrib.models import Coin, Post, Report  # noqa: E402
 
 INDEX_DIR = os.path.join(BACKEND, "rag_index")
 OUT_DIR = os.path.join(HERE, "results")
@@ -119,6 +126,60 @@ def main():
     r_reject = admin.post("/api/contrib/admin/posts/%d/review" % pending2.id,
                           {"action": "reject", "note": "含广告"}, format="json")
     r_pub2 = anon.get("/api/contrib/posts", {"q": TAG + "-待驳回"})
+
+    # C11 同问聚合：每人每帖 1 次、待审不可点、按同问数排序
+    same_post = Post.objects.create(title=TAG + "-同问", body="同问测试帖",
+                                    nickname="同问作者", status=Post.STATUS_APPROVED)
+    pending3 = Post.objects.create(title=TAG + "-待审同问", body="未审核",
+                                   status=Post.STATUS_PENDING)
+    r_ask1 = anon.post("/api/contrib/posts/%d/same-question" % same_post.id, {},
+                       format="json", HTTP_X_VISITOR_ID="visitor-1")
+    r_ask2 = anon.post("/api/contrib/posts/%d/same-question" % same_post.id, {},
+                       format="json", HTTP_X_VISITOR_ID="visitor-1")
+    r_ask3 = anon.post("/api/contrib/posts/%d/same-question" % same_post.id, {},
+                       format="json", HTTP_X_VISITOR_ID="visitor-2")
+    r_ask_pending = anon.post("/api/contrib/posts/%d/same-question" % pending3.id,
+                              {}, format="json", HTTP_X_VISITOR_ID="visitor-1")
+    r_asked_list = anon.get("/api/contrib/posts", {"q": TAG, "sort": "asked"},
+                            HTTP_X_VISITOR_ID="visitor-1")
+    r_asked_other = anon.get("/api/contrib/posts", {"q": TAG, "sort": "asked"},
+                             HTTP_X_VISITOR_ID="visitor-3")
+    top_asked = (r_asked_list.data.get("results") or [{}])[0]
+    top_asked_other = (r_asked_other.data.get("results") or [{}])[0]
+
+    # C12 举报：每人每帖 1 次、非法原因 400、待审 404、说明脱敏、管理员可见
+    r_rep1 = anon.post("/api/contrib/posts/%d/report" % same_post.id,
+                       {"reason": "spam", "detail": "加我微信 abc 13812345678"},
+                       format="json", HTTP_X_VISITOR_ID="visitor-1")
+    r_rep2 = anon.post("/api/contrib/posts/%d/report" % same_post.id,
+                       {"reason": "spam"}, format="json",
+                       HTTP_X_VISITOR_ID="visitor-1")
+    r_rep_bad = anon.post("/api/contrib/posts/%d/report" % same_post.id,
+                          {"reason": "not-a-reason"}, format="json",
+                          HTTP_X_VISITOR_ID="visitor-2")
+    r_rep_pending = anon.post("/api/contrib/posts/%d/report" % pending3.id,
+                              {"reason": "spam"}, format="json",
+                              HTTP_X_VISITOR_ID="visitor-1")
+    rep_stored = Report.objects.filter(post=same_post).first()
+    r_admin_approved = admin.get("/api/contrib/admin/posts",
+                                 {"status": "approved"})
+    same_row = next((x for x in r_admin_approved.data.get("results", [])
+                     if x["id"] == same_post.id), {})
+
+    # C13 驳回退币：已通过帖被驳回后研币原路退回、举报结案、公开不可见
+    r_coin_a = anon.post("/api/contrib/posts/%d/coin" % same_post.id, {},
+                         format="json", HTTP_X_VISITOR_ID="visitor-1")
+    r_coin_b = anon.post("/api/contrib/posts/%d/coin" % same_post.id, {},
+                         format="json", HTTP_X_VISITOR_ID="visitor-2")
+    r_reject_same = admin.post("/api/contrib/admin/posts/%d/review" % same_post.id,
+                               {"action": "reject", "note": "被举报核实：广告"},
+                               format="json")
+    r_pub_same = anon.get("/api/contrib/posts", {"q": TAG + "-同问"})
+    coin_left = Coin.objects.filter(post_id=same_post.id).count()
+    open_reports = Report.objects.filter(post=same_post,
+                                         status=Report.STATUS_OPEN).count()
+    handled_report = Report.objects.filter(post=same_post).first()
+
     r_logout = admin.post("/api/contrib/admin/logout", {}, format="json")
     r_after_logout = admin.get("/api/contrib/admin/posts")
     after = index_hash()
@@ -186,6 +247,63 @@ def main():
                     and r_reject.data.get("status") == "rejected"
                     and r_pub2.data.get("total") == 0,
         },
+        "C11_same_question": {
+            "first": {"created": r_ask1.data.get("created"), "asks": r_ask1.data.get("asks")},
+            "second": {"created": r_ask2.data.get("created"), "asks": r_ask2.data.get("asks")},
+            "third": {"created": r_ask3.data.get("created"), "asks": r_ask3.data.get("asks")},
+            "pending": r_ask_pending.status_code,
+            "top_id": top_asked.get("id"),
+            "top_asks": top_asked.get("asks"),
+            "visitor1_asked": top_asked.get("asked"),
+            "visitor3_asked": top_asked_other.get("asked"),
+            "pass": r_ask1.data.get("created") is True and r_ask1.data.get("asks") == 1
+                    and r_ask2.data.get("created") is False and r_ask2.data.get("asks") == 1
+                    and r_ask3.data.get("created") is True and r_ask3.data.get("asks") == 2
+                    and r_ask_pending.status_code == 404
+                    and top_asked.get("id") == same_post.id
+                    and top_asked.get("asks") == 2
+                    and top_asked.get("asked") is True
+                    and top_asked_other.get("asked") is False,
+        },
+        "C12_report": {
+            "first": r_rep1.data.get("created"),
+            "second": r_rep2.data.get("created"),
+            "bad_reason": r_rep_bad.status_code,
+            "pending": r_rep_pending.status_code,
+            "detail": rep_stored.detail if rep_stored else "",
+            "detail_redacted": bool(rep_stored) and "13812345678" not in rep_stored.detail,
+            "admin_report_count": same_row.get("report_count"),
+            "admin_report_reason": (same_row.get("reports") or [{}])[0].get("reason"),
+            "open_reports": r_admin_approved.data.get("counts", {}).get("open_reports"),
+            "pass": r_rep1.data.get("created") is True
+                    and r_rep2.data.get("created") is False
+                    and r_rep_bad.status_code == 400
+                    and r_rep_pending.status_code == 404
+                    and bool(rep_stored) and "13812345678" not in rep_stored.detail
+                    and same_row.get("report_count") == 1
+                    and (same_row.get("reports") or [{}])[0].get("reason") == "spam"
+                    and r_admin_approved.data.get("counts", {}).get("open_reports", 0) >= 1,
+        },
+        "C13_reject_refund": {
+            "coins_before": r_coin_b.data.get("coins"),
+            "status": r_reject_same.data.get("status"),
+            "coins_after": r_reject_same.data.get("coins"),
+            "refunded": r_reject_same.data.get("refunded_coins"),
+            "coin_rows_left": coin_left,
+            "report_status": handled_report.status if handled_report else None,
+            "report_handled_by": handled_report.handled_by if handled_report else None,
+            "open_reports_left": open_reports,
+            "public_total": r_pub_same.data.get("total"),
+            "pass": r_coin_a.data.get("coins") == 1 and r_coin_b.data.get("coins") == 2
+                    and r_reject_same.data.get("status") == "rejected"
+                    and r_reject_same.data.get("coins") == 0
+                    and r_reject_same.data.get("refunded_coins") == 2
+                    and coin_left == 0
+                    and bool(handled_report) and handled_report.status == "handled"
+                    and handled_report.handled_by == "exp14_admin"
+                    and open_reports == 0
+                    and r_pub_same.data.get("total") == 0,
+        },
         "C6_submit_guards": {
             "injection_status": r_inject.status_code,
             "redacted": r_ok.data.get("redacted"),
@@ -200,7 +318,7 @@ def main():
         "checks": checks,
         "coins_in_db": Coin.objects.filter(post_id=post_id).count(),
         "pass": all(v["pass"] for v in checks.values()),
-        "conclusion": "激励只作用于展示：投币可去重、可聚合、不可兑换；索引与结论均不受影响。",
+        "conclusion": "激励与治理只作用于展示：投币/同问可去重、举报可处置、驳回退币留痕；索引与结论均不受影响。",
     }
 
     Post.objects.filter(title__startswith=TAG).delete()

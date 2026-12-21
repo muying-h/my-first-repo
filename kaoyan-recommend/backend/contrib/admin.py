@@ -1,13 +1,14 @@
 from django.contrib import admin
 
 from . import service
-from .models import Post
+from .models import Post, Report
 
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
     list_display = ("title", "category", "university", "major", "nickname",
-                    "coins", "status", "reviewed_by", "created_at", "reviewed_at")
+                    "coins", "asks", "refunded_coins", "status", "reviewed_by",
+                    "created_at", "reviewed_at")
     list_filter = ("status", "category", "university")
     search_fields = ("title", "body", "nickname")
     actions = ("mark_approved", "mark_rejected")
@@ -25,3 +26,11 @@ class PostAdmin(admin.ModelAdmin):
             service.reject(post, note="管理员批量驳回",
                            reviewer=request.user.get_username())
         self.message_user(request, "已驳回 %d 条" % queryset.count())
+
+
+@admin.register(Report)
+class ReportAdmin(admin.ModelAdmin):
+    list_display = ("post", "reason", "detail", "status", "handled_by",
+                    "created_at", "handled_at")
+    list_filter = ("status", "reason")
+    search_fields = ("detail", "post__title")

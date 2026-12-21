@@ -18,6 +18,16 @@ export function fetchLeaderboard() {
   return http.get('/contrib/leaderboard').then((r) => r.data)
 }
 
+// 同问：每人每帖 1 次，只聚合展示
+export function sameQuestionPost(id) {
+  return http.post(`/contrib/posts/${id}/same-question`).then((r) => r.data)
+}
+
+// 举报：每人每帖 1 次，进入审核台由管理员处置
+export function reportPost(id, reason, detail = '') {
+  return http.post(`/contrib/posts/${id}/report`, { reason, detail }).then((r) => r.data)
+}
+
 // ---- 审核台：管理员登录（Token 认证）与审核 ----
 const TOKEN_KEY = 'kyd:admin_token'
 

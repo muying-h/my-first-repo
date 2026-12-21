@@ -199,6 +199,7 @@
               <p class="threshold">
                 判定阈值 ≥ +15 保底 · 0 ~ +14 稳妥 · −10 ~ −1 冲刺 · &lt; −10 不建议
               </p>
+              <p class="aigc-tag">{{ task.degraded ? '内容由规则引擎生成（未调用模型解释）' : 'AI 生成内容 · 模型仅生成解释，结论与阈值由规则判定' }}</p>
             </div>
           </section>
 
@@ -343,6 +344,7 @@
 
               <details class="post-form">
                 <summary>我也要投稿（审核通过后才展示）</summary>
+                <p class="muted small">仅展示经验，不参与判定；平台面向 18 周岁以上用户，请勿填写手机号、身份证号等个人信息（会自动脱敏）。</p>
                 <div class="post-row">
                   <input v-model="post.title" maxlength="80" placeholder="标题，如：专业课复习节奏" />
                   <input v-model="post.nickname" maxlength="30" placeholder="昵称（可留空）" />
@@ -1330,6 +1332,12 @@ onUnmounted(() => {
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
+}
+
+.aigc-tag {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #6d28d9;
 }
 
 .scale-col {

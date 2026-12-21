@@ -19,7 +19,7 @@ from advisor import security
 from advisor.services import RateLimited, check_rate_limit
 
 from . import service
-from .models import Coin, Post
+from .models import Coin, Post, Report, SameQuestion
 
 logger = logging.getLogger("advisor")
 
@@ -45,7 +45,7 @@ def _limited(request):
     return None
 
 
-def _row(p, voted=False):
+def _row(p, voted=False, asked=False):
     return {
         "id": p.id, "university": p.university, "major": p.major,
         "category": p.category, "category_label": p.get_category_display(),
@@ -54,6 +54,8 @@ def _row(p, voted=False):
         "source_level": p.source_level,
         "coins": p.coins,
         "voted": voted,
+        "asks": p.asks,
+        "asked": asked,
         "created_at": p.created_at.strftime("%Y-%m-%d"),
     }
 
@@ -76,20 +78,26 @@ class PostCollection(APIView):
             qs = qs.filter(Q(title__icontains=kw) | Q(body__icontains=kw)
                            | Q(university__icontains=kw) | Q(major__icontains=kw)
                            | Q(nickname__icontains=kw))
-        if request.query_params.get("sort") == "hot":
+        sort = request.query_params.get("sort")
+        if sort == "hot":
             qs = qs.order_by("-coins", "-created_at")
+        elif sort == "asked":
+            qs = qs.order_by("-asks", "-created_at")
         try:
             limit = min(int(request.query_params.get("limit") or 10), 30)
         except ValueError:
             limit = 10
         total = qs.count()
         page = list(qs[:limit])
-        # 已投状态由服务端判定（同一访客），不依赖浏览器本地记录
+        # 已投/已同问状态由服务端判定（同一访客），不依赖浏览器本地记录
         visitor = _visitor(request)
-        voted_ids = set(Coin.objects.filter(visitor_id=visitor,
-                                            post_id__in=[p.id for p in page])
+        ids = [p.id for p in page]
+        voted_ids = set(Coin.objects.filter(visitor_id=visitor, post_id__in=ids)
                         .values_list("post_id", flat=True))
-        rows = [_row(p, p.id in voted_ids) for p in page]
+        asked_ids = set(SameQuestion.objects.filter(visitor_id=visitor,
+                                                    post_id__in=ids)
+                        .values_list("post_id", flat=True))
+        rows = [_row(p, p.id in voted_ids, p.id in asked_ids) for p in page]
         return Response({"count": len(rows), "total": total,
                          "q": q, "results": rows})
 
@@ -165,6 +173,66 @@ class PostCoin(APIView):
         })
 
 
+class PostSameQuestion(APIView):
+    """同问：每人每帖 1 次，只聚合展示“多少人也在关心这条经验”。"""
+
+    def post(self, request, pk):
+        resp = _limited(request)
+        if resp:
+            return resp
+        post = Post.objects.filter(pk=pk, status=Post.STATUS_APPROVED).first()
+        if not post:
+            return Response({"code": "NOT_FOUND", "message": "投稿不存在或尚未通过审核"},
+                            status=status.HTTP_404_NOT_FOUND)
+        visitor = _visitor(request)
+        try:
+            _, created = SameQuestion.objects.get_or_create(post=post,
+                                                            visitor_id=visitor)
+        except IntegrityError:
+            created = False
+        if created:
+            Post.objects.filter(pk=post.pk).update(asks=F("asks") + 1)
+            post.refresh_from_db()
+        return Response({
+            "id": post.id, "asks": post.asks, "created": created,
+            "message": "已标记同问" if created else "每人每帖只能点 1 次同问",
+        })
+
+
+class PostReport(APIView):
+    """举报：每人每帖 1 次，只入库待管理员处置，不自动下架。"""
+
+    def post(self, request, pk):
+        resp = _limited(request)
+        if resp:
+            return resp
+        post = Post.objects.filter(pk=pk, status=Post.STATUS_APPROVED).first()
+        if not post:
+            return Response({"code": "NOT_FOUND", "message": "投稿不存在或尚未通过审核"},
+                            status=status.HTTP_404_NOT_FOUND)
+        data = request.data if isinstance(request.data, dict) else {}
+        reason = str(data.get("reason") or "").strip()
+        detail = str(data.get("detail") or "").strip()[:200]
+        if reason not in dict(Report.REASON_CHOICES):
+            return Response({"code": "VALIDATION_ERROR", "message": "请选择举报原因"},
+                            status=status.HTTP_400_BAD_REQUEST)
+        # 举报说明同样先脱敏再入库，避免把隐私写进举报记录
+        if detail:
+            detail, _ = security.redact_with_stats(detail)
+        visitor = _visitor(request)
+        try:
+            _, created = Report.objects.get_or_create(
+                post=post, visitor_id=visitor,
+                defaults={"reason": reason, "detail": detail})
+        except IntegrityError:
+            created = False
+        return Response({
+            "id": post.id, "created": created,
+            "message": ("举报已提交，管理员会在审核台处理" if created
+                        else "每人每帖只能举报 1 次，已收到你的举报"),
+        })
+
+
 class Leaderboard(APIView):
     """获币榜：按昵称聚合（无账号体系），只展示经验值，不产生任何特权。"""
 
@@ -234,6 +302,7 @@ def _admin_error(request):
 
 
 def _admin_row(p):
+    open_reports = list(p.reports.filter(status=Report.STATUS_OPEN)[:5])
     return {
         "id": p.id, "university": p.university, "major": p.major,
         "category": p.category, "category_label": p.get_category_display(),
@@ -241,7 +310,12 @@ def _admin_row(p):
         "nickname": p.nickname or "匿名同学",
         "status": p.status, "status_label": p.get_status_display(),
         "review_note": p.review_note, "reviewed_by": p.reviewed_by,
-        "coins": p.coins,
+        "coins": p.coins, "asks": p.asks, "refunded_coins": p.refunded_coins,
+        "report_count": p.reports.filter(status=Report.STATUS_OPEN).count(),
+        "reports": [{"reason": r.reason, "reason_label": r.get_reason_display(),
+                     "detail": r.detail,
+                     "created_at": r.created_at.strftime("%Y-%m-%d %H:%M")}
+                    for r in open_reports],
         "created_at": p.created_at.strftime("%Y-%m-%d %H:%M"),
         "reviewed_at": (p.reviewed_at.strftime("%Y-%m-%d %H:%M")
                         if p.reviewed_at else ""),
@@ -271,6 +345,8 @@ class AdminPosts(APIView):
         rows = [_admin_row(p) for p in qs[:50]]
         counts = {key: Post.objects.filter(status=key).count()
                   for key in dict(Post.STATUS_CHOICES)}
+        counts["open_reports"] = Report.objects.filter(
+            status=Report.STATUS_OPEN).count()
         return Response({"count": len(rows), "counts": counts, "results": rows})
 
 
