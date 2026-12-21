@@ -1,0 +1,85 @@
+{
+ "tag": "exp15-planning",
+ "title": "择校情报：资格体检、名额、成本、同分去向与简章变更",
+ "checks": {
+  "P1_quota_math": {
+   "quotas": {
+    "W大学": 40,
+    "Y大学": 35,
+    "Z大学": 10
+   },
+   "pass": true
+  },
+  "P2_eligibility_rules": {
+   "w_equal_ok": {
+    "pass": 2,
+    "warn": 2,
+    "fail": 0,
+    "eligible": true
+   },
+   "w_short": "fail",
+   "z_cross": "fail",
+   "z_cet6": "fail",
+   "y_equal": "fail",
+   "y_cet4": "fail",
+   "y_ok": {
+    "pass": 3,
+    "warn": 1,
+    "fail": 0,
+    "eligible": true
+   },
+   "pass": true
+  },
+  "P3_cost": {
+   "W": 9600,
+   "Y": 30000,
+   "Z": -3000,
+   "pass": true
+  },
+  "P4_changes": {
+   "W": [
+    "shrink",
+    "subject",
+    "tuition"
+   ],
+   "Y": [
+    "dorm"
+   ],
+   "Z": [
+    "cancel",
+    "shrink"
+   ],
+   "pass": true
+  },
+  "P5_outcomes": {
+   "total": 9,
+   "dist": {
+    "上岸": 5,
+    "调剂": 3,
+    "二战": 1
+   },
+   "pct_sum": 100.0,
+   "empty_total": 0,
+   "pass": true
+  },
+  "P6_validation": {
+   "unknown": 404,
+   "bad_edu": 400,
+   "no_score": 400,
+   "no_param": 400,
+   "pass": true
+  },
+  "P7_source_levels": {
+   "programs": 3,
+   "changes": 6,
+   "pass": true
+  },
+  "P8_zero_impact": {
+   "index_identical": true,
+   "static_refs": [],
+   "pass": true
+  }
+ },
+ "pass": true,
+ "conclusion": "情报只做信息整理与规则自查：计算可复算、来源可追溯、不进入 AI 判定链路。"
+}

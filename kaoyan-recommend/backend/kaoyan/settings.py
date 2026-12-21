@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'rag.apps.RagConfig',
     'advisor.apps.AdvisorConfig',
     'contrib.apps.ContribConfig',
+    'planning.apps.PlanningConfig',
 ]
 
 MIDDLEWARE = [

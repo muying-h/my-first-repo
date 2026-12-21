@@ -46,6 +46,8 @@ kaoyan-recommend/
 │  ├─ recommend/         # 规则初筛引擎
 │  ├─ rag/               # 知识库检索与索引
 │  ├─ advisor/           # AI 顾问：原型、任务状态机、接口
+│  ├─ contrib/           # 论坛投稿/投币/同问/举报与审核台接口
+│  ├─ planning/          # 择校情报：资格体检/名额/成本/同分去向/简章变更（演示数据）
 │  ├─ docs_kb/           # 样例知识库文档
 │  └─ .env.example       # 环境变量示例
 ├─ frontend/
@@ -66,7 +68,7 @@ kaoyan-recommend/
 
 1. 检查 Python 与 Node.js（缺失时给出中文提示）；
 2. 首次运行创建 `.venv` 并安装 `backend/requirements.txt`（约 1—2 分钟）；
-3. 迁移数据库并导入示例院校（幂等，可重复执行）；
+3. 迁移数据库、导入示例院校与择校情报演示数据（幂等，可重复执行）；
 4. 自动创建演示审核员账号 `reviewer / Kaoyan@2026`（已有审核员则跳过）；
 5. `frontend/node_modules` 不存在时自动 `npm install`；
 6. 尝试启动 Ollama，并检查 `qwen2.5:0.5b` 是否已下载；
@@ -95,6 +97,7 @@ $env:KAOYAN_PYTHON = "D:\path\to\python.exe"
 cd backend
 python manage.py migrate
 python manage.py load_sample_data
+python manage.py load_planning_demo
 python manage.py ensure_reviewer
 python manage.py runserver 127.0.0.1:8000
 
@@ -153,6 +156,12 @@ ollama pull qwen2.5:0.5b
 | POST | `/api/advisor/tasks/<task_no>/save` | 保存人工修改稿 |
 | POST | `/api/advisor/tasks/<task_no>/handoff` | 转人工 |
 | POST | `/api/advisor/tasks/<task_no>/abandon` | 放弃结果 |
+| GET | `/api/planning/programs` | 择校情报可选院校专业列表 |
+| POST | `/api/planning/eligibility` | 报考资格体检（同等学力/毕业年限/四六级/跨考） |
+| GET | `/api/planning/quota` | 统考名额计算：总计划−推免−专项 |
+| GET | `/api/planning/cost` | 读研成本：三年净成本 |
+| GET | `/api/planning/outcomes` | 同分去向聚合（演示数据） |
+| GET | `/api/planning/changes` | 简章变更人话解释 |
 
 ## 数据与隐私
 
@@ -165,6 +174,7 @@ python manage.py advisor_cleanup --days 7
 ```
 
 - 院校数据可用 `python manage.py load_sample_data` 重复执行（幂等），不会产生重复记录。
+- 择校情报演示数据可用 `python manage.py load_planning_demo` 重复执行（幂等）；全部标为演示数据/官方公示（演示整理），不代表真实招生信息。
 
 ## 验证
 

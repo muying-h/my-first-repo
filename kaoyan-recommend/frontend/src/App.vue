@@ -10,6 +10,7 @@
         <nav class="nav">
           <router-link to="/" exact-active-class="active">首页</router-link>
           <router-link to="/universities" active-class="active">院校库</router-link>
+          <router-link to="/planning" active-class="active">择校情报</router-link>
           <router-link to="/profile" active-class="active">开始评估</router-link>
           <router-link to="/forum" active-class="active">论坛</router-link>
           <router-link to="/review" active-class="active">审核台</router-link>

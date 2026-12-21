@@ -137,6 +137,11 @@ if (-not $CheckOnly) {
         Fail '样例数据导入失败，请查看上面的错误信息。'
         exit 1
     }
+    # 择校情报演示数据（资格规则/名额/成本/简章变更/同分去向，幂等）
+    & $python manage.py load_planning_demo
+    if ($LASTEXITCODE -ne 0) {
+        Warn '择校情报演示数据未导入；可稍后执行：python manage.py load_planning_demo'
+    }
     # 审核台账号：首次自动建 reviewer / Kaoyan@2026，已有审核员则跳过
     & $python manage.py ensure_reviewer
     if ($LASTEXITCODE -ne 0) {
