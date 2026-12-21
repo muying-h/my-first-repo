@@ -31,7 +31,8 @@
 ## 快速开始（Windows）
 
 双击 `kaoyan-recommend/启动.bat`，脚本会依次检查 Python 与 Node.js、创建虚拟环境并安装依赖、
-迁移数据库、导入示例院校、自动安装前端依赖、尝试启动 Ollama，最后拉起后端（8000）与前端（5173）。
+迁移数据库、导入示例院校、自动创建演示审核员（`reviewer / Kaoyan@2026`）、自动安装前端依赖、
+尝试启动 Ollama，最后拉起后端（8000）与前端（5173）。审核台在 http://127.0.0.1:5173/review 。
 停止服务双击 `停止.bat`。
 
 只检查环境、不启动服务：
@@ -76,7 +77,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 | 能力 | 做法 | 边界 |
 | --- | --- | --- |
 | 投稿 | `POST /api/contrib/posts`，默认 `pending` | 审核通过才展示；不写具体分数 |
-| 审核 | Django admin 批量通过/驳回，记录 `review_note` | 无账号体系，只留昵称 |
+| 审核 | `/review` 审核台：管理员登录后通过/驳回，记录 `reviewed_by`、`reviewed_at`、`review_note` | 普通用户匿名；未登录 401、非 staff 403 |
 | 展示 | 结果页“相关经验（用户投稿·未参与本次判定）” | 投稿**不进入检索**，模型看不到 |
 | 防护 | 复用注入检测、PII 脱敏、按访客限流 | 正文里的手机号/邮箱入库前变占位符 |
 | 数据 | 3 条示例投稿（`contrib/migrations/0002_seed.py`） | 示例数据，非真实考生经验 |

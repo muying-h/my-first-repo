@@ -15,7 +15,7 @@
       <label>密码<input v-model="loginForm.password" type="password" autocomplete="current-password" /></label>
       <p v-if="tip" class="tip bad">{{ tip }}</p>
       <button class="primary" :disabled="busy">{{ busy ? '登录中…' : '登录' }}</button>
-      <p class="hint">首次使用请在后端执行：python manage.py create_reviewer 用户名 密码</p>
+      <p class="hint">演示账号 reviewer / Kaoyan@2026（首次启动自动创建）；如需修改，在后端执行：python manage.py create_reviewer 用户名 密码</p>
     </form>
 
     <template v-else>

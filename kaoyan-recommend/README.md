@@ -67,9 +67,12 @@ kaoyan-recommend/
 1. 检查 Python 与 Node.js（缺失时给出中文提示）；
 2. 首次运行创建 `.venv` 并安装 `backend/requirements.txt`（约 1—2 分钟）；
 3. 迁移数据库并导入示例院校（幂等，可重复执行）；
-4. `frontend/node_modules` 不存在时自动 `npm install`；
-5. 尝试启动 Ollama，并检查 `qwen2.5:0.5b` 是否已下载；
-6. 拉起 Django（8000）与 Vite（5173），6 秒后打开浏览器。
+4. 自动创建演示审核员账号 `reviewer / Kaoyan@2026`（已有审核员则跳过）；
+5. `frontend/node_modules` 不存在时自动 `npm install`；
+6. 尝试启动 Ollama，并检查 `qwen2.5:0.5b` 是否已下载；
+7. 拉起 Django（8000）与 Vite（5173），6 秒后打开浏览器。
+
+审核台地址 http://127.0.0.1:5173/review 。改账号或密码时手动执行 `python manage.py create_reviewer 用户名 密码`；普通用户逛论坛仍然匿名，不需要注册登录。
 
 停止服务：双击 **`停止.bat`**，或关闭新打开的两个命令行窗口。
 
@@ -92,6 +95,7 @@ $env:KAOYAN_PYTHON = "D:\path\to\python.exe"
 cd backend
 python manage.py migrate
 python manage.py load_sample_data
+python manage.py ensure_reviewer
 python manage.py runserver 127.0.0.1:8000
 
 # 2. 前端（另开一个终端）

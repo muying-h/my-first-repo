@@ -5,7 +5,8 @@
 # 只检查环境不启动：powershell -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 #
 # 首次运行会自动：创建 .venv → 安装后端依赖 → 迁移数据库 → 导入样例院校
-#                  → 安装前端依赖 → 拉起 Ollama / Django / Vite → 打开浏览器
+#                  → 创建演示审核员（reviewer / Kaoyan@2026）→ 安装前端依赖
+#                  → 拉起 Ollama / Django / Vite → 打开浏览器
 param([switch]$CheckOnly, [switch]$Stop)
 
 $ErrorActionPreference = 'Stop'
@@ -136,6 +137,11 @@ if (-not $CheckOnly) {
         Fail '样例数据导入失败，请查看上面的错误信息。'
         exit 1
     }
+    # 审核台账号：首次自动建 reviewer / Kaoyan@2026，已有审核员则跳过
+    & $python manage.py ensure_reviewer
+    if ($LASTEXITCODE -ne 0) {
+        Warn '演示审核员账号未自动创建；可稍后执行：python manage.py create_reviewer reviewer Kaoyan@2026'
+    }
     Pop-Location
 }
 
@@ -211,7 +217,8 @@ Start-Process 'http://127.0.0.1:5173'
 
 Write-Host ''
 Ok '已启动，浏览器将打开 http://127.0.0.1:5173'
-Write-Host '  前端  http://127.0.0.1:5173' -ForegroundColor DarkGray
-Write-Host '  后端  http://127.0.0.1:8000/api/universities/' -ForegroundColor DarkGray
+Write-Host '  前端    http://127.0.0.1:5173' -ForegroundColor DarkGray
+Write-Host '  审核台  http://127.0.0.1:5173/review（首次自动建账号 reviewer / Kaoyan@2026）' -ForegroundColor DarkGray
+Write-Host '  后端    http://127.0.0.1:8000/api/universities/' -ForegroundColor DarkGray
 Write-Host '  停止  关闭新打开的两个命令行窗口，或双击「停止.bat」' -ForegroundColor DarkGray
 Write-Host ''
