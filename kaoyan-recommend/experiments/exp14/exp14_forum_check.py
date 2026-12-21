@@ -18,6 +18,7 @@
   C15 意见台提交：校验、注入拦截、PII 脱敏
   C16 获币榜作者建议：昵称匹配标优先（未实名核验），非榜单不标
   C17 意见处理：未登录 401、驳回必填说明、采纳留痕并公开可见
+  C18 我的研币：投出按本机访客、收到按昵称，换访客/不填昵称归零
 
 用法（backend 目录）：
   ../.venv/Scripts/python.exe ../experiments/exp14/exp14_forum_check.py
@@ -219,6 +220,13 @@ def main():
                             {"status": "adopted", "note": "已排期：按地区筛选"}, format="json")
     r_fb_public = anon.get("/api/contrib/feedback")
 
+    # C18 我的研币：投出按本机访客、收到按昵称
+    r_me_1 = anon.get("/api/contrib/me/coins", {"nickname": "测试作者"},
+                      HTTP_X_VISITOR_ID="visitor-1")
+    r_me_anon = anon.get("/api/contrib/me/coins", HTTP_X_VISITOR_ID="visitor-1")
+    r_me_3 = anon.get("/api/contrib/me/coins", {"nickname": "测试作者"},
+                      HTTP_X_VISITOR_ID="visitor-3")
+
     r_logout = admin.post("/api/contrib/admin/logout", {}, format="json")
     r_after_logout = admin.get("/api/contrib/admin/posts")
     after = index_hash()
@@ -391,6 +399,22 @@ def main():
                             for x in r_fb_public.data.get("results", []))
                     and all("nickname" not in x
                             for x in r_fb_public.data.get("results", [])),
+        },
+        "C18_my_coins": {
+            "visitor1": {"given": r_me_1.data.get("given"),
+                         "received": r_me_1.data.get("received"),
+                         "top_rank": r_me_1.data.get("top_rank")},
+            "anon_nick": {"given": r_me_anon.data.get("given"),
+                          "received": r_me_anon.data.get("received")},
+            "visitor3": {"given": r_me_3.data.get("given"),
+                         "received": r_me_3.data.get("received")},
+            "pass": r_me_1.data.get("given") == 1
+                    and r_me_1.data.get("received") == 2
+                    and isinstance(r_me_1.data.get("top_rank"), int)
+                    and r_me_anon.data.get("given") == 1
+                    and r_me_anon.data.get("received") == 0
+                    and r_me_3.data.get("given") == 0
+                    and r_me_3.data.get("received") == 2,
         },
         "C6_submit_guards": {
             "injection_status": r_inject.status_code,

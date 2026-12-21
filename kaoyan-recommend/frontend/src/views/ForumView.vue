@@ -103,6 +103,22 @@
           </li>
         </ol>
         <p v-if="!board.length" class="hint">还没有人获得投币。</p>
+
+        <div class="me">
+          <h3>我的研币</h3>
+          <p class="hint">无账号体系：投出按本机统计，收到按投稿昵称统计。</p>
+          <label class="me-nick">我的投稿昵称
+            <input v-model="myNick" maxlength="30" placeholder="填投稿时用的昵称"
+              @keyup.enter="saveMyNick" />
+          </label>
+          <button class="ghost small" @click="saveMyNick">查看我的研币</button>
+          <div class="me-stats">
+            <div><b>{{ me.given }}</b><span>我投出的币</span></div>
+            <div><b>{{ me.received }}</b><span>我收到的币</span></div>
+          </div>
+          <p v-if="me.top_rank" class="hint">当前获币榜第 {{ me.top_rank }} 名 · {{ me.posts }} 篇过审投稿</p>
+          <p v-else-if="myNick" class="hint">{{ me.posts }} 篇过审投稿</p>
+        </div>
       </aside>
     </div>
   </section>
@@ -110,7 +126,7 @@
 
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
-import { coinPost, fetchContribPosts, fetchLeaderboard, reportPost, sameQuestionPost, submitContribPost } from '../contrib'
+import { coinPost, fetchContribPosts, fetchLeaderboard, fetchMyCoins, reportPost, sameQuestionPost, submitContribPost } from '../contrib'
 import { errMsg } from '../api'
 
 const tabs = [
@@ -132,6 +148,8 @@ const tip = ref('')
 const tipBad = ref(false)
 const voted = reactive({})
 const asked = reactive({})
+const myNick = ref('')
+const me = reactive({ given: 0, received: 0, posts: 0, top_rank: null })
 const reportId = ref(null)
 const reportBusy = ref(false)
 const reportForm = reactive({ reason: 'spam', detail: '' })
@@ -173,6 +191,19 @@ async function loadBoard() {
   board.value = b.results || []
 }
 
+async function loadMe() {
+  try {
+    const r = await fetchMyCoins(myNick.value.trim())
+    Object.assign(me, { given: r.given, received: r.received, posts: r.posts, top_rank: r.top_rank })
+  } catch (e) { /* 统计失败不影响浏览 */ }
+}
+
+function saveMyNick() {
+  myNick.value = myNick.value.trim()
+  localStorage.setItem('kyd:nickname', myNick.value)
+  loadMe()
+}
+
 async function load() {
   error.value = ''
   try {
@@ -188,6 +219,7 @@ async function load() {
       if (p.asked) asked[p.id] = true
     }
     await loadBoard()
+    await loadMe()
   } catch (e) {
     error.value = errMsg(e, '加载失败，请确认后端已启动')
   }
@@ -258,6 +290,11 @@ async function submit() {
     tipBad.value = false
     form.title = ''
     form.body = ''
+    if (form.nickname.trim()) {
+      myNick.value = form.nickname.trim()
+      localStorage.setItem('kyd:nickname', myNick.value)
+      await loadMe()
+    }
   } catch (e) {
     tip.value = errMsg(e, '提交失败，请稍后再试')
     tipBad.value = true
@@ -268,6 +305,7 @@ async function submit() {
 
 onMounted(() => {
   readVoted()
+  myNick.value = localStorage.getItem('kyd:nickname') || ''
   load()
 })
 </script>
@@ -342,6 +380,14 @@ textarea { resize: vertical; }
 .side h3 { margin: 0 0 6px; font-size: 15px; color: #0f3d3e; }
 .hint { font-size: 11px; color: #8a938d; margin: 0 0 10px; line-height: 1.6; }
 .side ol { list-style: none; padding: 0; margin: 0; }
+.me { margin-top: 18px; padding-top: 14px; border-top: 1px solid #eef2ef; }
+.me h3 { margin: 0 0 6px; font-size: 15px; color: #0f3d3e; }
+.me-nick { margin-top: 8px; }
+.me .ghost.small { margin-top: 8px; padding: 6px 12px; font-size: 12px; }
+.me-stats { display: flex; gap: 10px; margin-top: 12px; }
+.me-stats div { flex: 1; background: #f6f8f7; border-radius: 6px; padding: 8px 10px; }
+.me-stats b { display: block; font-size: 20px; color: #0f3d3e; font-variant-numeric: tabular-nums; }
+.me-stats span { font-size: 11px; color: #8a938d; }
 .side li { display: flex; align-items: baseline; gap: 8px; padding: 7px 0;
   border-top: 1px dashed #eceeed; font-size: 13px; }
 .rank { width: 18px; color: #b4451f; font-variant-numeric: tabular-nums; }

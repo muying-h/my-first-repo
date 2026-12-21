@@ -38,13 +38,13 @@
   "C7_search": {
    "hit": 2,
    "hit_ids": [
-    15,
+    25,
     1
    ],
    "miss": 0,
    "tag_total": 1,
    "tag_ids": [
-    15
+    25
    ],
    "pass": true
   },
@@ -89,7 +89,7 @@
     "asks": 2
    },
    "pending": 404,
-   "top_id": 18,
+   "top_id": 28,
    "top_asks": 2,
    "visitor1_asked": true,
    "visitor3_asked": false,
@@ -147,6 +147,22 @@
    "handled_by": "exp14_admin",
    "public_count": 1,
    "public_has_content": true,
+   "pass": true
+  },
+  "C18_my_coins": {
+   "visitor1": {
+    "given": 1,
+    "received": 2,
+    "top_rank": 1
+   },
+   "anon_nick": {
+    "given": 1,
+    "received": 0
+   },
+   "visitor3": {
+    "given": 0,
+    "received": 2
+   },
    "pass": true
   },
   "C6_submit_guards": {

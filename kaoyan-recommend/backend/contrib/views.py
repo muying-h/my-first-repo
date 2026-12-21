@@ -272,6 +272,33 @@ class Leaderboard(APIView):
         return Response({"count": len(data), "results": data})
 
 
+class MyCoins(APIView):
+    """我的研币：投出按本机访客标识统计，收到按昵称统计（无账号体系）。"""
+
+    def get(self, request):
+        visitor = _visitor(request)
+        given = Coin.objects.filter(visitor_id=visitor).count()
+        nick = (request.query_params.get("nickname") or "").strip()[:MAX_NICK]
+        received, posts, rank = 0, 0, None
+        if nick:
+            row = (Post.objects.filter(status=Post.STATUS_APPROVED, nickname=nick)
+                   .aggregate(coins=Sum("coins"), posts=Count("id")))
+            received = row["coins"] or 0
+            posts = row["posts"] or 0
+            for item in _top_contributors(10):
+                if item["nickname"] == nick:
+                    rank = item["rank"]
+                    break
+        return Response({
+            "given": given,
+            "nickname": nick,
+            "received": received,
+            "posts": posts,
+            "top_rank": rank,
+            "note": "无账号体系：投出按本机访客标识统计，收到按投稿昵称统计；换浏览器或改昵称会变化",
+        })
+
+
 def _feedback_row(f):
     return {
         "id": f.id, "category": f.category, "category_label": f.get_category_display(),

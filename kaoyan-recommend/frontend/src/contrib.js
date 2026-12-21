@@ -21,6 +21,11 @@ export function fetchLeaderboard() {
   return http.get('/contrib/leaderboard').then((r) => r.data)
 }
 
+export function fetchMyCoins(nickname = '') {
+  const params = nickname ? { nickname } : {}
+  return http.get('/contrib/me/coins', { params }).then((r) => r.data)
+}
+
 // 同问：每人每帖 1 次，只聚合展示
 export function sameQuestionPost(id) {
   return http.post(`/contrib/posts/${id}/same-question`).then((r) => r.data)

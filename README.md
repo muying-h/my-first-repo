@@ -60,7 +60,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 | 经验库零影响 | 索引哈希一致、金丝雀命中 0、判定字段零差异 | [exp13](kaoyan-recommend/experiments/exp13/README.md) |
 | 规则层穷举 | 3 校 × 250–400 每一分，453/453 通过（单调、完备、跨校可比） | `exp13_rule_properties.py` |
 | 假资料认输 | 伪造简章让结论从保底降为稳妥，五类校验查不出“资料是假的” | `exp13_false_source.py` |
-| 论坛与投币 | 17/17：投币/同问去重、举报脱敏与管理员处置、驳回退币并结案、审核员不能投稿、意见台提交/优先标记/管理员处理、关键词搜索、管理员登录与审核留痕、索引哈希不变、投稿仍是注入+脱敏 | [exp14](kaoyan-recommend/experiments/exp14/README.md) |
+| 论坛与投币 | 18/18：投币/同问去重、举报脱敏与管理员处置、驳回退币并结案、审核员不能投稿、意见台提交/优先标记/管理员处理、我的研币（投出按本机/收到按昵称）、关键词搜索、管理员登录与审核留痕、索引哈希不变、投稿仍是注入+脱敏 | [exp14](kaoyan-recommend/experiments/exp14/README.md) |
 | 择校情报 | 8/8：统考名额 = 总计划−推免−专项、资格体检四类规则、三年净成本、简章变更人话解释、同分去向聚合、来源分层、输入校验、知识库索引零影响 | [exp15](kaoyan-recommend/experiments/exp15/README.md) |
 
 结果页会把每条结论的“不确定性画像”和“结论在什么情况下失效”一起展示，

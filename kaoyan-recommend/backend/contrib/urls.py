@@ -8,6 +8,7 @@ urlpatterns = [
     path("contrib/posts/<int:pk>/same-question", views.PostSameQuestion.as_view()),
     path("contrib/posts/<int:pk>/report", views.PostReport.as_view()),
     path("contrib/leaderboard", views.Leaderboard.as_view()),
+    path("contrib/me/coins", views.MyCoins.as_view()),
     path("contrib/feedback", views.FeedbackCollection.as_view()),
     path("contrib/admin/login", views.AdminLogin.as_view()),
     path("contrib/admin/logout", views.AdminLogout.as_view()),
