@@ -5,9 +5,13 @@
 """
 import logging
 
+from django.contrib.auth import authenticate
+from django.core.cache import cache
 from django.db import IntegrityError
 from django.db.models import Count, F, Q, Sum
 from rest_framework import status
+from rest_framework.authentication import TokenAuthentication
+from rest_framework.authtoken.models import Token
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -173,3 +177,130 @@ class Leaderboard(APIView):
         data = [{"nickname": r["nickname"] or "匿名同学",
                  "coins": r["coins"], "posts": r["posts"]} for r in rows]
         return Response({"count": len(data), "results": data})
+
+
+# ---------------- 审核台：管理员登录与审核 ----------------
+# 普通用户仍然匿名（访客标识），只有审核需要账号：审核动作必须能追到具体的人。
+# 认证用 DRF Token：登录成功发 token，前端放 localStorage，请求带 Authorization: Token xxx。
+LOGIN_LIMIT = 10
+
+
+class AdminLogin(APIView):
+    authentication_classes = []
+
+    def post(self, request):
+        ip = request.META.get("REMOTE_ADDR") or "unknown"
+        key = "contrib:login:%s" % ip
+        if cache.add(key, 1, 60):
+            count = 1
+        else:
+            try:
+                count = cache.incr(key)
+            except ValueError:
+                cache.set(key, 1, 60)
+                count = 1
+        if count > LOGIN_LIMIT:
+            return Response({"code": "RATE_LIMITED",
+                             "message": "登录尝试过于频繁，请稍后再试"},
+                            status=status.HTTP_429_TOO_MANY_REQUESTS)
+
+        data = request.data if isinstance(request.data, dict) else {}
+        username = str(data.get("username") or "").strip()
+        password = str(data.get("password") or "")
+        user = authenticate(request, username=username, password=password)
+        if user is None:
+            logger.warning("contrib admin login failed user=%s ip=%s", username, ip)
+            return Response({"code": "LOGIN_FAILED",
+                             "message": "用户名或密码不正确"},
+                            status=status.HTTP_401_UNAUTHORIZED)
+        if not user.is_staff:
+            return Response({"code": "FORBIDDEN",
+                             "message": "该账号没有审核权限"},
+                            status=status.HTTP_403_FORBIDDEN)
+        token, _ = Token.objects.get_or_create(user=user)
+        logger.info("contrib admin login user=%s ip=%s", user.get_username(), ip)
+        return Response({"token": token.key, "username": user.get_username()})
+
+
+def _admin_error(request):
+    if not request.user or not request.user.is_authenticated:
+        return Response({"code": "UNAUTHENTICATED",
+                         "message": "请先登录管理员账号"},
+                        status=status.HTTP_401_UNAUTHORIZED)
+    if not request.user.is_staff:
+        return Response({"code": "FORBIDDEN", "message": "该账号没有审核权限"},
+                        status=status.HTTP_403_FORBIDDEN)
+    return None
+
+
+def _admin_row(p):
+    return {
+        "id": p.id, "university": p.university, "major": p.major,
+        "category": p.category, "category_label": p.get_category_display(),
+        "title": p.title, "body": p.body,
+        "nickname": p.nickname or "匿名同学",
+        "status": p.status, "status_label": p.get_status_display(),
+        "review_note": p.review_note, "reviewed_by": p.reviewed_by,
+        "coins": p.coins,
+        "created_at": p.created_at.strftime("%Y-%m-%d %H:%M"),
+        "reviewed_at": (p.reviewed_at.strftime("%Y-%m-%d %H:%M")
+                        if p.reviewed_at else ""),
+    }
+
+
+class AdminLogout(APIView):
+    authentication_classes = [TokenAuthentication]
+
+    def post(self, request):
+        if request.user and request.user.is_authenticated:
+            Token.objects.filter(user=request.user).delete()
+        return Response({"message": "已退出登录"})
+
+
+class AdminPosts(APIView):
+    authentication_classes = [TokenAuthentication]
+
+    def get(self, request):
+        err = _admin_error(request)
+        if err:
+            return err
+        wanted = (request.query_params.get("status") or Post.STATUS_PENDING).strip()
+        qs = Post.objects.all()
+        if wanted in dict(Post.STATUS_CHOICES):
+            qs = qs.filter(status=wanted)
+        rows = [_admin_row(p) for p in qs[:50]]
+        counts = {key: Post.objects.filter(status=key).count()
+                  for key in dict(Post.STATUS_CHOICES)}
+        return Response({"count": len(rows), "counts": counts, "results": rows})
+
+
+class AdminReview(APIView):
+    authentication_classes = [TokenAuthentication]
+
+    def post(self, request, pk):
+        err = _admin_error(request)
+        if err:
+            return err
+        post = Post.objects.filter(pk=pk).first()
+        if not post:
+            return Response({"code": "NOT_FOUND", "message": "投稿不存在"},
+                            status=status.HTTP_404_NOT_FOUND)
+        data = request.data if isinstance(request.data, dict) else {}
+        action = str(data.get("action") or "").strip()
+        note = str(data.get("note") or "").strip()[:200]
+        reviewer = request.user.get_username()
+        if action == "approve":
+            service.approve(post, note=note, reviewer=reviewer)
+        elif action == "reject":
+            if not note:
+                return Response({"code": "VALIDATION_ERROR",
+                                 "message": "驳回请填写原因"},
+                                status=status.HTTP_400_BAD_REQUEST)
+            service.reject(post, note=note, reviewer=reviewer)
+        else:
+            return Response({"code": "VALIDATION_ERROR",
+                             "message": "action 只能是 approve 或 reject"},
+                            status=status.HTTP_400_BAD_REQUEST)
+        logger.info("contrib review id=%s action=%s reviewer=%s",
+                    post.id, action, reviewer)
+        return Response(_admin_row(post))

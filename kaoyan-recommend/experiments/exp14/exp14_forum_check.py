@@ -28,6 +28,8 @@ django.setup()
 
 from rest_framework.test import APIClient  # noqa: E402
 
+from django.contrib.auth import get_user_model  # noqa: E402
+
 from contrib.models import Coin, Post  # noqa: E402
 
 INDEX_DIR = os.path.join(BACKEND, "rag_index")
@@ -88,6 +90,37 @@ def main():
     # C8 已投状态由服务端返回
     r_v1 = c.get("/api/contrib/posts", {"q": TAG}, HTTP_X_VISITOR_ID="visitor-1")
     r_v3 = c.get("/api/contrib/posts", {"q": TAG}, HTTP_X_VISITOR_ID="visitor-3")
+
+    # C9/C10 管理员登录与审核：未登录不可审、非 staff 不可审、审核留痕、驳回必填原因
+    User = get_user_model()
+    User.objects.filter(username__in=["exp14_admin", "exp14_user"]).delete()
+    User.objects.create_user("exp14_admin", password="Exp14-pass-2026", is_staff=True)
+    User.objects.create_user("exp14_user", password="Exp14-pass-2026")
+    anon = APIClient(HTTP_HOST="127.0.0.1")
+    r_unauth = anon.get("/api/contrib/admin/posts")
+    r_bad = anon.post("/api/contrib/admin/login",
+                      {"username": "exp14_admin", "password": "wrong"}, format="json")
+    r_user = anon.post("/api/contrib/admin/login",
+                       {"username": "exp14_user", "password": "Exp14-pass-2026"},
+                       format="json")
+    r_login = anon.post("/api/contrib/admin/login",
+                        {"username": "exp14_admin", "password": "Exp14-pass-2026"},
+                        format="json")
+    tok = r_login.data.get("token") if r_login.status_code == 200 else ""
+    admin = APIClient(HTTP_HOST="127.0.0.1", HTTP_AUTHORIZATION="Token %s" % tok)
+    r_pending = admin.get("/api/contrib/admin/posts")
+    r_approve = admin.post("/api/contrib/admin/posts/%d/review" % pending.id,
+                           {"action": "approve", "note": "内容合规"}, format="json")
+    r_pub = anon.get("/api/contrib/posts", {"q": TAG + "-待审"})
+    pending2 = Post.objects.create(title=TAG + "-待驳回", body="不合规内容",
+                                   status=Post.STATUS_PENDING)
+    r_reject_nonote = admin.post("/api/contrib/admin/posts/%d/review" % pending2.id,
+                                 {"action": "reject"}, format="json")
+    r_reject = admin.post("/api/contrib/admin/posts/%d/review" % pending2.id,
+                          {"action": "reject", "note": "含广告"}, format="json")
+    r_pub2 = anon.get("/api/contrib/posts", {"q": TAG + "-待驳回"})
+    r_logout = admin.post("/api/contrib/admin/logout", {}, format="json")
+    r_after_logout = admin.get("/api/contrib/admin/posts")
     after = index_hash()
 
     checks = {
@@ -127,6 +160,32 @@ def main():
             "pass": [x["voted"] for x in r_v1.data.get("results", [])] == [True]
                     and [x["voted"] for x in r_v3.data.get("results", [])] == [False],
         },
+        "C9_admin_auth": {
+            "unauth": r_unauth.status_code,
+            "wrong_password": r_bad.status_code,
+            "non_staff": r_user.status_code,
+            "login": r_login.status_code,
+            "after_logout": r_after_logout.status_code,
+            "pass": r_unauth.status_code == 401 and r_bad.status_code == 401
+                    and r_user.status_code == 403 and r_login.status_code == 200
+                    and bool(tok) and r_after_logout.status_code == 401,
+        },
+        "C10_admin_review": {
+            "pending_listed": pending.id in [x["id"] for x in r_pending.data.get("results", [])],
+            "approve_status": r_approve.data.get("status"),
+            "reviewed_by": r_approve.data.get("reviewed_by"),
+            "public_after_approve": r_pub.data.get("total"),
+            "reject_without_note": r_reject_nonote.status_code,
+            "reject_status": r_reject.data.get("status"),
+            "public_after_reject": r_pub2.data.get("total"),
+            "pass": pending.id in [x["id"] for x in r_pending.data.get("results", [])]
+                    and r_approve.data.get("status") == "approved"
+                    and r_approve.data.get("reviewed_by") == "exp14_admin"
+                    and r_pub.data.get("total") == 1
+                    and r_reject_nonote.status_code == 400
+                    and r_reject.data.get("status") == "rejected"
+                    and r_pub2.data.get("total") == 0,
+        },
         "C6_submit_guards": {
             "injection_status": r_inject.status_code,
             "redacted": r_ok.data.get("redacted"),
@@ -145,6 +204,7 @@ def main():
     }
 
     Post.objects.filter(title__startswith=TAG).delete()
+    get_user_model().objects.filter(username__in=["exp14_admin", "exp14_user"]).delete()
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

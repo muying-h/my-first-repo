@@ -25,17 +25,19 @@ def related_posts(university, major, limit=3):
     } for p in rows]
 
 
-def approve(post, note=""):
+def approve(post, note="", reviewer=""):
     post.status = Post.STATUS_APPROVED
     post.review_note = note
+    post.reviewed_by = reviewer
     post.reviewed_at = timezone.now()
-    post.save(update_fields=["status", "review_note", "reviewed_at"])
+    post.save(update_fields=["status", "review_note", "reviewed_by", "reviewed_at"])
     return post
 
 
-def reject(post, note=""):
+def reject(post, note="", reviewer=""):
     post.status = Post.STATUS_REJECTED
     post.review_note = note
+    post.reviewed_by = reviewer
     post.reviewed_at = timezone.now()
-    post.save(update_fields=["status", "review_note", "reviewed_at"])
+    post.save(update_fields=["status", "review_note", "reviewed_by", "reviewed_at"])
     return post

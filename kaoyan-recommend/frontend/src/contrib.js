@@ -17,3 +17,36 @@ export function coinPost(id) {
 export function fetchLeaderboard() {
   return http.get('/contrib/leaderboard').then((r) => r.data)
 }
+
+// ---- 审核台：管理员登录（Token 认证）与审核 ----
+const TOKEN_KEY = 'kyd:admin_token'
+
+export function getAdminToken() {
+  return localStorage.getItem(TOKEN_KEY) || ''
+}
+
+export function setAdminToken(token) {
+  if (token) localStorage.setItem(TOKEN_KEY, token)
+  else localStorage.removeItem(TOKEN_KEY)
+}
+
+function authHeaders() {
+  const t = getAdminToken()
+  return t ? { Authorization: `Token ${t}` } : {}
+}
+
+export function adminLogin(username, password) {
+  return http.post('/contrib/admin/login', { username, password }).then((r) => r.data)
+}
+
+export function adminLogout() {
+  return http.post('/contrib/admin/logout', {}, { headers: authHeaders() }).then((r) => r.data)
+}
+
+export function fetchAdminPosts(status = 'pending') {
+  return http.get('/contrib/admin/posts', { params: { status }, headers: authHeaders() }).then((r) => r.data)
+}
+
+export function reviewPost(id, action, note = '') {
+  return http.post(`/contrib/admin/posts/${id}/review`, { action, note }, { headers: authHeaders() }).then((r) => r.data)
+}

@@ -43,6 +43,8 @@ class Post(models.Model):
     status = models.CharField(max_length=12, choices=STATUS_CHOICES,
                               default=STATUS_PENDING, verbose_name="状态")
     review_note = models.CharField(max_length=200, blank=True, verbose_name="审核意见")
+    reviewed_by = models.CharField(max_length=64, blank=True, default="",
+                                   verbose_name="审核人")
     created_at = models.DateTimeField(auto_now_add=True)
     reviewed_at = models.DateTimeField(null=True, blank=True)
 
