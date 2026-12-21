@@ -137,3 +137,48 @@ class Report(models.Model):
 
     def __str__(self):
         return "report(%s,%s,%s)" % (self.post_id, self.reason, self.status)
+
+
+class Feedback(models.Model):
+    """意见台：匿名收集用户建议，由管理员在审核台标记已阅/已采纳/不采纳。
+
+    获币榜作者的建议会按昵称匹配打上“优先”标记（仅昵称匹配，未实名核验），
+    只用于产品迭代排序，不产生任何特权，也不进入 AI 判定链路。
+    """
+
+    CATEGORY_CHOICES = [
+        ("feature", "功能建议"),
+        ("content", "内容治理"),
+        ("ux", "体验问题"),
+        ("other", "其他"),
+    ]
+    STATUS_NEW = "new"
+    STATUS_READ = "read"
+    STATUS_ADOPTED = "adopted"
+    STATUS_REJECTED = "rejected"
+    STATUS_CHOICES = [
+        (STATUS_NEW, "待处理"),
+        (STATUS_READ, "已阅"),
+        (STATUS_ADOPTED, "已采纳"),
+        (STATUS_REJECTED, "不采纳"),
+    ]
+
+    category = models.CharField(max_length=12, choices=CATEGORY_CHOICES,
+                                default="feature", verbose_name="分类")
+    content = models.TextField(max_length=1000, verbose_name="建议内容")
+    nickname = models.CharField(max_length=30, blank=True, verbose_name="昵称")
+    from_top = models.BooleanField(default=False, verbose_name="获币榜作者建议")
+    top_rank = models.IntegerField(null=True, blank=True, verbose_name="提交时榜单名次")
+    status = models.CharField(max_length=12, choices=STATUS_CHOICES,
+                              default=STATUS_NEW, verbose_name="处理状态")
+    admin_note = models.CharField(max_length=200, blank=True, verbose_name="处理说明")
+    handled_by = models.CharField(max_length=64, blank=True, default="",
+                                  verbose_name="处理人")
+    created_at = models.DateTimeField(auto_now_add=True)
+    handled_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return "feedback(%s,%s,%s)" % (self.category, self.status, self.from_top)

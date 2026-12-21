@@ -63,3 +63,21 @@ export function fetchAdminPosts(status = 'pending') {
 export function reviewPost(id, action, note = '') {
   return http.post(`/contrib/admin/posts/${id}/review`, { action, note }, { headers: authHeaders() }).then((r) => r.data)
 }
+
+// ---- 意见台：匿名提交建议；获币榜作者昵称匹配会标优先（未实名核验） ----
+export function submitFeedback(payload) {
+  return http.post('/contrib/feedback', payload).then((r) => r.data)
+}
+
+export function fetchAdoptedFeedback() {
+  return http.get('/contrib/feedback').then((r) => r.data)
+}
+
+export function fetchAdminFeedback(status = '') {
+  const params = status ? { status } : {}
+  return http.get('/contrib/admin/feedback', { params, headers: authHeaders() }).then((r) => r.data)
+}
+
+export function handleFeedback(id, status, note = '') {
+  return http.post(`/contrib/admin/feedback/${id}/handle`, { status, note }, { headers: authHeaders() }).then((r) => r.data)
+}

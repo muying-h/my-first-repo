@@ -38,13 +38,13 @@
   "C7_search": {
    "hit": 2,
    "hit_ids": [
-    10,
+    15,
     1
    ],
    "miss": 0,
    "tag_total": 1,
    "tag_ids": [
-    10
+    15
    ],
    "pass": true
   },
@@ -89,7 +89,7 @@
     "asks": 2
    },
    "pending": 404,
-   "top_id": 13,
+   "top_id": 18,
    "top_asks": 2,
    "visitor1_asked": true,
    "visitor3_asked": false,
@@ -123,6 +123,30 @@
    "admin_post_status": 403,
    "admin_post_code": "FORBIDDEN",
    "anonymous_post_status": 201,
+   "pass": true
+  },
+  "C15_feedback_submit": {
+   "status": 201,
+   "redacted": true,
+   "injection": 400,
+   "empty": 400,
+   "bad_category": 400,
+   "pass": true
+  },
+  "C16_feedback_top_flag": {
+   "from_top": true,
+   "top_rank": 1,
+   "non_top": false,
+   "pass": true
+  },
+  "C17_feedback_admin": {
+   "unauth": 401,
+   "admin_total": 2,
+   "reject_without_note": 400,
+   "adopt_status": "adopted",
+   "handled_by": "exp14_admin",
+   "public_count": 1,
+   "public_has_content": true,
    "pass": true
   },
   "C6_submit_guards": {

@@ -13,6 +13,7 @@
           <router-link to="/planning" active-class="active">择校情报</router-link>
           <router-link to="/profile" active-class="active">开始评估</router-link>
           <router-link to="/forum" active-class="active">论坛</router-link>
+          <router-link to="/feedback" active-class="active">意见台</router-link>
           <router-link to="/review" active-class="active">审核台</router-link>
           <router-link to="/history" active-class="active">我的记录</router-link>
         </nav>

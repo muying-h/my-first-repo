@@ -9,6 +9,7 @@ from django.contrib.auth import authenticate
 from django.core.cache import cache
 from django.db import IntegrityError
 from django.db.models import Count, F, Q, Sum
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.authtoken.models import Token
@@ -19,7 +20,7 @@ from advisor import security
 from advisor.services import RateLimited, check_rate_limit
 
 from . import service
-from .models import Coin, Post, Report, SameQuestion
+from .models import Coin, Feedback, Post, Report, SameQuestion
 
 logger = logging.getLogger("advisor")
 
@@ -250,18 +251,93 @@ class PostReport(APIView):
         })
 
 
+def _top_contributors(limit=10):
+    """获币榜前 N：按昵称聚合（无账号体系），只展示，不产生特权。"""
+    rows = (Post.objects.filter(status=Post.STATUS_APPROVED)
+            .exclude(nickname="")
+            .values("nickname")
+            .annotate(coins=Sum("coins"), posts=Count("id"))
+            .filter(coins__gt=0)
+            .order_by("-coins", "-posts")[:limit])
+    return [{"rank": i + 1, "nickname": r["nickname"],
+             "coins": r["coins"], "posts": r["posts"]} for i, r in enumerate(rows)]
+
+
 class Leaderboard(APIView):
     """获币榜：按昵称聚合（无账号体系），只展示经验值，不产生任何特权。"""
 
     def get(self, request):
-        rows = (Post.objects.filter(status=Post.STATUS_APPROVED)
-                .values("nickname")
-                .annotate(coins=Sum("coins"), posts=Count("id"))
-                .filter(coins__gt=0)
-                .order_by("-coins", "-posts")[:10])
-        data = [{"nickname": r["nickname"] or "匿名同学",
-                 "coins": r["coins"], "posts": r["posts"]} for r in rows]
+        data = [{"nickname": r["nickname"], "coins": r["coins"], "posts": r["posts"]}
+                for r in _top_contributors(10)]
         return Response({"count": len(data), "results": data})
+
+
+def _feedback_row(f):
+    return {
+        "id": f.id, "category": f.category, "category_label": f.get_category_display(),
+        "content": f.content, "nickname": f.nickname or "匿名同学",
+        "from_top": f.from_top, "top_rank": f.top_rank,
+        "status": f.status, "status_label": f.get_status_display(),
+        "admin_note": f.admin_note, "handled_by": f.handled_by,
+        "created_at": f.created_at.strftime("%Y-%m-%d %H:%M"),
+        "handled_at": f.handled_at.strftime("%Y-%m-%d %H:%M") if f.handled_at else "",
+    }
+
+
+class FeedbackCollection(APIView):
+    """意见台：匿名提交建议；公开只展示“已采纳”的建议，形成闭环。"""
+
+    def get(self, request):
+        rows = [{"id": f.id, "category": f.category,
+                 "category_label": f.get_category_display(),
+                 "content": f.content, "admin_note": f.admin_note,
+                 "handled_at": f.handled_at.strftime("%Y-%m-%d") if f.handled_at else ""}
+                for f in Feedback.objects.filter(status=Feedback.STATUS_ADOPTED)[:20]]
+        return Response({"count": len(rows), "results": rows})
+
+    def post(self, request):
+        resp = _limited(request)
+        if resp:
+            return resp
+        data = request.data if isinstance(request.data, dict) else {}
+        category = str(data.get("category") or Feedback.CATEGORY_CHOICES[0][0]).strip()
+        content = str(data.get("content") or "").strip()
+        nick = str(data.get("nickname") or "").strip()
+        if category not in dict(Feedback.CATEGORY_CHOICES):
+            return Response({"code": "VALIDATION_ERROR", "message": "建议分类不合法"},
+                            status=status.HTTP_400_BAD_REQUEST)
+        if not content or len(content) > 1000:
+            return Response({"code": "VALIDATION_ERROR", "message": "建议内容需为 1–1000 字"},
+                            status=status.HTTP_400_BAD_REQUEST)
+        if len(nick) > MAX_NICK:
+            return Response({"code": "VALIDATION_ERROR",
+                             "message": "昵称最多 %d 字" % MAX_NICK},
+                            status=status.HTTP_400_BAD_REQUEST)
+        hit = security.detect_injection(content + " " + nick)
+        if hit.get("hit"):
+            return Response({"code": "PROMPT_INJECTION",
+                             "message": "建议内容包含可疑指令，已拒绝"},
+                            status=status.HTTP_400_BAD_REQUEST)
+        content, stats = security.redact_with_stats(content)
+        if nick:
+            nick, _ = security.redact_with_stats(nick)
+        from_top, top_rank = False, None
+        if nick:
+            for row in _top_contributors(10):
+                if row["nickname"] == nick:
+                    from_top, top_rank = True, row["rank"]
+                    break
+        fb = Feedback.objects.create(
+            category=category, content=content, nickname=nick,
+            from_top=from_top, top_rank=top_rank)
+        logger.info("contrib feedback id=%s from_top=%s rank=%s redacted=%s",
+                    fb.id, from_top, top_rank, stats)
+        msg = "建议已提交，管理员会在审核台查看"
+        if from_top:
+            msg += "；已标记为获币榜作者优先建议（仅昵称匹配，未实名核验）"
+        return Response({"id": fb.id, "status": fb.status, "from_top": from_top,
+                         "top_rank": top_rank, "message": msg, "redacted": stats},
+                        status=status.HTTP_201_CREATED)
 
 
 # ---------------- 审核台：管理员登录与审核 ----------------
@@ -397,3 +473,57 @@ class AdminReview(APIView):
         logger.info("contrib review id=%s action=%s reviewer=%s",
                     post.id, action, reviewer)
         return Response(_admin_row(post))
+
+
+class AdminFeedback(APIView):
+    """审核台 · 意见台：管理员查看用户建议与处理留痕。"""
+
+    authentication_classes = [TokenAuthentication]
+
+    def get(self, request):
+        err = _admin_error(request)
+        if err:
+            return err
+        wanted = (request.query_params.get("status") or "").strip()
+        qs = Feedback.objects.all()
+        if wanted in dict(Feedback.STATUS_CHOICES):
+            qs = qs.filter(status=wanted)
+        rows = [_feedback_row(f) for f in qs[:50]]
+        counts = {key: Feedback.objects.filter(status=key).count()
+                  for key in dict(Feedback.STATUS_CHOICES)}
+        counts["total"] = Feedback.objects.count()
+        return Response({"count": len(rows), "counts": counts, "results": rows})
+
+
+class AdminFeedbackHandle(APIView):
+    """审核台 · 意见台：标记已阅/已采纳/不采纳，记录处理人、时间与说明。"""
+
+    authentication_classes = [TokenAuthentication]
+
+    def post(self, request, pk):
+        err = _admin_error(request)
+        if err:
+            return err
+        fb = Feedback.objects.filter(pk=pk).first()
+        if not fb:
+            return Response({"code": "NOT_FOUND", "message": "建议不存在"},
+                            status=status.HTTP_404_NOT_FOUND)
+        data = request.data if isinstance(request.data, dict) else {}
+        new_status = str(data.get("status") or "").strip()
+        note = str(data.get("note") or "").strip()[:200]
+        if new_status not in dict(Feedback.STATUS_CHOICES) or new_status == Feedback.STATUS_NEW:
+            return Response({"code": "VALIDATION_ERROR",
+                             "message": "status 只能是 read / adopted / rejected"},
+                            status=status.HTTP_400_BAD_REQUEST)
+        if new_status == Feedback.STATUS_REJECTED and not note:
+            return Response({"code": "VALIDATION_ERROR",
+                             "message": "不采纳请填写说明"},
+                            status=status.HTTP_400_BAD_REQUEST)
+        fb.status = new_status
+        fb.admin_note = note
+        fb.handled_by = request.user.get_username()
+        fb.handled_at = timezone.now()
+        fb.save(update_fields=["status", "admin_note", "handled_by", "handled_at"])
+        logger.info("contrib feedback handle id=%s status=%s admin=%s",
+                    fb.id, new_status, fb.handled_by)
+        return Response(_feedback_row(fb))

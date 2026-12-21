@@ -60,7 +60,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 | 经验库零影响 | 索引哈希一致、金丝雀命中 0、判定字段零差异 | [exp13](kaoyan-recommend/experiments/exp13/README.md) |
 | 规则层穷举 | 3 校 × 250–400 每一分，453/453 通过（单调、完备、跨校可比） | `exp13_rule_properties.py` |
 | 假资料认输 | 伪造简章让结论从保底降为稳妥，五类校验查不出“资料是假的” | `exp13_false_source.py` |
-| 论坛与投币 | 14/14：投币/同问去重、举报脱敏与管理员处置、驳回退币并结案、审核员不能投稿、关键词搜索、管理员登录与审核留痕、索引哈希不变、投稿仍是注入+脱敏 | [exp14](kaoyan-recommend/experiments/exp14/README.md) |
+| 论坛与投币 | 17/17：投币/同问去重、举报脱敏与管理员处置、驳回退币并结案、审核员不能投稿、意见台提交/优先标记/管理员处理、关键词搜索、管理员登录与审核留痕、索引哈希不变、投稿仍是注入+脱敏 | [exp14](kaoyan-recommend/experiments/exp14/README.md) |
 | 择校情报 | 8/8：统考名额 = 总计划−推免−专项、资格体检四类规则、三年净成本、简章变更人话解释、同分去向聚合、来源分层、输入校验、知识库索引零影响 | [exp15](kaoyan-recommend/experiments/exp15/README.md) |
 
 结果页会把每条结论的“不确定性画像”和“结论在什么情况下失效”一起展示，
@@ -82,6 +82,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -CheckOnly
 | 举报 | `POST /api/contrib/posts/<id>/report`，每人每帖 1 次，说明先脱敏再入库 | 不自动下架，必须管理员在审核台填写原因驳回 |
 | 审核 | `/review` 审核台：管理员登录后通过/驳回，记录 `reviewed_by`、`reviewed_at`、`review_note`；驳回时退回研币并结案举报 | 普通用户匿名；未登录 401、非 staff 403；审核员账号不能投稿（403） |
 | 展示 | 结果页“相关经验（用户投稿·未参与本次判定）”，论坛标注“未经核验” | 投稿**不进入检索**，模型看不到 |
+| 意见台 | `POST /api/contrib/feedback` 匿名提交；管理员在审核台标记已阅/已采纳/不采纳并留痕；公开只展示已采纳 | 获币榜昵称匹配会标“优先”（未实名核验）；只用于迭代排序，不产生特权、不参与判定 |
 | 防护 | 复用注入检测、PII 脱敏、按访客限流；页面声明 18+ 与隐私提示 | 正文里的手机号/邮箱入库前变占位符 |
 | 数据 | 3 条示例投稿（`contrib/migrations/0002_seed.py`） | 示例数据，非真实考生经验 |
 

@@ -162,6 +162,10 @@ ollama pull qwen2.5:0.5b
 | GET | `/api/planning/cost` | 读研成本：三年净成本 |
 | GET | `/api/planning/outcomes` | 同分去向聚合（演示数据） |
 | GET | `/api/planning/changes` | 简章变更人话解释 |
+| POST | `/api/contrib/feedback` | 意见台：匿名提交建议（脱敏、注入拦截、限流） |
+| GET | `/api/contrib/feedback` | 意见台：公开已采纳建议（不展示昵称） |
+| GET | `/api/contrib/admin/feedback` | 审核台：意见列表与数量（需管理员 Token） |
+| POST | `/api/contrib/admin/feedback/<id>/handle` | 审核台：标记已阅/已采纳/不采纳并留痕 |
 
 ## 数据与隐私
 

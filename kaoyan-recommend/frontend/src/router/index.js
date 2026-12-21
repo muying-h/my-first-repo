@@ -9,6 +9,7 @@ import HistoryView from '../views/HistoryView.vue'
 import ForumView from '../views/ForumView.vue'
 import AdminView from '../views/AdminView.vue'
 import PlanningView from '../views/PlanningView.vue'
+import FeedbackView from '../views/FeedbackView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
@@ -21,6 +22,7 @@ const routes = [
   { path: '/forum', component: ForumView },
   { path: '/review', component: AdminView },
   { path: '/planning', component: PlanningView },
+  { path: '/feedback', component: FeedbackView },
 ]
 
 export default createRouter({
